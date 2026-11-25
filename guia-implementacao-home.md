@@ -49,7 +49,7 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
    - **Menu com a nova arquitetura** (ver [arquitetura-do-site.md](arquitetura-do-site.md)), usando os dropdowns do tema:
      - **Produtos** (submenu em 2 colunas, cada item com uma linha de apoio): Grupos geradores a diesel · Minigen PRO · Grupos geradores a gás · Data centers · BESS STEMAC · Painéis e monitoramento.
      - **Serviços e peças** · **Aplicações e referências** · **Exportação** (links diretos).
-     - **A STEMAC** (submenu): A STEMAC · Fábrica e estrutura (`institucional.aspx#fabrica`) · Qualidade e certificações (`institucional.aspx#qualidade`) · Governança e sustentabilidade · Trabalhe conosco (nova aba).
+     - **A STEMAC** (submenu): Quem somos · Fábrica e estrutura (`institucional.aspx#fabrica`) · Qualidade e certificações (`institucional.aspx#qualidade`) · Governança e sustentabilidade · Trabalhe conosco (nova aba).
      - **Contato** (link direto).
      - Submenus abrem com clique ou toque e com hover no desktop; Esc e clique fora fecham. No celular, viram grupos expansíveis dentro do menu.
    - Remover os itens "Blog" e "Loja" (`javascript:;`) do menu principal e os links "Peças compre online" e "Área do cliente" da barra superior atual.

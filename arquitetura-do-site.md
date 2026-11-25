@@ -23,7 +23,7 @@ Proposta para a Frente 2. Hoje o site tem 25 páginas no domínio (home + 24 int
 | 8 | Serviços e peças | `servicos-e-pecas.aspx` | Sem mudança de escopo |
 | 9 | Aplicações e referências | `aplicacoes-e-referencias.aspx` | Setores + cases (fase 2) |
 | 10 | Exportação | `exportacao.aspx` | Sem mudança de escopo |
-| 11 | A STEMAC | `institucional.aspx` | Institucional + Estrutura (fábrica) + Gestão de qualidade |
+| 11 | Quem somos | `institucional.aspx` | Institucional + Estrutura (fábrica) + Gestão de qualidade |
 | 12 | Governança e sustentabilidade | `governanca-corporativa.aspx` | Governança corporativa + Responsabilidade socioambiental |
 | 13 | Contato e unidades | `contato.aspx` | Contato + Operações (lista de unidades) |
 | 14 | Área do cliente | `financeiro.aspx` | Sem mudança de escopo |
@@ -49,7 +49,7 @@ Tirar as URLs antigas do `sitemap.xml` e incluir a nova página de privacidade.
 
 ## Navegação proposta
 
-- **Menu principal:** Produtos (Geradores a diesel · Minigen PRO · Geradores a gás · Data centers · BESS STEMAC · Painéis e monitoramento) · Serviços e peças · Aplicações e referências · Exportação · A STEMAC (A STEMAC · Governança e sustentabilidade) · Contato.
+- **Menu principal:** Produtos (Geradores a diesel · Minigen PRO · Geradores a gás · Data centers · BESS STEMAC · Painéis e monitoramento) · Serviços e peças · Aplicações e referências · Exportação · A STEMAC (Quem somos · Fábrica e estrutura e Qualidade e certificações, que são seções de Quem somos · Governança e sustentabilidade · Trabalhe conosco, link externo) · Contato.
 - **Barra superior:** Loja online · Área do cliente (já no protótipo).
 - **Rodapé:** mesma lógica do menu. "Localize a unidade mais próxima" passa a apontar para `contato.aspx#unidades`.
 - **Já aplicado no protótipo:** submenus Produtos e A STEMAC e rodapé com os links novos (`prototipo/_partes/`).
