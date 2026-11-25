@@ -1,0 +1,140 @@
+# Refresh do site STEMAC · Frente 2: páginas internas
+
+O refresh cobre o site inteiro, em duas frentes. Este guia trata da **Frente 2**: conteúdo e template das páginas internas, página a página. A **Frente 1** (home, header, rodapé e base técnica da master page) está em [guia-implementacao-home.md](guia-implementacao-home.md); o diagnóstico completo, em [problemas-site-atual.md](problemas-site-atual.md).
+
+Os dados seguem a apresentação institucional, que é a fonte de verdade do projeto. Header, rodapé, logo e CSS globais chegam pela master page (Frente 1); as páginas internas herdam esses elementos sem trabalho extra.
+
+**Arquitetura:** a proposta reduz o site de 25 para 15 páginas, com redirecionamentos 301 para as que saem. Ver [arquitetura-do-site.md](arquitetura-do-site.md). As seções abaixo descrevem o conteúdo de cada página atual; ao fundir páginas, o conteúdo vai para a seção correspondente da página de destino.
+
+## Template das páginas internas
+
+Referência: [prototipo/GruposGeradoresGas.html](prototipo/GruposGeradoresGas.html), a primeira página interna prototipada.
+
+- **CSS:** `home-refresh.css` (tokens e componentes compartilhados) + `interna-refresh.css` (componentes das internas), nesta ordem. Header e rodapé chegam pela master page.
+- **Componentes:** hero interno claro com breadcrumb real, H1, números-chave e botões; âncoras (para páginas longas ou que reúnem conteúdos); diferenciais em lista com régua; lista numerada; tabela técnica em HTML com rolagem lateral no celular; downloads; cases; FAQ; "Veja também".
+- **Rodapé:** nas internas, a faixa "Solicite gratuitamente seu estudo de viabilidade" fica ativa.
+- **No protótipo:** header e rodapé ficam em `prototipo/_partes/`; depois de editá-los, rodar `python3 sincronizar.py` na pasta `prototipo/` para aplicar em todas as páginas. Cada página nova também entra no mapa `PAGINAS` do `proto.js`, para a navegação local funcionar.
+- **Regras:** nada de conteúdo em imagem (tabelas, diferenciais e indicadores sempre em HTML); `<title>` próprio no padrão "Nome da página | STEMAC"; texto alternativo descritivo em toda imagem.
+- **Pendências da página de gás:** a tabela técnica usa os dados do site atual (7 modelos, de 80 a 1.400 kVA, 60 Hz), com o motor identificado como Baudouin, marca de motores do grupo Weichai. Falta o catálogo em PDF e confirmar o modelo de 75 kVA citado na apresentação, porque a tabela começa em 80 kVA (engenharia); confirmar os recursos de controle do motor para a linha Baudouin; autorização para citar TBG, Centro Empresarial Nações Unidas e ULBRA.
+
+**Regra para todas as páginas:** usar a mesma formulação dos números. Rede de atendimento: **"+52 pontos de atendimento e 213 parceiros credenciados"**, não "52 operações em 24 estados", porque a apresentação não cita a quantidade de estados.
+
+---
+
+## Estrutura
+[estrutura.aspx](https://www.stemac.com.br/estrutura.aspx)
+
+Os indicadores estão num **infográfico em imagem**. Recriar em HTML (texto real, editável e indexável), com os números abaixo.
+
+| Hoje (infográfico) | Novo |
+|---|---|
+| Mais de 50 operações em 24 estados | +52 pontos de atendimento e 213 parceiros credenciados |
+| 62.000 m² de área construída | 65 mil m² de área construída |
+| Mais de 120.000 grupos geradores comercializados | +150 mil grupos geradores comercializados |
+| Mais de 80 engenheiros e projetistas | +30 engenheiros e projetistas |
+| Mais de 3.800 grupos geradores com contrato de Revisão Programada | +4 mil equipamentos sob contrato de manutenção preventiva |
+| Centro de peças com mais de 8 mil itens | 25 mil SKUs e +130 mil itens em estoque |
+| "Parceria com fornecedores mundialmente reconhecidos" | "Atuação nacional e internacional" |
+| Capacidade de 1.500 grupos geradores/mês (texto da página) | +1 mil grupos geradores/mês |
+
+## Serviços e peças
+[servicos-e-pecas.aspx](https://www.stemac.com.br/servicos-e-pecas.aspx)
+
+| Hoje | Novo |
+|---|---|
+| "…em suas mais de 50 operações distribuídas em 24 estados do país" | "…em seus +52 pontos de atendimento e 213 parceiros credenciados" |
+| Pacotes "Revisão Elétrica e Mecânica Básica", "Revisão Elétrica Avançada" e "Revisão Mecânica Avançada" | Revisão Programada (planos personalizados de manutenção preventiva) e Manutenção Corretiva |
+
+- [ ] Manter ou remover os logos de marcas no bloco "Peças originais"?
+
+## Grupos geradores a gás
+[GruposGeradoresGas.aspx](https://www.stemac.com.br/GruposGeradoresGas.aspx)
+
+| Hoje | Novo |
+|---|---|
+| 80 a 1.400 kVA | 75 a 1.400 kVA |
+| Motores identificados como "Weichai" | "Baudouin", a marca de motores do grupo Weichai, como na apresentação |
+
+- **Diferenciais:** o site lista recursos do motor (ignição eletrônica, mistura ar/combustível, sensor de detonação, controle do turbo); a apresentação lista aplicações (geração elétrica, geração térmica e cogeração). As duas listas se completam: usar as **aplicações** como destaque e manter os recursos do motor como detalhe técnico.
+- [ ] Engenharia: confirmar se os recursos do motor valem para a linha Baudouin e enviar a tabela técnica atualizada.
+
+## Data centers
+[geradores-data-centers.aspx](https://www.stemac.com.br/geradores-data-centers.aspx)
+
+| Hoje | Novo |
+|---|---|
+| 2.250 a 6.250 kVA | 1.250 a 5.625 kVA |
+
+- **Diferenciais:** o site fala de serviço (projeto sob medida, comissionamento, pós-venda nacional); a apresentação fala do produto (motores Baudouin, carenagem acústica de alta resistência, pintura para ambientes agressivos, confiabilidade contínua, versões abertas e silenciadas, silenciosos hospitalares). Usar os **diferenciais de produto** como lista principal e resumir os de serviço em uma frase.
+- [ ] Comercial: validar a lista final de diferenciais.
+
+## BESS STEMAC (antigo Powerbox)
+[POWERBOX.aspx](https://www.stemac.com.br/POWERBOX.aspx)
+
+| Hoje | Novo |
+|---|---|
+| "Powerbox, o BESS da STEMAC by WEG" (título e texto) | BESS STEMAC (texto da página, menu, `<title>` e description) |
+| 2 a 8 baterias (tabela) | 1 a 8 baterias de 10 kWh (10 a 80 kWh) |
+| "Diferenciais POWERBOX": ruído zero, fácil instalação, autonomia à sua escolha, dimensões reduzidas | "Diferenciais": instalação simplificada, autonomia energética segura, sem ruído ou fumaça, sem exigir painéis solares |
+
+- Os diferenciais (`images/powerbox-icones.jpg`) e a tabela técnica (`images/powerbox-tabela.png`) são **imagens**. Recriar os dois em HTML: diferenciais com ícones Phosphor e texto, e a tabela como `<table>` (potência, tensão, baterias de 10 kWh e marca).
+- As 3 imagens da página usam `alt="Duogen"` e `title="Duogen"`. Corrigir: texto alternativo descritivo nas imagens que ficarem e `title` removido.
+- O material para download ainda é `SGG_Material comercial_Powerbox_V04.pdf`. Pedir ao marketing a versão "BESS STEMAC" e trocar o botão-imagem por um link de texto.
+- A URL `POWERBOX.aspx` continua. Se mudar, criar redirecionamento 301.
+
+## Demais produtos
+[minigen.aspx](https://www.stemac.com.br/minigen.aspx) · [minigen-pro.aspx](https://www.stemac.com.br/minigen-pro.aspx) · [minigen-pro-garden.aspx](https://www.stemac.com.br/minigen-pro-garden.aspx) · [duogen.aspx](https://www.stemac.com.br/duogen.aspx) · [GrupoGeradorDuoSoldaEnergia.aspx](https://www.stemac.com.br/GrupoGeradorDuoSoldaEnergia.aspx) · [paineis-de-controle-e-forca.aspx](https://www.stemac.com.br/paineis-de-controle-e-forca.aspx) · [supervisao-remota.aspx](https://www.stemac.com.br/supervisao-remota.aspx) · [ups-rotativa.aspx](https://www.stemac.com.br/ups-rotativa.aspx)
+
+- **Páginas órfãs:** Minigen 25/32 kVA, Duo Solda/Energia e UPS rotativa já saíram do menu e do rodapé (os links estão comentados no HTML), mas as páginas continuam no ar. Minigen e UPS ainda estão no `sitemap.xml`, e a Duo Solda exibe uma cópia da home antiga. Redirecionar cada uma (301) para a página da família mais próxima (ex.: Minigen → Minigen PRO) e tirá-las do sitemap.
+- [ ] **Comercial: validar o portfólio do menu.** A apresentação traz diesel (com o Minigen PRO de 25, 32 e 42 kVA), data centers, painéis de controle e força, gás e BESS. Duogen e Supervisão remota estão no menu, mas não aparecem nela.
+- **Minigen PRO e PRO Garden:** mesmo H1 ("25, 32 e 42 kVA") e o mesmo texto. A Garden diz "MINIGEN PRO disponível para operar" e usa `alt="Minigen PRO"`. Escrever o que diferencia a Garden ou unificar as duas numa página com as duas versões.
+- **UPS rotativa:** se o produto continuar, atualizar o catálogo do Rotabloc (parceria IEM), que é de julho de 2015, e voltar a página ao menu; se não, aplicar o 301 acima.
+- **Textos alternativos:** "Icone tensão" se repete nos 8 ícones da UPS; nos Painéis, "Painel baixa pressãoc" e "Painel média pressãoc" devem ser "Painel de baixa tensão" e "Painel de média tensão"; no Duogen, o ícone de motor está como "Icone premiação".
+- **Supervisão remota:** "smarphone" → "smartphone".
+- **Boa referência:** a página de geradores a diesel já tem título próprio e um catálogo em HTML com fichas técnicas atualizadas até 11/2026. Usar como modelo das demais.
+
+## Exportação, Operações e Gestão de qualidade
+[exportacao.aspx](https://www.stemac.com.br/exportacao.aspx) · [operacoes.aspx](https://www.stemac.com.br/operacoes.aspx) · [gestao-de-qualidade.aspx](https://www.stemac.com.br/gestao-de-qualidade.aspx)
+
+- **Exportação:** trocar "Líder na fabricação e comercialização de grupos geradores no mercado brasileiro" pelo posicionamento da apresentação ("uma das maiores empresas de engenharia do segmento"; "a maior fábrica de grupos geradores da América Latina").
+- **Operações:** a página tem só 7 palavras; o mapa, as unidades e o bloco "Fale conosco" são imagens. Publicar a lista de unidades em HTML (cidade, endereço, telefone), coerente com os +52 pontos de atendimento, e manter o mapa como apoio visual.
+- **Gestão de qualidade:** prêmios e reconhecimentos estão numa imagem única; publicar como lista em HTML. Os certificados ISO 9001 (INMETRO e UKAS) estão válidos até 13/09/2027; não precisam de troca agora.
+
+## Área do cliente e Política de privacidade
+[financeiro.aspx](https://www.stemac.com.br/financeiro.aspx) · [Termos-de-uso.aspx](https://www.stemac.com.br/Termos-de-uso.aspx)
+
+- **Área do cliente:** abre o mesmo modal sobre fraudes do contato; trocar por aviso fixo. Os ícones de boleto e documentos usam `alt="Mapa unidades"`.
+- **Política de privacidade:** o conteúdo existe, mas está em `Termos-de-uso.aspx`. Publicar em `politica-de-privacidade.aspx` (com 301 da URL antiga) e criar uma página de termos de uso, se houver. O link "Preferências" do rodapé precisa abrir a central de cookies, não uma seção da política.
+
+## Institucional
+[institucional.aspx](https://www.stemac.com.br/institucional.aspx)
+
+- Visão com prazo vencido ("…até o ano de 2025"). Usar a versão da home: "Liderar o mercado brasileiro e ser referência mundial em soluções energéticas, unindo tradição e inovação."
+- [ ] Marketing: validar missão, visão e valores (os mesmos textos da home).
+
+## Aplicações e referências
+[aplicacoes-e-referencias.aspx](https://www.stemac.com.br/aplicacoes-e-referencias.aspx)
+
+- Os PDFs dos segmentos estão desatualizados.
+- [ ] Marketing: enviar os PDFs novos. Até lá, remover os links quebrados ou desatualizados.
+
+## Contato
+[contato.aspx](https://www.stemac.com.br/contato.aspx)
+
+- Trocar os ícones dos canais de atendimento pelos do [Phosphor](https://phosphoricons.com), o padrão do refresh (SVG inline, peso regular). Sugestão: `handshake` (vendas), `package` (pedido), `wrench` (atendimento técnico), `gear` (peças com assessoria), `shopping-cart` (loja), `buildings` (administração), `headset` (SAC), `megaphone` (ouvidoria).
+- Reduzir o formulário a nome, e-mail, telefone, cidade/UF, assunto e mensagem (endereço, complemento e CEP saem ou ficam opcionais).
+- Trocar o modal sobre fraudes em boletos, que abre a cada visita, por um aviso fixo na página.
+- [ ] Os "ícones aprovados" citados no levantamento são um conjunto próprio da marca? Se forem, eles substituem a sugestão acima.
+
+## Governança corporativa e Responsabilidade socioambiental
+[governanca-corporativa.aspx](https://www.stemac.com.br/governanca-corporativa.aspx) · [responsabilidade-socioambiental.aspx](https://www.stemac.com.br/responsabilidade-socioambiental.aspx)
+
+- Responsabilidade socioambiental está parada no tempo: o último balanço social publicado é de 2016, e os selos citados são de 2011.
+- Governança: a página descreve a **STEMAC S/A Participações** como a holding que reúne a STEMAC S/A Grupos Geradores e a STEMAC Energia S/A. **Manter o logo da Participações**, porque ele representa outra empresa, e não a marca comercial.
+- [ ] O conteúdo atual das duas páginas continua válido? Há projetos, relatórios ou balanços novos para incluir?
+
+## Todas as páginas internas
+
+- Breadcrumb "NOVO SITE > HOME > EXPORTAÇÃO": está no HTML de 23 páginas internas (invisível no banner azul). Corrigir no template, com o caminho real de cada página.
+- `<title>` único por página. Hoje 23 das 24 páginas internas usam "STEMAC GRUPOS GERADORES". Sugestão de padrão: "Nome da página | STEMAC" (ex.: "Grupos geradores a gás | STEMAC").
+- Atributos `title` trocados no menu de produtos (Minigen PRO, Powerbox, Data Centers).

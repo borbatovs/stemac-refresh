@@ -1,0 +1,146 @@
+/* ==========================================================================
+   STEMAC — Barra superior do header (acessos rápidos)
+   Carregar em TODAS as páginas (master page), junto com o header.
+   Prefixo hr- para não colidir com Bootstrap 3 / JANGO. Medidas em px
+   (o tema usa html{font-size:10px}).
+   Ícones: Phosphor Icons (MIT), inseridos como SVG inline (viewBox 256).
+   ========================================================================== */
+
+.hr-topbar {
+  height: 36px;
+  overflow: hidden;
+  background: #021d49;
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: height .3s cubic-bezier(.2, .7, .2, 1);
+}
+.hr-topbar .container { display: flex; align-items: center; justify-content: flex-end; height: 100%; }
+.hr-topbar .container::before, .hr-topbar .container::after { display: none; }   /* clearfix do Bootstrap 3 em container flex */
+
+.hr-topbar__links { display: flex; align-items: center; height: 100%; margin: 0 -10px 0 0; padding: 0; list-style: none; }
+.hr-topbar__links li { display: flex; align-items: center; height: 100%; }
+.hr-topbar__links li + li::before {          /* régua vertical entre os links */
+  content: "";
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, .2);
+}
+.hr-topbar__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, .82);
+  text-decoration: none;
+  transition: color .2s;
+}
+.hr-topbar__links a:hover { color: #fff; text-decoration: none; }
+.hr-topbar__links a:focus-visible { outline: 2px solid #8fb8ff; outline-offset: -4px; border-radius: 4px; color: #fff; }
+.hr-topbar__icon { width: 16px; height: 16px; flex: none; }
+.hr-topbar__links { flex: none; }
+
+/* ---------- Aviso em rolagem infinita (área livre à esquerda) ---------- */
+.hr-ticker {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin-right: 32px;
+}
+.hr-ticker__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0 8px 0 -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, .6);
+  cursor: pointer;
+  transition: color .2s, background-color .2s;
+}
+.hr-ticker__toggle:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.hr-ticker__toggle:focus-visible { outline: 2px solid #8fb8ff; outline-offset: 0; color: #fff; }
+.hr-ticker__toggle svg { width: 10px; height: 10px; }
+.hr-ticker__icon-play { display: none; }
+.hr-ticker.is-paused .hr-ticker__icon-pause { display: none; }
+.hr-ticker.is-paused .hr-ticker__icon-play { display: block; }
+
+.hr-ticker__viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  /* bordas esmaecidas: o texto entra e sai sem corte seco */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 48px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 48px), transparent 100%);
+}
+.hr-ticker__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: hr-ticker 48s linear infinite;
+}
+.hr-ticker:hover .hr-ticker__track,
+.hr-ticker:focus-within .hr-ticker__track,
+.hr-ticker.is-paused .hr-ticker__track { animation-play-state: paused; }
+.hr-ticker__group { display: flex; align-items: center; flex: none; margin: 0; padding: 0; list-style: none; }
+.hr-ticker__group li {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, .82);
+  white-space: nowrap;
+}
+.hr-ticker__group strong { font-weight: 700; color: #fff; }
+.hr-ticker__group a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, .45);
+  text-underline-offset: 3px;
+}
+.hr-ticker__group a:hover, .hr-ticker__group a:focus { color: #fff; text-decoration-color: #fff; }
+.hr-ticker__group a:focus-visible { outline: 2px solid #8fb8ff; outline-offset: 2px; border-radius: 2px; }
+.hr-ticker__group li::after {              /* separador: ponto vermelho, como no selo "Novidade" */
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: 0 28px;
+  border-radius: 50%;
+  background: #ff6b74;                     /* vermelho claro, legível sobre o azul */
+}
+@keyframes hr-ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }    /* metade = um grupo; o clone assume sem salto */
+}
+
+/* Ao rolar, a barra recolhe e o header fica só com a linha principal.
+   Depende da classe .is-scrolled que o script do header já aplica. */
+.is-scrolled .hr-topbar { height: 0; }
+
+/* Celular: o aviso ocupa a barra inteira; Loja online e Área do cliente
+   ficam no menu hambúrguer. */
+@media (max-width: 991px) {
+  .hr-topbar { height: 32px; }
+  .hr-topbar__links { display: none; }
+  .hr-ticker { margin-right: 0; }
+  .hr-ticker__group li { font-size: 12px; }
+  .hr-ticker__group li::after { margin: 0 20px; }
+  .hr-ticker__track { animation-duration: 40s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hr-topbar, .hr-topbar__links a, .hr-ticker__toggle { transition: none; }
+  /* o aviso começa pausado: o script do header aplica .is-paused; o botão retoma */
+}

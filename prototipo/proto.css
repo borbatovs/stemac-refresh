@@ -1,0 +1,124 @@
+/* ==========================================================================
+   APENAS PROTÓTIPO — representação do header do site (tema JANGO), já com
+   o menu da nova arquitetura (submenus Produtos e A STEMAC).
+   Não vai para produção: lá o header é o da master page.
+   ========================================================================== */
+
+html { scroll-padding-top: 100px; }   /* âncoras (#hr-contato, #topo) descontam a altura do header fixo */
+body { margin: 0; background: #fff; }
+/* Header fixo e sobreposto ao banner (a arte do banner já reserva a altura do header) */
+.proto-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(245, 245, 245, .88);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+          backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid rgba(2, 29, 73, .08);
+  font-family: 'Montserrat', sans-serif;
+  transition: box-shadow .3s, background-color .3s;
+}
+.proto-header__row { padding-top: 24px; padding-bottom: 24px; transition: padding .3s cubic-bezier(.2,.7,.2,1); }
+.proto-header.is-scrolled .proto-header__row { padding-top: 14px; padding-bottom: 14px; }
+.proto-header.is-scrolled { background: rgba(245, 245, 245, .94); box-shadow: 0 6px 24px rgba(2, 29, 73, .10); }
+.proto-header__logo img { transition: width .3s cubic-bezier(.2,.7,.2,1); }
+.proto-header.is-scrolled .proto-header__logo img { width: 168px; height: auto; }
+.proto-header__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.proto-header__row::before, .proto-header__row::after { display: none; }   /* clearfix do Bootstrap 3 em container flex */
+.proto-header__logo img { display: block; }
+.proto-nav { display: flex; align-items: center; }
+.proto-nav__list { display: flex; align-items: center; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.proto-nav__item { position: relative; }
+.proto-nav__link, .proto-nav__toggle {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 0; border: 0; background: none; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #021d49; text-decoration: none;
+}
+.proto-nav__link:hover, .proto-nav__toggle:hover, .proto-nav__item.is-open > .proto-nav__toggle { color: #e30614; text-decoration: none; }
+.proto-nav__link:focus-visible, .proto-nav__toggle:focus-visible { outline: 2px solid #5b9bff; outline-offset: 4px; border-radius: 4px; }
+.proto-nav__toggle svg { width: 10px; height: 10px; transition: transform .2s; }
+.proto-nav__item.is-open > .proto-nav__toggle svg { transform: rotate(180deg); }
+
+/* Submenu (painel) */
+.proto-sub {
+  position: absolute; top: calc(100% + 16px); left: -20px; z-index: 10; min-width: 340px; padding: 10px;
+  background: #fff; border: 1px solid #e4e7ec; border-radius: 12px; box-shadow: 0 24px 48px rgba(2, 29, 73, .14);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s;
+}
+.proto-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -17px; height: 17px; }   /* ponte: o hover não cai no vão */
+.proto-sub--wide { min-width: 620px; }
+.proto-sub--wide ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.proto-sub--right { left: auto; right: -20px; }
+.proto-sub ul { margin: 0; padding: 0; list-style: none; }
+.proto-sub a { display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none; }
+.proto-sub a:hover { background: #f6f7f9; text-decoration: none; }
+.proto-sub a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #5b9bff; }
+.proto-sub strong { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #021d49; }
+.proto-sub span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #6b7280; }
+.proto-sub__ext { width: 10px; height: 10px; opacity: .6; }
+.proto-nav__item.is-open > .proto-sub { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) and (min-width: 992px) {
+  .proto-nav__item:hover > .proto-sub { opacity: 1; visibility: visible; transform: none; }
+  .proto-nav__item:hover > .proto-nav__toggle { color: #e30614; }
+}
+
+.proto-nav .proto-nav__cta { display: none; }
+.proto-nav .proto-nav__util { display: none; }   /* no desktop esses acessos ficam na barra superior */
+.proto-burger { display: none; }
+
+/* Entre 992 e 1199px o menu completo precisa caber em uma linha */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .proto-nav__list { gap: 16px; }
+  .proto-nav__link, .proto-nav__toggle { font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
+  .proto-header__logo img { width: 170px; height: auto; }
+}
+
+/* ---------- Menu hambúrguer (até 991px, mesmo ponto de quebra do tema) ---------- */
+@media (max-width: 991px) {
+  html { scroll-padding-top: 80px; }
+  .proto-header__row, .proto-header.is-scrolled .proto-header__row { padding-top: 14px; padding-bottom: 14px; }
+  .proto-header.is-scrolled .proto-header__logo img { width: 152px; }
+  .proto-header__logo img { width: 152px; height: auto; }
+  .proto-burger {
+    display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  }
+  .proto-burger span { display: block; width: 22px; height: 2px; border-radius: 2px; background: #021d49; transition: transform .3s cubic-bezier(.2,.7,.2,1), opacity .2s; }
+  .proto-header.is-open .proto-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .proto-header.is-open .proto-burger span:nth-child(2) { opacity: 0; }
+  .proto-header.is-open .proto-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .proto-burger:focus-visible { outline: 2px solid #5b9bff; outline-offset: 2px; border-radius: 4px; }
+
+  .proto-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 15px 24px; background: #fff; border-top: 1px solid #e2e6ec;
+    box-shadow: 0 16px 32px rgba(2, 29, 73, .12);
+    max-height: calc(100vh - 108px); overflow-y: auto;   /* menu longo rola dentro do painel */
+  }
+  .proto-header.is-open .proto-nav { display: flex; }
+  .proto-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+  .proto-nav__link, .proto-nav__toggle { width: 100%; justify-content: space-between; min-height: 52px; padding: 0; font-size: 14px; border-bottom: 1px solid #e2e6ec; }
+  .proto-nav__toggle svg { width: 12px; height: 12px; }
+  .proto-sub { position: static; display: none; min-width: 0; padding: 4px 0 12px; border: 0; border-radius: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .proto-sub::before { display: none; }
+  .proto-sub--wide { min-width: 0; }
+  .proto-sub--wide ul { display: block; }
+  .proto-nav__item.is-open > .proto-sub { display: block; border-bottom: 1px solid #e2e6ec; }
+  .proto-sub a { padding: 10px 12px; }
+  .proto-nav .proto-nav__util { display: flex; align-items: center; gap: 10px; min-height: 52px; font-size: 14px; font-weight: 600; color: #021d49; text-decoration: none; border-bottom: 1px solid #e2e6ec; }
+  .proto-nav .proto-nav__util svg { width: 20px; height: 20px; flex: none; }
+  .proto-nav .proto-nav__cta {
+    display: inline-flex; justify-content: center; gap: 10px; min-height: 48px; margin-top: 20px; border: 0; border-radius: 999px;
+    background: #021d49; color: #fff; text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600;
+  }
+  .proto-nav .proto-nav__cta:hover { color: #fff; background: #0b1526; }
+}
+@media (prefers-reduced-motion: reduce) { .proto-burger span, .proto-header, .proto-header__row, .proto-header__logo img, .proto-sub, .proto-nav__toggle svg { transition: none; } }
+
+/* Representação do botão do chat Octadesk (só no protótipo) */
+.proto-octa {
+  position: fixed; right: 24px; bottom: 24px; z-index: 999;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: #021d49; color: #fff; box-shadow: 0 10px 30px rgba(2, 29, 73, .35);
+}
+.proto-octa svg { width: 28px; height: 28px; }
+.proto-octa:focus-visible { outline: 2px solid #5b9bff; outline-offset: 3px; }

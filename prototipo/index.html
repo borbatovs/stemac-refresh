@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STEMAC | Grupos Geradores a Diesel, Gás e BESS há 75 anos</title>
+  <meta name="description" content="Há 75 anos a STEMAC projeta, fabrica e mantém grupos geradores a diesel e gás e o BESS STEMAC. +150 mil geradores comercializados e atendimento técnico 24h.">
+
+  <!-- Mesmo ambiente de produção: Bootstrap 3.3.7 + Montserrat.
+       Em produção, acrescentar o peso 500 na URL do Google Fonts que já existe. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800&display=swap">
+
+  <!-- NOVO: único CSS a acrescentar no <head> do Default.aspx -->
+  <link rel="stylesheet" href="home-refresh.css">
+  <!-- NOVO: CSS da barra superior do header, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="header-refresh.css">
+  <!-- NOVO: CSS do rodapé, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="footer-refresh.css">
+
+  <!-- Apenas para o protótipo: representação do header atual -->
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+
+  <!-- HEADER — representação simplificada do header atual, com as mudanças do refresh
+       (barra superior, header fixo, menu hambúrguer). Ver seção 3 do guia de implementação. -->
+  <header class="proto-header" data-proto-header data-hr-header>
+    <!-- NOVO: barra superior (acessos rápidos). Vai no topo do header da master page,
+         em todas as páginas. Estilos em header-refresh.css. Ícones: Phosphor (SVG inline). -->
+    <div class="hr-topbar">
+      <div class="container">
+        <!-- Aviso em rolagem infinita (CSS). O 2º grupo é cópia para o loop e fica oculto
+             para leitores de tela. Pausa ao passar o mouse, ao focar e no botão (WCAG 2.2.2).
+             Para trocar o aviso, editar os <li> dos DOIS grupos; no grupo-cópia,
+             os links levam tabindex="-1" para não receberem foco. -->
+        <div class="hr-ticker" data-hr-ticker role="region" aria-label="Aviso">
+          <button type="button" class="hr-ticker__toggle" data-hr-ticker-toggle aria-label="Pausar aviso em movimento">
+            <svg class="hr-ticker__icon-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
+            <svg class="hr-ticker__icon-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+          </button>
+          <div class="hr-ticker__viewport">
+            <div class="hr-ticker__track">
+              <ul class="hr-ticker__group">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx">formulário de contato</a>.</li>
+              </ul>
+              <ul class="hr-ticker__group" aria-hidden="true">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800" tabindex="-1">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx" tabindex="-1">formulário de contato</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul class="hr-topbar__links">
+          <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg><span>Loja online</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="financeiro.aspx"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Área do cliente</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container proto-header__row">
+      <a class="proto-header__logo" href="Default.aspx"><img src="images/home/logo-stemac-azul.svg" width="196" height="41" alt="STEMAC, sua solução em energia, página inicial"></a>
+      <button class="proto-burger" type="button" aria-expanded="false" aria-controls="proto-nav" aria-label="Abrir menu" data-proto-burger>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="proto-nav" id="proto-nav" aria-label="Menu principal">
+        <ul class="proto-nav__list">
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-produtos">Produtos <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--wide" id="proto-sub-produtos">
+              <ul>
+              <li><a href="solucoes-em-geradores.aspx"><strong>Grupos geradores a diesel</strong><span>25 a 6.250 kVA</span></a></li>
+              <li><a href="minigen-pro.aspx"><strong>Minigen PRO</strong><span>25, 32 e 42 kVA, para residências e pequenos negócios</span></a></li>
+              <li><a href="GruposGeradoresGas.aspx"><strong>Grupos geradores a gás</strong><span>75 a 1.400 kVA</span></a></li>
+              <li><a href="geradores-data-centers.aspx"><strong>Data centers</strong><span>Linha DCP, 1.250 a 5.625 kVA</span></a></li>
+              <li><a href="POWERBOX.aspx"><strong>BESS STEMAC</strong><span>Armazenamento de energia em baterias</span></a></li>
+              <li><a href="paineis-de-controle-e-forca.aspx"><strong>Painéis e monitoramento</strong><span>Controle, força e supervisão remota</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="exportacao.aspx">Exportação</a></li>
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-stemac">A STEMAC <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--right" id="proto-sub-stemac">
+              <ul>
+              <li><a href="institucional.aspx"><strong>A STEMAC</strong><span>História, missão, visão e valores</span></a></li>
+              <li><a href="institucional.aspx#fabrica"><strong>Fábrica e estrutura</strong><span>Itumbiara (GO), 65 mil m² de área construída</span></a></li>
+              <li><a href="institucional.aspx#qualidade"><strong>Qualidade e certificações</strong><span>ISO 9001, prêmios e reconhecimentos</span></a></li>
+              <li><a href="governanca-corporativa.aspx"><strong>Governança e sustentabilidade</strong><span>Estrutura corporativa e projetos socioambientais</span></a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener"><strong>Trabalhe conosco <svg class="proto-sub__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></strong><span>Vagas abertas<span class="sr-only"> (abre em nova aba)</span></span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="contato.aspx">Contato</a></li>
+        </ul>
+        <a class="proto-nav__util" href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg>Loja online<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="proto-nav__util" href="financeiro.aspx"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg>Área do cliente</a>
+        <a class="proto-nav__cta" href="Default.aspx#hr-contato">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <!-- NOVO (master page): header compacto ao rolar + pausa do aviso -->
+  <script src="header-refresh.js"></script>
+  <!-- Apenas para o protótipo: menu hambúrguer e navegação entre as páginas do protótipo -->
+  <script src="proto.js"></script>
+
+  <main id="topo">
+
+<!-- =====================================================================
+     INÍCIO DO REFRESH DA HOME
+     Colar no Default.aspx no lugar dos banners ("Banner Desktop" e
+     "Banner Mobile") e das seções seguintes ("recomendações básicas"
+     desktop/mobile e "areas-stemac" com HOME_Imagem2 e INFO_1 a INFO_9).
+     Conteúdo validado pela apresentação institucional STEMAC.
+     ===================================================================== -->
+
+    <!-- HERO (fixo, substitui os carrosséis de banner desktop e mobile) ------
+         O header fixo fica por cima: o padding-top do hero já reserva a altura dele. -->
+    <section class="hr-hero" aria-labelledby="hr-hero-title">
+      <!-- Até 1199px entra um recorte central dos produtos, exibido abaixo dos botões. -->
+      <picture>
+        <source media="(max-width: 1199px)" srcset="images/home/hero-produtos-mobile.webp" width="1080" height="540">
+        <img class="hr-hero__bg" src="images/home/hero-produtos-1920.webp" srcset="images/home/hero-produtos-1080.webp 1080w, images/home/hero-produtos-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+      </picture>
+      <div class="hr-hero__overlay" aria-hidden="true"></div>
+      <div class="container hr-hero__content">
+        <h1 class="hr-hero__title" id="hr-hero-title">Sua solução em energia começa aqui</h1>
+        <p class="hr-hero__lead">Projetos sob medida para manter a operação da sua empresa ou residência sempre em funcionamento.</p>
+        <div class="hr-hero__actions">
+          <a class="hr-btn hr-btn--accent" href="#hr-contato">Solicite um orçamento <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          <a class="hr-btn hr-btn--light" href="#solucoes">Ver soluções</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 0. CLIENTES (logos em rolagem infinita) -------------------------------
+         Logos extraídos da apresentação institucional (provisórios): substituir
+         pelos arquivos vetoriais oficiais quando disponíveis. O segundo grupo é
+         uma cópia decorativa (aria-hidden) que fecha o loop sem emendas. -->
+    <section class="hr-logos" aria-label="Clientes que confiam na STEMAC">
+      <div class="container hr-logos__inner">
+        <p class="hr-logos__caption">Grandes operações que confiam na STEMAC</p>
+        <div class="hr-logos__viewport">
+          <div class="hr-logos__track">
+            <ul class="hr-logos__group">
+              <li><img src="images/home/clientes/cliente-petrobras.webp" width="160" height="30" alt="Petrobras" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-santander.webp" width="166" height="29" alt="Santander" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-embraer.webp" width="167" height="29" alt="Embraer" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-multiplan.webp" width="152" height="32" alt="Multiplan" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-cenu.webp" width="125" height="38" alt="CENU – Centro Empresarial Nações Unidas" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-tbg.webp" width="112" height="43" alt="TBG – Gasoduto Bolívia-Brasil" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-termoverde.webp" width="154" height="31" alt="Termoverde Salvador" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-lar.webp" width="56" height="48" alt="Lar Cooperativa Agroindustrial" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-ulbra.webp" width="138" height="35" alt="ULBRA – Universidade Luterana do Brasil" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-energoimport.webp" width="130" height="37" alt="Energoimport" loading="lazy"></li>
+            </ul>
+            <ul class="hr-logos__group" aria-hidden="true">
+              <li><img src="images/home/clientes/cliente-petrobras.webp" width="160" height="30" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-santander.webp" width="166" height="29" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-embraer.webp" width="167" height="29" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-multiplan.webp" width="152" height="32" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-cenu.webp" width="125" height="38" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-tbg.webp" width="112" height="43" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-termoverde.webp" width="154" height="31" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-lar.webp" width="56" height="48" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-ulbra.webp" width="138" height="35" alt="" loading="lazy"></li>
+              <li><img src="images/home/clientes/cliente-energoimport.webp" width="130" height="37" alt="" loading="lazy"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. QUEM SOMOS ---------------------------------------------------- -->
+    <section class="hr-section hr-about" aria-labelledby="hr-about-title">
+      <div class="container">
+        <div class="hr-about__head">
+          <h2 class="hr-display" id="hr-about-title">Energia ininterrupta para operações que não podem parar.</h2>
+          <div>
+            <p class="hr-lead">Há 75 anos, a STEMAC projeta, fabrica, integra e mantém soluções de energia do agronegócio à indústria pesada, do pequeno comércio ao grande data center, da casa automatizada ao hospital de ponta.</p>
+            <a class="hr-btn hr-btn--primary" href="institucional.aspx">Conheça a STEMAC <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </div>
+        </div>
+
+        <dl class="hr-figures">
+          <div class="hr-figure"><dt>de atuação no mercado, sendo líder do segmento</dt><dd>75<small>anos</small></dd></div>
+          <div class="hr-figure"><dt>grupos geradores comercializados</dt><dd><span class="hr-plus">+</span>150<small>mil</small></dd></div>
+          <div class="hr-figure"><dt>países atendidos em todos os continentes</dt><dd><span class="hr-plus">+</span>30<small></small></dd></div>
+          <div class="hr-figure"><dt>atendimento técnico, 365 dias por ano, 24h por dia</dt><dd>24/7</dd></div>
+        </dl>
+
+        <div class="hr-plant">
+          <div class="hr-plant__media hr-gallery" data-hr-gallery data-interval="5000" role="region" aria-roledescription="carrossel" aria-label="Fotos da fábrica e da operação STEMAC">
+              <div class="hr-gallery__slides" aria-live="off">
+                <figure class="hr-gallery__slide is-active">
+                  <img src="images/home/fabrica-01-aerea.webp" width="1200" height="800" alt="Vista aérea da fábrica da STEMAC em Itumbiara (GO)">
+                  <figcaption>Unidade fabril em Itumbiara (GO)</figcaption>
+                </figure>
+                <figure class="hr-gallery__slide" aria-hidden="true">
+                  <img src="images/home/fabrica-02-inspecao.webp" width="1200" height="800" loading="lazy" alt="Dois técnicos da STEMAC conferindo uma prancheta diante de grupos geradores carenados no galpão da fábrica">
+                  <figcaption>Inspeção de grupos geradores na fábrica</figcaption>
+                </figure>
+                <figure class="hr-gallery__slide" aria-hidden="true">
+                  <img src="images/home/fabrica-03-equipe.webp" width="757" height="505" loading="lazy" alt="Equipe da STEMAC reunida diante do letreiro da empresa">
+                  <figcaption>Equipe própria, treinada na fábrica</figcaption>
+                </figure>
+                <figure class="hr-gallery__slide" aria-hidden="true">
+                  <img src="images/home/fabrica-04-pecas.webp" width="1200" height="800" loading="lazy" alt="Fachada do centro de distribuição STEMAC Serviços e Peças">
+                  <figcaption>Centro de distribuição de peças</figcaption>
+                </figure>
+              </div>
+              <div class="hr-gallery__nav">
+                <div class="hr-gallery__dots">
+                  <button type="button" class="hr-gallery__dot" data-hr-slide="0" aria-label="Foto 1 de 4: Unidade fabril em Itumbiara (GO)" aria-current="true"></button>
+                  <button type="button" class="hr-gallery__dot" data-hr-slide="1" aria-label="Foto 2 de 4: Inspeção de grupos geradores na fábrica"></button>
+                  <button type="button" class="hr-gallery__dot" data-hr-slide="2" aria-label="Foto 3 de 4: Equipe própria, treinada na fábrica"></button>
+                  <button type="button" class="hr-gallery__dot" data-hr-slide="3" aria-label="Foto 4 de 4: Centro de distribuição de peças"></button>
+                </div>
+                <button type="button" class="hr-gallery__toggle" data-hr-toggle aria-label="Pausar troca automática de fotos">
+                  <svg class="hr-gallery__icon-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
+                  <svg class="hr-gallery__icon-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+                </button>
+              </div>
+            </div>
+          <div>
+            <h3>A maior empresa de soluções em energia da América Latina.</h3>
+            <ol class="hr-steps hr-steps--stacked">
+              <li><strong>Missão</strong><span>Oferecer soluções em energia com responsabilidade socioambiental, gerando crescimento para os colaboradores e retorno para os acionistas.</span></li>
+              <li><strong>Visão</strong><span>Liderar o mercado brasileiro e ser referência mundial em soluções energéticas, unindo tradição e inovação.</span></li>
+              <li><strong>Valores</strong><span>Respeito ao cliente e aos colaboradores, parceria, eficácia, ética, responsabilidade social e sustentabilidade.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PORTFÓLIO ----------------------------------------------------- -->
+    <section class="hr-section hr-section--soft" id="solucoes" aria-labelledby="hr-portfolio-title">
+      <div class="container">
+        <div class="hr-head">
+          <div>
+            <h2 class="hr-title" id="hr-portfolio-title">Soluções para diferentes níveis de criticidade.</h2>
+          </div>
+          <div class="hr-head__aside">
+            <p>Cada equipamento é dimensionado pela nossa engenharia para o perfil da operação: emergência, horário de ponta ou geração contínua.</p>
+            <a class="hr-btn hr-btn--primary" href="#hr-contato" data-hr-assunto="Compra de Grupo Gerador">Falar com um especialista <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="hr-products">
+          <article class="hr-product">
+            <div class="hr-product__media"><img src="images/home/gerador-diesel.webp" width="700" height="453" loading="lazy" alt="Grupos geradores STEMAC a diesel, versões aberta e carenada"></div>
+            <h3 class="hr-product__name">Grupos geradores a diesel</h3>
+            <p class="hr-product__power">25 – 6.250<small>kVA</small></p>
+            <p class="hr-product__desc">Alta disponibilidade para aplicações críticas, industriais, comerciais e de infraestrutura.</p>
+            <a class="hr-btn hr-btn--primary" href="solucoes-em-geradores.aspx">Ver linha a diesel <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </article>
+
+          <article class="hr-product">
+            <div class="hr-product__media"><img src="images/home/gerador-gas.webp" width="720" height="401" loading="lazy" alt="Grupo gerador STEMAC a gás com motor Baudouin"></div>
+            <h3 class="hr-product__name">Grupos geradores a gás</h3>
+            <p class="hr-product__power">75 – 1.400<small>kVA</small></p>
+            <p class="hr-product__desc">Eficiência operacional e geração contínua para aplicações industriais e corporativas.</p>
+            <a class="hr-btn hr-btn--primary" href="GruposGeradoresGas.aspx">Ver linha a gás <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </article>
+
+          <article class="hr-product">
+            <div class="hr-product__media"><img src="images/home/data-center.webp" width="680" height="569" loading="lazy" alt="Grupo gerador DCP de alta potência para data center"></div>
+            <h3 class="hr-product__name">Data centers · Linha DCP</h3>
+            <p class="hr-product__power">1.250 – 5.625<small>kVA</small></p>
+            <p class="hr-product__desc">Para ambientes que exigem disponibilidade permanente e redução de ruído.</p>
+            <a class="hr-btn hr-btn--primary" href="geradores-data-centers.aspx">Ver linha para data centers <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BESS STEMAC ------------------------------------------------------
+         Versão enxuta: o detalhamento (como funciona, especificações, para
+         quem é indicado) fica na página do produto. -->
+    <section class="hr-section hr-section--navy" aria-labelledby="hr-bess-title">
+      <div class="container">
+        <div class="hr-bess">
+          <div class="hr-bess__text">
+            <span class="hr-badge">Novidade</span>
+            <h2 class="hr-title" id="hr-bess-title">Quando a rede cai, o&nbsp;BESS&nbsp;STEMAC entra em ação.</h2>
+            <p class="hr-lead">Armazenamento de energia em baterias que mantém suas cargas essenciais funcionando, sem fumaça e com ocupação mínima de espaço.</p>
+            <a class="hr-btn hr-btn--light" href="POWERBOX.aspx">Conhecer o BESS STEMAC <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </div>
+
+          <!-- Três imagens sem fundo, uma de cada vez, em rolagem infinita da direita para a esquerda (CSS puro). -->
+          <div class="hr-bess__visual">
+            <div class="hr-bess__track">
+              <div class="hr-bess__slide"><img src="images/home/bess-casa.webp" width="1056" height="543" loading="lazy" alt="Residência com painéis solares e o BESS STEMAC instalado na parede"></div>
+              <div class="hr-bess__slide"><img src="images/home/bess-inversor-baterias.webp" width="642" height="900" loading="lazy" alt="Inversor híbrido e duas baterias do BESS STEMAC"></div>
+              <div class="hr-bess__slide"><img src="images/home/bess-baterias.webp" width="705" height="900" loading="lazy" alt="Módulos de bateria de 10 kWh do BESS STEMAC"></div>
+              <!-- cópia da 1ª imagem: fecha o loop sem voltar para a direita -->
+              <div class="hr-bess__slide" aria-hidden="true"><img src="images/home/bess-casa.webp" width="1056" height="543" loading="lazy" alt=""></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. APLICAÇÕES ---------------------------------------------------- -->
+    <section class="hr-section hr-section--clip" aria-labelledby="hr-apps-title">
+      <div class="container">
+        <div class="hr-head">
+          <div>
+            <h2 class="hr-title" id="hr-apps-title">Presente onde a energia não pode faltar.</h2>
+          </div>
+          <div class="hr-head__aside">
+            <p>Cada segmento tem uma criticidade diferente. Nossa engenharia indica a solução certa para cada operação, da energia de emergência à geração contínua.</p>
+          </div>
+        </div>
+
+        <div class="hr-sectors" data-hr-carousel>
+          <ul class="hr-sectors__track" id="hr-sectors-track" tabindex="0" aria-label="Setores atendidos (role para o lado)">
+          <li class="hr-sector">
+            <div class="hr-sector__media hr-sector__media--industria"><img src="images/home/setor-industria.webp" width="720" height="900" loading="lazy" draggable="false" alt="Fábrica com linha de produção e pontes rolantes"></div>
+            <h3>Indústria</h3>
+            <p>Continuidade da produção e redução de custos no horário de ponta.</p>
+          </li>
+          <li class="hr-sector">
+            <div class="hr-sector__media hr-sector__media--construcao"><img src="images/home/setor-construcao.webp" width="720" height="900" loading="lazy" draggable="false" alt="Engenheiros em obra diante de andaimes e guindaste"></div>
+            <h3>Construção e infraestrutura</h3>
+            <p>Energia para canteiros de obras e grandes empreendimentos.</p>
+          </li>
+          <li class="hr-sector">
+            <div class="hr-sector__media hr-sector__media--agro"><img src="images/home/setor-agro.webp" width="720" height="900" loading="lazy" draggable="false" alt="Pivô de irrigação sobre plantação de milho"></div>
+            <h3>Agronegócio</h3>
+            <p>Irrigação, armazenagem e operação em áreas isoladas da rede elétrica.</p>
+          </li>
+          <li class="hr-sector">
+            <div class="hr-sector__media hr-sector__media--datacenter"><img src="images/home/setor-datacenter.webp" width="720" height="900" loading="lazy" draggable="false" alt="Racks de servidores em um data center"></div>
+            <h3>Data centers e telecom</h3>
+            <p>Disponibilidade permanente para infraestruturas críticas.</p>
+          </li>
+          <li class="hr-sector">
+            <div class="hr-sector__media hr-sector__media--saude"><img src="images/home/setor-saude.webp" width="720" height="900" loading="lazy" draggable="false" alt="Monitor de sinais vitais em uma sala de cirurgia"></div>
+            <h3>Hospitais e saúde</h3>
+            <p>Energia de emergência para cargas que não admitem falha.</p>
+          </li>
+          <li class="hr-sector">
+            <div class="hr-sector__media hr-sector__media--comercio"><img src="images/home/setor-comercio.webp" width="720" height="900" loading="lazy" draggable="false" alt="Edifício comercial com fachada de vidro"></div>
+            <h3>Comércio e serviços</h3>
+            <p>Lojas, escritórios e farmácias funcionando sem interrupção.</p>
+          </li>
+          <li class="hr-sector">
+            <div class="hr-sector__media hr-sector__media--residencias"><img src="images/home/setor-residencias.webp" width="720" height="900" loading="lazy" draggable="false" alt="Condomínio residencial com jardim e piscina"></div>
+            <h3>Residências e condomínios</h3>
+            <p>Elevadores, bombas e segurança sempre ativos.</p>
+          </li>
+          </ul>
+          <div class="hr-sectors__controls">
+            <div class="hr-sectors__progress" aria-hidden="true"><span></span></div>
+            <button class="hr-sectors__btn hr-sectors__btn--prev" type="button" aria-controls="hr-sectors-track" aria-label="Setor anterior" data-hr-prev><svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+            <button class="hr-sectors__btn" type="button" aria-controls="hr-sectors-track" aria-label="Próximo setor" data-hr-next><svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+          </div>
+        </div>
+
+        <p class="hr-more"><a class="hr-link" href="aplicacoes-e-referencias.aspx">Ver aplicações e referências <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- 5. FAQ ----------------------------------------------------------- -->
+    <section class="hr-section hr-section--soft" aria-labelledby="hr-faq-title">
+      <div class="container">
+        <div class="hr-faq-grid">
+          <div class="hr-faq-aside">
+            <h2 class="hr-title" id="hr-faq-title">Perguntas frequentes.</h2>
+            <p class="hr-faq-aside__text">Não encontrou sua resposta?</p>
+            <a class="hr-link" href="#hr-contato">Fale com o nosso time <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </div>
+
+          <div class="hr-faq">
+            <details name="hr-faq">
+              <summary>Grupo gerador ou BESS: qual é o ideal para mim?</summary>
+              <p>Depende da potência e da autonomia de que você precisa. Os grupos geradores atendem de 25 a 6.250 kVA e longos períodos sem energia. O BESS STEMAC atende cargas de 15 a 30 kW, sem ruído nem fumaça, e é indicado para residências, clínicas, escritórios e pequenos negócios. Nossa engenharia avalia o seu caso.</p>
+            </details>
+            <details name="hr-faq">
+              <summary>Como é feito o dimensionamento do equipamento?</summary>
+              <p>Nosso time de mais de 30 engenheiros e projetistas considera o perfil da operação, a criticidade da carga, a autonomia necessária, o ambiente de instalação, a expansão futura e a eficiência operacional. <a href="#hr-contato" data-hr-assunto="Compra de Grupo Gerador">Solicite seu estudo de viabilidade gratuito</a>.</p>
+            </details>
+            <details name="hr-faq">
+              <summary>Preciso ter painéis solares para usar o BESS STEMAC?</summary>
+              <p>Não. O BESS STEMAC carrega as baterias pela rede da concessionária. Painéis solares podem ser integrados ao inversor híbrido, existentes ou não, mas não são obrigatórios.</p>
+            </details>
+            <details name="hr-faq">
+              <summary>Vocês atendem em todo o Brasil?</summary>
+              <p>Sim. São mais de 150 técnicos próprios, treinados na fábrica, mais de 52 pontos de atendimento e 213 parceiros credenciados. O atendimento técnico funciona 24 horas por dia, 365 dias por ano, pelo 0800 789 3800. <a href="operacoes.aspx">Encontre a unidade mais próxima</a>.</p>
+            </details>
+            <details name="hr-faq">
+              <summary>Como funciona o suporte depois da compra?</summary>
+              <p>Mais de 60% dos incidentes são resolvidos remotamente, sem custo para o cliente, durante toda a vida do equipamento. Também oferecemos revisões programadas com planos personalizados de manutenção preventiva e manutenção corretiva em todo o país.</p>
+            </details>
+            <details name="hr-faq">
+              <summary>Onde compro peças originais?</summary>
+              <p>Na <a href="https://loja.stemac.com.br" target="_blank" rel="noopener">loja online STEMAC</a> ou pelo 0800 789 3800. Nosso centro de distribuição tem 25 mil SKUs e mais de 130 mil itens em estoque, com envio para capitais em até 24 horas e garantia de 6 meses.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTATO --------------------------------------------------------
+         Formulário enxuto (8 campos) no lugar dos 15 de contato.aspx.
+         Os "name" seguem os campos de contato.aspx para reaproveitar o envio.
+         Em WebForms a página já está dentro de <form runat="server">: converter
+         este <form> em <div> e os campos em asp:TextBox/DropDownList mantendo
+         as classes (ver guia na auditoria). -->
+    <section class="hr-section" id="hr-contato" aria-labelledby="hr-contato-title">
+      <div class="container">
+        <div class="hr-contact-grid">
+          <div class="hr-contact-aside">
+            <h2 class="hr-title" id="hr-contato-title">Fale com nosso time.</h2>
+            <p class="hr-lead">Conte o que a sua operação precisa e vamos desenhar juntos a solução ideal para o seu negócio.</p>
+          </div>
+
+          <form class="hr-form" action="contato.aspx" method="post" novalidate data-hr-form>
+            <div class="hr-field hr-field--full">
+              <label for="hr-assunto">Assunto</label>
+              <select id="hr-assunto" name="Assunto" required>
+                    <option value="Compra de Grupo Gerador">Compra de grupo gerador</option>
+                    <option value="BESS STEMAC">BESS STEMAC</option>
+                    <option value="Compra de Peças">Compra de peças</option>
+                    <option value="Contratação de Atendimento Técnico">Atendimento técnico</option>
+                    <option value="Solicitação de Entrega Técnica">Entrega técnica</option>
+                    <option value="Departamento de Exportação">Exportação</option>
+                    <option value="Parceiro Comercial">Parceiro comercial</option>
+                    <option value="Outros">Outros</option>
+              </select>
+            </div>
+            <div class="hr-field">
+              <label for="hr-nome">Nome Completo</label>
+              <input id="hr-nome" name="Nome" type="text" autocomplete="name" placeholder="Ex.: Maria Silva" required>
+            </div>
+            <div class="hr-field">
+              <label for="hr-empresa">Empresa <span class="hr-optional">(opcional)</span></label>
+              <input id="hr-empresa" name="Empresa" type="text" autocomplete="organization" placeholder="Ex.: Indústria ABC Ltda.">
+            </div>
+            <div class="hr-field">
+              <label for="hr-email">E-mail</label>
+              <input id="hr-email" name="Email" type="email" autocomplete="email" inputmode="email" placeholder="nome@empresa.com.br" required>
+            </div>
+            <div class="hr-field">
+              <label for="hr-telefone">Telefone</label>
+              <input id="hr-telefone" name="Telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+            </div>
+            <div class="hr-field hr-field--city">
+              <label for="hr-cidade">Cidade</label>
+              <input id="hr-cidade" name="Cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Porto Alegre" required>
+            </div>
+            <div class="hr-field hr-field--uf">
+              <label for="hr-estado">UF</label>
+              <select id="hr-estado" name="Estado" autocomplete="address-level1" required>
+                <option value="" disabled selected>Selecione</option>
+                    <option>AC</option>
+                    <option>AL</option>
+                    <option>AP</option>
+                    <option>AM</option>
+                    <option>BA</option>
+                    <option>CE</option>
+                    <option>DF</option>
+                    <option>ES</option>
+                    <option>GO</option>
+                    <option>MA</option>
+                    <option>MT</option>
+                    <option>MS</option>
+                    <option>MG</option>
+                    <option>PA</option>
+                    <option>PB</option>
+                    <option>PR</option>
+                    <option>PE</option>
+                    <option>PI</option>
+                    <option>RJ</option>
+                    <option>RN</option>
+                    <option>RS</option>
+                    <option>RO</option>
+                    <option>RR</option>
+                    <option>SC</option>
+                    <option>SP</option>
+                    <option>SE</option>
+                    <option>TO</option>
+              </select>
+            </div>
+            <div class="hr-field hr-field--full">
+              <label for="hr-mensagem">Mensagem</label>
+              <textarea id="hr-mensagem" name="Mensagem" rows="5" placeholder="Conte sobre a sua operação: tipo de carga, potência estimada e local de instalação." required></textarea>
+            </div>
+            <label class="hr-check hr-field--full">
+              <input type="checkbox" name="ReceberEmail">
+              <span>Quero receber informações da STEMAC por e-mail.</span>
+            </label>
+            <div class="hr-form__submit hr-field--full">
+              <p>Ao enviar, você concorda com a <a href="Termos-de-uso.aspx">Política de Privacidade</a>.</p>
+              <button class="hr-btn hr-btn--primary" type="submit">Enviar mensagem <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+            </div>
+            <div class="hr-form__success hr-field--full" role="status" hidden>
+              <strong>Mensagem enviada.</strong> Obrigado! Nosso time vai retornar o seu contato em breve.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria da fábrica: troca automática a cada 5 s (sem biblioteca).
+         Pausa ao passar o mouse, ao focar com teclado, com a aba oculta e no
+         botão de pausa. Sem troca automática para "reduzir movimento". -->
+    <script>
+    (function () {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-hr-gallery]'), function (root) {
+        var slides = root.querySelectorAll('.hr-gallery__slide');
+        var dots = root.querySelectorAll('.hr-gallery__dot');
+        var toggle = root.querySelector('[data-hr-toggle]');
+        var delay = parseInt(root.getAttribute('data-interval'), 10) || 5000;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var current = 0, timer = null, userPaused = reduce, hover = false;
+        function show(i) {
+          current = (i + slides.length) % slides.length;
+          for (var k = 0; k < slides.length; k++) {
+            var on = k === current;
+            slides[k].classList.toggle('is-active', on);
+            if (on) { slides[k].removeAttribute('aria-hidden'); } else { slides[k].setAttribute('aria-hidden', 'true'); }
+            if (on) { dots[k].setAttribute('aria-current', 'true'); } else { dots[k].removeAttribute('aria-current'); }
+          }
+        }
+        function stop() { clearInterval(timer); timer = null; }
+        function start() { stop(); if (!userPaused && !hover && !document.hidden) timer = setInterval(function () { show(current + 1); }, delay); }
+        function setPaused(p) {
+          userPaused = p;
+          root.classList.toggle('is-paused', p);
+          toggle.setAttribute('aria-label', p ? 'Retomar troca automática de fotos' : 'Pausar troca automática de fotos');
+          start();
+        }
+        Array.prototype.forEach.call(dots, function (d) {
+          d.addEventListener('click', function () { show(parseInt(d.getAttribute('data-hr-slide'), 10)); start(); });
+        });
+        toggle.addEventListener('click', function () { setPaused(!userPaused); });
+        root.addEventListener('mouseenter', function () { hover = true; stop(); });
+        root.addEventListener('mouseleave', function () { hover = false; start(); });
+        root.addEventListener('focusin', function () { hover = true; stop(); });
+        root.addEventListener('focusout', function () { hover = false; start(); });
+        document.addEventListener('visibilitychange', start);
+        setPaused(userPaused);
+      });
+    })();
+    </script>
+
+    <!-- Carrossel de setores: setas, barra de progresso e arraste com o mouse
+         pela imagem do card (sem biblioteca). No toque, a rolagem é nativa.
+         Sem JS, a rolagem nativa continua funcionando (toque, trackpad, teclado). -->
+    <script>
+    (function () {
+      var roots = document.querySelectorAll('[data-hr-carousel]');
+      Array.prototype.forEach.call(roots, function (root) {
+        var track = root.querySelector('.hr-sectors__track');
+        var prev = root.querySelector('[data-hr-prev]');
+        var next = root.querySelector('[data-hr-next]');
+        var thumb = root.querySelector('.hr-sectors__progress span');
+        function step() {
+          var card = track.querySelector('.hr-sector');
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+          return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+        }
+        function update() {
+          var max = track.scrollWidth - track.clientWidth;
+          var ratio = track.clientWidth / track.scrollWidth;
+          thumb.style.width = (ratio * 100) + '%';
+          thumb.style.left = (max > 0 ? (track.scrollLeft / track.scrollWidth) * 100 : 0) + '%';
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft >= max - 2;
+        }
+        function go(dir) {
+          track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+          setTimeout(update, 450);   /* garante a atualização mesmo se o evento de scroll atrasar */
+        }
+        prev.addEventListener('click', function () { go(-1); });
+        next.addEventListener('click', function () { go(1); });
+        track.addEventListener('scroll', update, { passive: true });
+        track.addEventListener('scrollend', update);
+        window.addEventListener('resize', update);
+
+        /* Arraste com mouse/caneta pela imagem do card (toque usa a rolagem nativa) */
+        var drag = null;
+        function cardIndexAt(left) { return Math.round(left / step()); }
+        track.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'touch' || e.button !== 0) return;
+          if (!e.target.closest('.hr-sector__media')) return;
+          drag = { x: e.clientX, left: track.scrollLeft, start: cardIndexAt(track.scrollLeft), id: e.pointerId, moved: false };
+          try { track.setPointerCapture(e.pointerId); } catch (err) {}
+          track.classList.add('is-dragging');
+          e.preventDefault();
+        });
+        track.addEventListener('pointermove', function (e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var dx = e.clientX - drag.x;
+          if (Math.abs(dx) > 3) drag.moved = true;
+          track.scrollLeft = drag.left - dx;
+        });
+        function endDrag(e) {
+          if (!drag || e.pointerId !== drag.id) return;
+          var dx = e.clientX - drag.x, target;
+          if (Math.abs(dx) > 60) { target = drag.start + (dx < 0 ? 1 : -1); }   /* arraste decidido: avança/volta 1 card */
+          else { target = cardIndexAt(track.scrollLeft); }                      /* arraste curto: encaixa no mais próximo */
+          track.classList.remove('is-dragging');
+          track.scrollTo({ left: Math.max(0, target) * step(), behavior: 'smooth' });
+          setTimeout(update, 450);
+          drag = null;
+        }
+        track.addEventListener('pointerup', endDrag);
+        track.addEventListener('pointercancel', endDrag);
+        update();
+      });
+    })();
+    </script>
+
+    <!-- FAQ: uma pergunta aberta por vez. O atributo name="hr-faq" nos <details>
+         já faz isso nos navegadores atuais; este script cobre os mais antigos. -->
+    <script>
+    (function () {
+      var items = document.querySelectorAll('.hr-faq details');
+      Array.prototype.forEach.call(items, function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          Array.prototype.forEach.call(items, function (o) { if (o !== d && o.open) o.open = false; });
+        });
+      });
+    })();
+    </script>
+
+    <!-- Formulário: pré-seleciona o assunto a partir dos botões da página.
+         O bloco marcado "APENAS PROTÓTIPO" simula o envio; em produção o envio
+         é feito pelo servidor (handler de contato.aspx). -->
+    <script>
+    (function () {
+      var form = document.querySelector('[data-hr-form]');
+      if (!form) return;
+      var assunto = form.querySelector('#hr-assunto');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-hr-assunto]'), function (a) {
+        a.addEventListener('click', function () { assunto.value = a.getAttribute('data-hr-assunto'); });
+      });
+      form.addEventListener('submit', function (e) {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          form.classList.add('hr-form--validated');
+          var first = form.querySelector(':invalid');
+          if (first) first.focus();
+          return;
+        }
+        /* APENAS PROTÓTIPO: simula o envio bem-sucedido */
+        e.preventDefault();
+        form.querySelector('.hr-form__success').hidden = false;
+        form.querySelector('button[type="submit"]').disabled = true;
+      });
+    })();
+    </script>
+
+    <!-- Dados estruturados (SEO): perguntas frequentes -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Grupo gerador ou BESS: qual é o ideal para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da potência e da autonomia de que você precisa. Os grupos geradores atendem de 25 a 6.250 kVA e longos períodos sem energia. O BESS STEMAC atende cargas de 15 a 30 kW, sem ruído nem fumaça, e é indicado para residências, clínicas, escritórios e pequenos negócios. Nossa engenharia avalia o seu caso."}},
+        {"@type": "Question", "name": "Como é feito o dimensionamento do equipamento?", "acceptedAnswer": {"@type": "Answer", "text": "Nosso time de mais de 30 engenheiros e projetistas considera o perfil da operação, a criticidade da carga, a autonomia necessária, o ambiente de instalação, a expansão futura e a eficiência operacional."}},
+        {"@type": "Question", "name": "Preciso ter painéis solares para usar o BESS STEMAC?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O BESS STEMAC carrega as baterias pela rede da concessionária. Painéis solares podem ser integrados ao inversor híbrido, existentes ou não, mas não são obrigatórios."}},
+        {"@type": "Question", "name": "Vocês atendem em todo o Brasil?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. São mais de 150 técnicos próprios, treinados na fábrica, mais de 52 pontos de atendimento e 213 parceiros credenciados. O atendimento técnico funciona 24 horas por dia, 365 dias por ano, pelo 0800 789 3800."}},
+        {"@type": "Question", "name": "Como funciona o suporte depois da compra?", "acceptedAnswer": {"@type": "Answer", "text": "Mais de 60% dos incidentes são resolvidos remotamente, sem custo para o cliente, durante toda a vida do equipamento. Também oferecemos revisões programadas com planos personalizados de manutenção preventiva e manutenção corretiva em todo o país."}},
+        {"@type": "Question", "name": "Onde compro peças originais?", "acceptedAnswer": {"@type": "Answer", "text": "Na loja online STEMAC (loja.stemac.com.br) ou pelo 0800 789 3800. Nosso centro de distribuição tem 25 mil SKUs e mais de 130 mil itens em estoque, com envio para capitais em até 24 horas e garantia de 6 meses."}}
+      ]
+    }
+    </script>
+
+<!-- =====================================================================
+     FIM DO REFRESH DA HOME
+     ===================================================================== -->
+
+  </main>
+
+  <!-- =====================================================================
+       INÍCIO DO RODAPÉ (global)
+       Substitui o <footer class="c-layout-footer ..."> da master page.
+       CSS: footer-refresh.css, carregado em todas as páginas.
+       ===================================================================== -->
+  <footer class="hr-footer" id="rodape">
+
+    <!-- Faixa de chamada omitida na home: o formulário de contato fica logo acima. -->
+
+    <div class="container hr-footer__body">
+      <div class="hr-footer__top">
+        <div>
+          <a class="hr-footer__logo" href="Default.aspx"><img src="images/home/logo-stemac-75-branco.svg" width="240" height="48" alt="STEMAC 75 anos, página inicial"></a>
+          <p class="hr-footer__tagline">Energia ininterrupta para operações que não podem parar, desde 1951.</p>
+          <ul class="hr-footer__social" aria-label="STEMAC nas redes sociais">
+            <li><a href="https://www.facebook.com/stemacgruposgeradores/" target="_blank" rel="noopener" aria-label="STEMAC no Facebook (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/stemacoficial/" target="_blank" rel="noopener" aria-label="STEMAC no Instagram (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/stemac/" target="_blank" rel="noopener" aria-label="STEMAC no LinkedIn (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/user/STEMACGeradores" target="_blank" rel="noopener" aria-label="STEMAC no YouTube (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-73.74,65-40,28A8,8,0,0,1,108,156V100a8,8,0,0,1,12.59-6.55l40,28a8,8,0,0,1,0,13.1Z"/></svg></a></li>
+          </ul>
+        </div>
+        <ul class="hr-footer__phones" aria-label="Telefones de atendimento">
+          <li><span>Vendas</span><a href="tel:08007233800">0800 723 3800</a></li>
+          <li><span>Assistência técnica 24h</span><a href="tel:08007893800">0800 789 3800</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/5551992909598" target="_blank" rel="noopener">(51) 99290-9598<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="hr-footer__nav" aria-label="Mapa do site">
+        <div class="hr-footer__col">
+          <h2>Produtos</h2>
+          <ul>
+              <li><a href="solucoes-em-geradores.aspx">Grupos geradores a diesel</a></li>
+              <li><a href="minigen-pro.aspx">Minigen PRO</a></li>
+              <li><a href="GruposGeradoresGas.aspx">Grupos geradores a gás</a></li>
+              <li><a href="geradores-data-centers.aspx">Data centers</a></li>
+              <li><a href="POWERBOX.aspx">BESS STEMAC</a></li>
+              <li><a href="paineis-de-controle-e-forca.aspx">Painéis e monitoramento</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>Serviços</h2>
+          <ul>
+              <li><a href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+              <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener">Loja de peças <span class="hr-footer__nowrap">online<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="financeiro.aspx">Área do cliente</a></li>
+              <li><a href="exportacao.aspx">Exportação</a></li>
+              <li><a href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>A STEMAC</h2>
+          <ul>
+              <li><a href="institucional.aspx">A STEMAC</a></li>
+              <li><a href="institucional.aspx#fabrica">Fábrica e estrutura</a></li>
+              <li><a href="institucional.aspx#qualidade">Qualidade e certificações</a></li>
+              <li><a href="governanca-corporativa.aspx">Governança e sustentabilidade</a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener">Trabalhe <span class="hr-footer__nowrap">conosco<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="http://www.blogstemac.com.br/" target="_blank" rel="noopener"><span class="hr-footer__nowrap">Blog<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col hr-footer__col--contact">
+          <h2>Contato</h2>
+          <ul class="hr-footer__contact">
+            <li><small>Administração, financeiro, RH e compras</small><a href="tel:+555121313800">(51) 2131-3800</a></li>
+            <li><small>E-mail</small><a href="mailto:stemac@stemac.com.br">stemac@stemac.com.br</a></li>
+            <li><small>Sede administrativa</small><span>Av. Severo Dullius, 1395 - Anchieta, Porto Alegre - RS</span></li>
+            <li><small>Unidade fabril</small><span>KM 692, BR-153, 7015 - Distrito Agroindustrial II, Itumbiara - GO</span></li>
+            <li><a class="hr-footer__more" href="contato.aspx#unidades">Localize a unidade mais próxima <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="hr-footer__legal">
+        <!-- Em produção, ano automático: © <%= DateTime.Now.Year %> -->
+        <p>© 2026 STEMAC. Todos os direitos reservados.</p>
+        <ul>
+          <li><a href="politica-de-privacidade.aspx">Política de privacidade</a></li>
+          <li><a href="politica-de-privacidade.aspx#cookies">Preferências de cookies</a></li>
+          <li><a href="contato.aspx">Aviso sobre fraudes em boletos</a></li>
+        </ul>
+        <a class="hr-footer__totop" href="#topo">Voltar ao topo <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <!-- ===================== FIM DO RODAPÉ ===================== -->
+
+  <!-- Chat Octadesk: o único widget flutuante do site (mesmo código que já roda na master page).
+       O botão flutuante do WhatsApp (link tintim.link) sai; o WhatsApp continua no rodapé. -->
+  <script>
+    (function (o, c, t, a, d, e, s) {
+      o.octadesk = o.octadesk || {};
+      o.octadesk.chatOptions = { subDomain: a, showButton: d, openOnMessage: e, hide: s };
+      var bd = c.getElementsByTagName('body')[0];
+      var sc = c.createElement('script'); sc.async = 1; sc.src = t; bd.appendChild(sc);
+    })(window, document, 'https://cdn.octadesk.com/embed.js', 'stemac', 'true', 'true', 'false');
+  </script>
+
+</body>
+</html>

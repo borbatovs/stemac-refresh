@@ -1,0 +1,160 @@
+/* ==========================================================================
+   STEMAC — Rodapé global (refresh)
+   Arquivo independente do home-refresh.css: o rodapé fica na master page e
+   este CSS deve ser carregado em TODAS as páginas (depois do custom.css).
+   Prefixo .hr-footer para não conflitar com o tema JANGO / Bootstrap 3.
+   Medidas em px (o Bootstrap 3 define html { font-size: 10px }).
+   Dependência: Montserrat 400/500/600 (já carregada no site; ver nota do peso 500).
+   ========================================================================== */
+
+.hr-footer {
+  --f-bg: #021d49;
+  --f-ink: #ffffff;
+  --f-text: rgba(255, 255, 255, .74);     /* ~9:1 sobre o azul */
+  --f-muted: rgba(255, 255, 255, .58);    /* ~6:1 sobre o azul */
+  --f-rule: rgba(255, 255, 255, .14);
+  --f-red: #e30614;
+  --f-ease: cubic-bezier(.2, .7, .2, 1);
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--f-text);
+  background: var(--f-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.hr-footer *, .hr-footer *::before, .hr-footer *::after { box-sizing: border-box; }
+.hr-footer h2, .hr-footer p, .hr-footer ul { margin: 0; padding: 0; }
+.hr-footer ul { list-style: none; }
+.hr-footer img { display: block; max-width: 100%; height: auto; }
+.hr-footer a { color: inherit; text-decoration: none; transition: color .2s var(--f-ease); }
+.hr-footer a:hover { color: var(--f-ink); }
+.hr-footer a:focus-visible { outline: 2px solid #8fb8ff; outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- Faixa de chamada (páginas internas; omitida na home) ---------- */
+.hr-footer__cta { border-bottom: 1px solid var(--f-rule); }
+.hr-footer__cta .container { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 56px; padding-bottom: 56px; }
+/* Bootstrap 3: o clearfix (::before/::after) do .container vira item flex e desalinha o conteúdo */
+.hr-footer__cta .container::before, .hr-footer__cta .container::after { display: none; }
+.hr-footer__cta h2 { font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -.025em; color: var(--f-ink); max-width: 20ch; }
+.hr-footer__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--f-ink);
+  color: var(--f-bg) !important;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hr-footer__btn:hover { background: #e9edf3; }
+
+/* ---------- Corpo ---------- */
+.hr-footer__body { padding-top: 80px; padding-bottom: 32px; }
+
+/* Topo: marca + telefones principais */
+.hr-footer__top { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; padding-bottom: 56px; }
+.hr-footer__logo { display: inline-block; }
+.hr-footer__logo img { width: 240px; }   /* SVG oficial 75 anos; abaixo de ~48px de altura a frase do logo fica ilegível */
+.hr-footer__tagline { margin-top: 24px !important; max-width: 34ch; font-size: 16px; color: var(--f-text); }
+
+.hr-footer__social { display: flex; gap: 12px; margin-top: 32px !important; }
+.hr-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--f-rule);
+  border-radius: 50%;
+  color: var(--f-ink);
+  transition: background-color .2s var(--f-ease), color .2s var(--f-ease), border-color .2s var(--f-ease);
+}
+.hr-footer__social a:hover { background: var(--f-ink); color: var(--f-bg); border-color: var(--f-ink); }
+.hr-footer__social svg { width: 20px; height: 20px; fill: currentColor; }   /* Phosphor (fill): o desenho tem margem interna */
+
+.hr-footer__phones { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--f-rule); }
+.hr-footer__phones li { padding: 24px 16px 0 0; }
+.hr-footer__phones li + li { padding-left: 24px; border-left: 1px solid var(--f-rule); }
+.hr-footer__phones span { display: block; font-size: 13px; color: var(--f-muted); }
+.hr-footer__phones a {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  color: var(--f-ink);
+  white-space: nowrap;
+}
+.hr-footer__phones a:hover { color: var(--f-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* Mapa do site */
+.hr-footer__nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.25fr;
+  gap: 32px;
+  padding: 48px 0;
+  border-top: 1px solid var(--f-rule);
+}
+.hr-footer__nav h2 { margin-bottom: 16px !important; font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--f-ink); }
+.hr-footer__nav li a, .hr-footer__nav li > span { display: inline-block; padding: 5px 0; }
+.hr-footer__nav li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.hr-footer__ext { display: inline; width: 10px; height: 10px; margin-left: 6px; vertical-align: baseline; opacity: .7; }   /* ícone de link externo: acompanha a última palavra */
+
+.hr-footer__contact li { padding: 5px 0; }
+.hr-footer__contact li + li { margin-top: 8px; }
+.hr-footer__contact small { display: block; font-size: 13px; color: var(--f-muted); }
+.hr-footer__contact li a, .hr-footer__contact li > span { padding: 0; color: var(--f-ink); }
+.hr-footer__contact .hr-footer__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--f-text); font-weight: 600; }
+.hr-footer__arrow { width: 14px; height: 14px; flex: none; transition: transform .2s var(--f-ease); }
+.hr-footer a:hover .hr-footer__arrow { transform: translateX(3px); }
+
+/* Linha legal */
+.hr-footer__legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  border-top: 1px solid var(--f-rule);
+  font-size: 13px;
+  color: var(--f-muted);
+}
+.hr-footer__legal ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.hr-footer__legal a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hr-footer__totop { display: inline-flex; align-items: center; gap: 8px; color: var(--f-text); font-weight: 600; }
+.hr-footer__totop svg { width: 14px; height: 14px; transform: rotate(-90deg); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1199px) {
+  .hr-footer__phones a { font-size: 19px; }
+}
+@media (max-width: 991px) {
+  .hr-footer__top { grid-template-columns: 1fr; gap: 48px; }
+  .hr-footer__nav { grid-template-columns: repeat(2, 1fr); gap: 40px 32px; }
+  .hr-footer__cta .container { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 767px) {
+  .hr-footer__body { padding-top: 56px; }
+  .hr-footer__cta h2 { font-size: 26px; }
+  .hr-footer__phones { grid-template-columns: 1fr; }
+  .hr-footer__phones li, .hr-footer__phones li + li { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--f-rule); }
+  .hr-footer__phones li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hr-footer__phones a { font-size: 22px; }
+  .hr-footer__nav { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .hr-footer__col--contact { grid-column: 1 / -1; }
+  .hr-footer__nav li a, .hr-footer__nav li > span { padding: 10px 0; }   /* área de toque ≥ 44px */
+  .hr-footer__contact li a, .hr-footer__contact li > span { padding: 4px 0; }   /* rótulo e valor juntos */
+  .hr-footer__legal { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hr-footer * { transition: none !important; }
+}
+
+.hr-footer__nowrap { white-space: nowrap; }   /* mantém a última palavra junto do ícone de link externo */

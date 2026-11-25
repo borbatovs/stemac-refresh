@@ -1,0 +1,7 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Python (script de sincronização do protótipo)
+__pycache__/
+*.pyc
