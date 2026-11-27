@@ -29,7 +29,8 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
 | `home-refresh.css` | `/css/home-refresh.css` | Default.aspx, depois do `custom.css` |
 | `header-refresh.css` | `/css/header-refresh.css` | Master page, depois do `custom.css` |
 | `header-refresh.js` | `/js/header-refresh.js` | Master page, logo depois do `<header>` |
-| `footer-refresh.css` | `/css/footer-refresh.css` | Master page, depois do `custom.css` |
+| `footer-refresh.css` | `/css/footer-refresh.css` | Master page, depois do `custom.css` (inclui o banner de cookies e o botão do WhatsApp) |
+| `consentimento-refresh.js` | `/js/consentimento-refresh.js` | Master page, no fim do `<body>`, depois do banner de cookies |
 | `images/home/` (inclui `clientes/`) | `/images/home/` | — |
 
 - **Não subir** as versões antigas do hero, sem uso: `hero-terra-*.webp` e `hero-equipe-*.webp`. Também não subir os arquivos só do protótipo: `proto.css`, `proto.js`, `sincronizar.py` e a pasta `_partes/` (header e rodapé compartilhados entre as páginas do protótipo).
@@ -68,7 +69,22 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
    - Criar o `robots.txt` com `Sitemap: https://www.stemac.com.br/sitemap.xml`.
    - Adicionar Open Graph, `rel="canonical"` e schema `Organization`.
    - GTM: deixar um só ID e disparar a conversão do Ads só no envio do formulário (validar com quem gerencia a mídia).
-   - Cookies: botão "Recusar" no banner e tags só depois do consentimento (LGPD).
+   - **Cookies (LGPD):** trocar o `#BannerCookie` atual, que só tem "Aceitar todos", e o `js/lgpd.js` pelo banner novo (bloco `data-hr-cookie` do rodapé do protótipo) e por `consentimento-refresh.js`.
+     - O banner tem "Aceitar todos" e "Recusar opcionais", com o mesmo peso visual, e "Personalizar", que abre a central de preferências da política de privacidade (`politica-de-privacidade.aspx#preferencias`). Ele não bloqueia a página.
+     - A escolha fica no cookie `stemac_consentimento` (365 dias, `SameSite=Lax`, `Secure`), no formato `v1|analiticos=1|marketing=0|publicidade=0`. Quem já aceitou no site atual (`lgpdCookie=Aceito`) não vê o banner de novo.
+     - **Tags só depois do consentimento (Google Consent Mode v2):** no `<head>` da master page, **antes** do snippet do GTM, declarar o padrão negado:
+       ```html
+       <script>
+         window.dataLayer = window.dataLayer || [];
+         function gtag(){dataLayer.push(arguments);}
+         gtag('consent', 'default', {
+           ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+           analytics_storage: 'denied', personalization_storage: 'denied', wait_for_update: 500
+         });
+       </script>
+       ```
+       O `consentimento-refresh.js` envia o `gtag('consent', 'update', …)` com a escolha (analíticos → `analytics_storage`; marketing → `personalization_storage`; publicidade → `ad_storage`, `ad_user_data` e `ad_personalization`) e o evento `consentimento_atualizado` no `dataLayer`. No GTM, as tags de Analytics e Ads passam a respeitar o consentimento (configuração de consentimento de cada tag); tags de terceiros sem suporte ao Consent Mode disparam só no evento `consentimento_atualizado` com a categoria aceita.
+     - A tag `gtag/js?id=AW-…` carregada direto no `<head>` hoje deve passar para dentro do GTM, para obedecer ao mesmo consentimento.
    - **Widgets:** manter só o botão flutuante do WhatsApp e remover o chat Octadesk (o script com `subDomain: 'stemac'`, que fica na master page). O botão continua com o mesmo link do site atual (`tintim.link/whatsapp/61a454f5-…`, logo depois de `<!--//btn-Whats-->`), que leva ao (51) 99290-9598 e mantém o rastreio do Tintim. Trocar o `<a>` com estilo inline pelo componente `.hr-whats` do protótipo (`_partes/rodape.html` + `footer-refresh.css`). Ele fica na master page e vale para todas as páginas: verde do WhatsApp (`#25d366`), logo oficial do WhatsApp em SVG inline (exceção à regra dos ícones Phosphor, para o visitante reconhecer o botão na hora), nome acessível e efeito de pulso, que fica desligado para quem pede menos animação (`prefers-reduced-motion`). Os blocos comentados do botão antigo (`api.whatsapp.com`, `fechaFloat`) e os estilos `.float`, `.float2` e `.floatX` podem sair.
    - Header: corrigir "Econtre" no atributo `title` e o `<a>` envolvendo `<li>`.
    - Servidor: remover os cabeçalhos `X-AspNet-Version` e `X-Powered-By` (web.config) e renovar o certificado HTTPS do blog.

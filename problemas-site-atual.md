@@ -7,9 +7,9 @@ O refresh cobre o site inteiro, em duas frentes:
 
 | Frente | Áreas | Problemas | ✅ | ⏳ | Guia |
 |---|---|---|---|---|---|
-| **1 · Home e master page** | Home, header, rodapé e base técnica | 33 | 23 | 10 | [guia-implementacao-home.md](guia-implementacao-home.md) |
+| **1 · Home e master page** | Home, header, rodapé e base técnica | 33 | 24 | 9 | [guia-implementacao-home.md](guia-implementacao-home.md) |
 | **2 · Páginas internas** | Dados desatualizados e páginas internas | 34 | 28 | 6 | [guia-paginas-internas.md](guia-paginas-internas.md) |
-| **Total** | | **67** | **51** | **16** | |
+| **Total** | | **67** | **52** | **15** | |
 
 ---
 
@@ -66,7 +66,7 @@ Tudo aqui fica na master page e vale para o site inteiro.
 | 🟡 | robots.txt retorna 404 | ⏳ |
 | 🟡 | Sem Open Graph, canonical e schema `Organization` | ⏳ |
 | 🟡 | Dois IDs de GTM; o evento de conversão do Ads dispara em toda visita | ⏳ Validar com a mídia |
-| 🟡 | Banner de cookies sem opção de recusar; GTM dispara antes do consentimento | ⏳ |
+| 🟡 | Banner de cookies sem opção de recusar; GTM dispara antes do consentimento | ✅ Banner com "Recusar opcionais" e central de preferências; tags com Google Consent Mode (padrão negado), conforme o guia |
 | 🟡 | Blog sem certificado HTTPS válido | ⏳ |
 | 🟢 | Cabeçalhos `X-AspNet-Version` e `X-Powered-By` expõem versões | ⏳ |
 

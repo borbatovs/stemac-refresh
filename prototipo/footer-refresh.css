@@ -193,3 +193,40 @@
   .hr-whats::before, .hr-whats::after { display: none; }
   .hr-whats:hover, .hr-whats:focus { transform: none; }
 }
+
+/* ---------- Banner de cookies (global; LGPD) ----------
+   Cartão fixo no canto inferior esquerdo (o direito é do botão do WhatsApp); no celular, faixa inteira.
+   Aceitar e recusar com o mesmo peso visual. Sem tokens: o rodapé não depende de home-refresh.css. */
+.hr-cookie {
+  position: fixed; left: 24px; bottom: 24px; z-index: 1000;
+  width: 420px; max-width: calc(100% - 48px); padding: 24px;
+  border: 1px solid #e4e7ec; border-radius: 12px; background: #fff;
+  box-shadow: 0 24px 48px rgba(2, 29, 73, .16);
+  font-family: 'Montserrat', sans-serif; color: #4b5563; -webkit-font-smoothing: antialiased;
+  animation: hr-cookie-entra .3s cubic-bezier(.2, .7, .2, 1);
+}
+.hr-cookie[hidden] { display: none; }
+.hr-cookie *, .hr-cookie *::before, .hr-cookie *::after { box-sizing: border-box; }
+.hr-cookie__titulo { margin: 0; font-family: inherit; font-size: 16px; line-height: 1.3; font-weight: 600; color: #021d49; text-transform: none; letter-spacing: 0; }
+.hr-cookie__texto { margin: 8px 0 0; font-size: 14px; line-height: 1.55; }
+.hr-cookie__texto a, .hr-cookie__link { color: #021d49; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hr-cookie__acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.hr-cookie__btn {
+  min-height: 44px; padding: 10px 16px; border: 1px solid #0b1526; border-radius: 999px; background: #fff; cursor: pointer;
+  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; color: #0b1526;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.hr-cookie__btn:hover { background: #0b1526; color: #fff; }
+.hr-cookie__btn--primario { border-color: #021d49; background: #021d49; color: #fff; }
+.hr-cookie__btn--primario:hover { border-color: #0b1526; background: #0b1526; }
+.hr-cookie__link { display: inline-block; margin-top: 14px; font-size: 14px; }
+.hr-cookie__btn:focus-visible, .hr-cookie a:focus-visible { outline: 2px solid #5b9bff; outline-offset: 3px; }
+.hr-cookie__texto a:hover, .hr-cookie__link:hover { color: #e30614; }
+@keyframes hr-cookie-entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 767px) {
+  .hr-cookie { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; padding: 20px; }
+  /* com o banner aberto, o botão do WhatsApp sobe para não ficar por cima dele */
+  .hr-cookie-aberto .hr-whats { bottom: calc(var(--hr-cookie-h, 0px) + 24px); }
+}
+@media (prefers-reduced-motion: reduce) { .hr-cookie { animation: none; } .hr-cookie__btn { transition: none; } }
+
