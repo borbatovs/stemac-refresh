@@ -15,9 +15,9 @@ Referência: [prototipo/GruposGeradoresGas.html](prototipo/GruposGeradoresGas.ht
 - **Rodapé:** nas internas, a faixa "Solicite gratuitamente seu estudo de viabilidade" fica ativa.
 - **No protótipo:** header e rodapé ficam em `prototipo/_partes/`; depois de editá-los, rodar `python3 sincronizar.py` na pasta `prototipo/` para aplicar em todas as páginas. Cada página nova também entra no mapa `PAGINAS` do `proto.js`, para a navegação local funcionar.
 - **Tabelas técnicas (padrão de alinhamento):** primeira coluna (identificação da linha, ex.: Modelo) à esquerda; **todas as demais colunas, números e textos, centralizadas** (título e valor); títulos de grupo (ex.: Standby, Prime, COP) centralizados sobre o bloco; espaçamento igual dos dois lados (12 px) em todas as células, sem exceções por coluna. Notas como "*" ficam fora do alinhamento (`<span class="hr-spec__ref">*</span>`). Variante zebrada: `hr-spec--zebra`, começando pela linha mais escura.
-- **Faixa de foto (páginas de produto):** composição visual, não ilustração do produto. Ocupa a largura total da tela, com altura controlada (de 280 a 440 px no desktop, 220 px no celular) e a foto em `object-fit: cover`; o enquadramento se ajusta em `object-position`. Overlay no azul-marinho do projeto (`--hr-navy`, 60% de opacidade). Usar foto real do ambiente de operação, com pelo menos 2.400 px de largura, em WebP. Nada de banco de imagens nem render. Na página de gás, a foto é **provisória** (geradores na fábrica).
+- **Faixa de foto (páginas de produto):** composição visual, não ilustração do produto. Ocupa a largura total da tela, com altura controlada (de 280 a 440 px no desktop, 220 px no celular) e a foto em `object-fit: cover`; o enquadramento se ajusta em `object-position`. Overlay preto puro (`#000`, 60% de opacidade). Usar foto real do ambiente de operação, com pelo menos 2.400 px de largura, em WebP. Nada de banco de imagens nem render. Na página de gás, a foto é **provisória** (geradores na fábrica).
 - [ ] Fotos reais em operação para cada página de produto: diesel, Minigen PRO, gás, data centers, BESS STEMAC e painéis (marketing).
-- **Regras:** nada de conteúdo em imagem (tabelas, diferenciais e indicadores sempre em HTML); `<title>` próprio no padrão "Nome da página | STEMAC"; texto alternativo descritivo em toda imagem.
+- **Regras:** nada de conteúdo em imagem (tabelas, diferenciais e indicadores sempre em HTML); `<title>` próprio no padrão "STEMAC Sua solução em energia - Nome da página" (lista em "Todas as páginas internas"); texto alternativo descritivo em toda imagem.
 - **Pendências da página de gás:** a tabela técnica usa os dados do site atual (7 modelos, de 80 a 1.400 kVA, 60 Hz), com o motor identificado como Baudouin, marca de motores do grupo Weichai. A faixa de potência é **80 a 1.400 kVA** (dado atualizado depois da apresentação, que cita 75 kVA). Falta o catálogo em PDF; confirmar os recursos de controle do motor para a linha Baudouin; autorização para citar TBG, Centro Empresarial Nações Unidas e ULBRA.
 
 **Regra para todas as páginas:** usar a mesma formulação dos números. Rede de atendimento: **"+52 pontos de atendimento e 213 parceiros credenciados"**, não "52 operações em 24 estados", porque a apresentação não cita a quantidade de estados.
@@ -135,5 +135,23 @@ Os indicadores estão num **infográfico em imagem**. Recriar em HTML (texto rea
 ## Todas as páginas internas
 
 - Breadcrumb "NOVO SITE > HOME > EXPORTAÇÃO": está no HTML de 23 páginas internas (invisível no banner azul). Corrigir no template, com o caminho real de cada página.
-- `<title>` único por página. Hoje 23 das 24 páginas internas usam "STEMAC GRUPOS GERADORES". Sugestão de padrão: "Nome da página | STEMAC" (ex.: "Grupos geradores a gás | STEMAC").
+- `<title>` único por página. Hoje 23 das 24 páginas internas usam "STEMAC GRUPOS GERADORES". Padrão: prefixo "STEMAC Sua solução em energia", hífen e o nome da página. A home usa só o prefixo.
+
+  | Página | `<title>` |
+  |---|---|
+  | Home | STEMAC Sua solução em energia |
+  | Grupos geradores a diesel | STEMAC Sua solução em energia - Grupos geradores diesel |
+  | Minigen PRO | STEMAC Sua solução em energia - Minigen PRO |
+  | Grupos geradores a gás | STEMAC Sua solução em energia - Grupos geradores a gás |
+  | Data centers | STEMAC Sua solução em energia - Data centers |
+  | BESS STEMAC | STEMAC Sua solução em energia - BESS STEMAC |
+  | Painéis e monitoramento | STEMAC Sua solução em energia - Painéis e monitoramento |
+  | Serviços e peças | STEMAC Sua solução em energia - Serviços e peças |
+  | Aplicações e referências | STEMAC Sua solução em energia - Aplicações e referências |
+  | Exportação | STEMAC Sua solução em energia - Exportação |
+  | Quem somos | STEMAC Sua solução em energia - Quem somos |
+  | Governança e sustentabilidade | STEMAC Sua solução em energia - Governança e sustentabilidade |
+  | Contato e unidades | STEMAC Sua solução em energia - Contato e unidades |
+  | Área do cliente | STEMAC Sua solução em energia - Área do cliente |
+  | Política de privacidade | STEMAC Sua solução em energia - Política de privacidade |
 - Atributos `title` trocados no menu de produtos (Minigen PRO, Powerbox, Data Centers).

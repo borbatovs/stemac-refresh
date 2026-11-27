@@ -9,16 +9,14 @@ body { margin: 0; background: #fff; }
 /* Header fixo e sobreposto ao banner (a arte do banner já reserva a altura do header) */
 .proto-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  background: rgba(245, 245, 245, .88);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-          backdrop-filter: saturate(160%) blur(14px);
+  background: #fff;   /* branco puro e opaco: a mesma cor em todas as páginas, seja qual for o conteúdo por trás */
   border-bottom: 1px solid rgba(2, 29, 73, .08);
   font-family: 'Montserrat', sans-serif;
-  transition: box-shadow .3s, background-color .3s;
+  transition: box-shadow .3s;
 }
 .proto-header__row { padding-top: 24px; padding-bottom: 24px; transition: padding .3s cubic-bezier(.2,.7,.2,1); }
 .proto-header.is-scrolled .proto-header__row { padding-top: 14px; padding-bottom: 14px; }
-.proto-header.is-scrolled { background: rgba(245, 245, 245, .94); box-shadow: 0 6px 24px rgba(2, 29, 73, .10); }
+.proto-header.is-scrolled { box-shadow: 0 6px 24px rgba(2, 29, 73, .10); }
 .proto-header__logo img { transition: width .3s cubic-bezier(.2,.7,.2,1); }
 .proto-header.is-scrolled .proto-header__logo img { width: 168px; height: auto; }
 .proto-header__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }

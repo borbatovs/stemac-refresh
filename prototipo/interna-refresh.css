@@ -22,8 +22,8 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 
 /* ---------- Faixa de foto: composição visual logo abaixo do hero ----------
    Largura total da tela e altura controlada: a foto recorta o ambiente de operação, não ilustra o produto. */
-.hr-section.hr-photoband { position: relative; padding: 0; height: clamp(280px, 26vw, 440px); overflow: hidden; background: var(--hr-navy); }
-.hr-section.hr-photoband::after { content: ""; position: absolute; inset: 0; background: var(--hr-navy); opacity: .6; pointer-events: none; }   /* overlay no azul-marinho do projeto */
+.hr-section.hr-photoband { position: relative; padding: 0; height: clamp(280px, 26vw, 440px); overflow: hidden; background: #000; }
+.hr-section.hr-photoband::after { content: ""; position: absolute; inset: 0; background: #000; opacity: .6; pointer-events: none; }   /* overlay preto puro */
 .hr-section.hr-photoband img { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: center 20%; }
 
 /* Breadcrumb com o caminho real da página */
