@@ -8,8 +8,8 @@ O refresh cobre o site inteiro, em duas frentes:
 | Frente | Áreas | Problemas | ✅ | ⏳ | Guia |
 |---|---|---|---|---|---|
 | **1 · Home e master page** | Home, header, rodapé e base técnica | 33 | 23 | 10 | [guia-implementacao-home.md](guia-implementacao-home.md) |
-| **2 · Páginas internas** | Dados desatualizados e páginas internas | 34 | 23 | 11 | [guia-paginas-internas.md](guia-paginas-internas.md) |
-| **Total** | | **67** | **46** | **21** | |
+| **2 · Páginas internas** | Dados desatualizados e páginas internas | 34 | 28 | 6 | [guia-paginas-internas.md](guia-paginas-internas.md) |
+| **Total** | | **67** | **51** | **16** | |
 
 ---
 
@@ -99,10 +99,10 @@ A home e as páginas internas já prototipadas usam os dados da apresentação i
 
 | | Problema | Status |
 |---|---|---|
-| 🟡 | contato.aspx tem 15 campos; endereço, complemento e CEP são obrigatórios | ⏳ Deixar só os essenciais, como na home |
-| 🟡 | contato.aspx e a Área do cliente (`financeiro.aspx`) abrem o comunicado sobre fraudes em boletos num modal por cima do conteúdo, a cada visita | ⏳ Exibir como aviso fixo na página, sem bloquear |
-| 🟡 | 31 das 32 páginas internas usam o mesmo `<title>` ("STEMAC GRUPOS GERADORES"); só a de geradores a diesel tem título próprio | ⏳ Título único por página |
-| 🟡 | Breadcrumb "NOVO SITE > HOME > EXPORTAÇÃO" em 30 páginas internas (invisível no banner azul, mas lido por buscadores e leitores de tela) | ⏳ |
+| 🟡 | contato.aspx tem 15 campos; endereço, complemento e CEP são obrigatórios | ✅ Formulário enxuto, igual ao da home (nome, e-mail, telefone, cidade/UF, assunto e mensagem) |
+| 🟡 | contato.aspx e a Área do cliente (`financeiro.aspx`) abrem o comunicado sobre fraudes em boletos num modal por cima do conteúdo, a cada visita | ✅ Aviso fixo no topo das duas páginas, com o comunicado completo expansível |
+| 🟡 | 31 das 32 páginas internas usam o mesmo `<title>` ("STEMAC GRUPOS GERADORES"); só a de geradores a diesel tem título próprio | ✅ Título único nas 15 páginas, no padrão "STEMAC Sua solução em energia - Nome da página" |
+| 🟡 | Breadcrumb "NOVO SITE > HOME > EXPORTAÇÃO" em 30 páginas internas (invisível no banner azul, mas lido por buscadores e leitores de tela) | ✅ Breadcrumb com o caminho real em todas as internas |
 | 🟡 | Estrutura: indicadores num infográfico em imagem, desatualizados e com "Parceria com fornecedores mundialmente reconhecidos" | ✅ Indicadores em HTML, com os números da apresentação (Quem somos, `#fabrica`) |
 | 🟡 | BESS: diferenciais e tabela técnica publicados como imagens, com `alt="Duogen"` (nome de outro produto) nas 3 imagens da página | ✅ Diferenciais e tabela em HTML, com os dados da apresentação |
 | 🟡 | Serviços e peças: pacotes "Revisão Elétrica e Mecânica Básica/Avançada" | ✅ Revisão Programada e Manutenção Corretiva |
@@ -114,8 +114,8 @@ A home e as páginas internas já prototipadas usam os dados da apresentação i
 | 🟡 | Páginas antigas ainda no ar: Minigen 25/32 kVA, Duo Solda/Energia e UPS rotativa saíram do menu e do rodapé (links comentados no HTML), mas continuam acessíveis. Minigen e UPS ainda estão no sitemap, e a Duo Solda exibe uma cópia da home antiga. Duas páginas antigas de diesel (`GruposGeradoresDiesel.aspx` e a das linhas Sprint e GL) seguem no ar, com faixas e textos desatualizados, e o Minigen PRO, a Garden e o Duogen ainda apontam para elas | ⏳ Redirecionar (301) para a página da família mais próxima e tirar do sitemap |
 | 🟡 | Duogen e Supervisão remota estão no menu Produtos, mas não constam do portfólio da apresentação | ⏳ Comercial valida se continuam |
 | 🟡 | Minigen PRO e Minigen PRO Garden: mesmo título, mesmo texto e alt trocado (a Garden diz "MINIGEN PRO disponível para operar") | ✅ Uma página, com a Garden como versão (`#garden`), como na apresentação |
-| 🟡 | Operações: só 7 palavras de texto; mapa, unidades e contatos são imagens | ⏳ Lista de unidades em HTML, coerente com os +52 pontos |
+| 🟡 | Operações: só 7 palavras de texto; mapa, unidades e contatos são imagens | ⏳ Canais e contatos já em HTML (Contato e unidades); falta a lista dos +52 pontos, a receber do comercial |
 | 🟡 | UPS rotativa (página órfã, ainda no sitemap): catálogo técnico do Rotabloc (IEM) de julho de 2015 | ⏳ Se o produto continuar, atualizar o catálogo e voltar ao menu |
-| 🟢 | Textos alternativos copiados: "Mapa unidades" nos ícones da Área do cliente, "Icone tensão" 8 vezes na UPS, "Painel baixa pressãoc" nos Painéis, "Icone premiação" no motor do Duogen | ⏳ |
+| 🟢 | Textos alternativos copiados: "Mapa unidades" nos ícones da Área do cliente, "Icone tensão" 8 vezes na UPS, "Painel baixa pressãoc" nos Painéis, "Icone premiação" no motor do Duogen | ✅ Textos alternativos descritivos em todas as imagens das páginas novas |
 | 🟢 | Gestão de qualidade: prêmios e reconhecimentos numa imagem única | ✅ Lista em HTML, com os certificados ISO (válidos até 09/2027) |
 | 🟢 | Erros de digitação: "smarphone" (Supervisão remota) | ✅ Texto novo em Painéis e monitoramento |

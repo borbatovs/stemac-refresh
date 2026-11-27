@@ -14,18 +14,37 @@ Referência: [prototipo/grupos-geradores-a-gas.html](prototipo/grupos-geradores-
 - **Componentes:** hero interno claro com breadcrumb real, H1, números-chave e botões; faixa de foto (`hr-photoband`, só nas páginas de produto, logo abaixo do hero); âncoras (para páginas longas ou que reúnem conteúdos); diferenciais em lista com régua; lista numerada; tabela técnica em HTML com rolagem lateral no celular; downloads; cases; FAQ; "Veja também".
 - **Componentes do Lote 1:** abas (`hr-tabs`, para 60/50 Hz); barra do catálogo com filtros por potência e motor (`hr-catalog`); faixas por fabricante ou linha (`hr-families`); versões do produto com imagem (`hr-versions`); bloco texto + imagem para subprodutos e seções de páginas fundidas (`hr-split`); lista com traço vermelho (`hr-bullets`).
 - **Componentes do Lote 2:** foto de ambiente no hero e nos blocos texto + imagem (`hr-page-hero__media--photo`, sem o efeito de mesclagem das fotos de produto); painéis de aba com conteúdo editorial (`hr-tab-panel`); linha do tempo (`hr-timeline`, com a variante compacta para prêmios); subtítulo (`hr-subtitle`); números editoriais da home (`hr-figures`) também nas internas.
+- **Componentes do Lote 3:** aviso fixo (`hr-notice`, no lugar de modais, com o texto completo num `<details>`); canais de atendimento (`hr-channels`); unidades (`hr-units`); texto jurídico com índice fixo (`hr-legal`, `hr-toc`, `hr-prose`); central de preferências de cookies (`hr-consent`, com chaves `hr-switch`).
 - **JS:** `interna-refresh.js` (puro, sem dependências) cuida das abas, com teclado (setas, Home e End), e dos filtros do catálogo. Carregar só nas páginas que usam abas ou catálogo. Um link com a âncora de um painel (ex.: `#hospitais`) abre a aba correspondente. Sem JS, todas as abas aparecem abertas e a tabela inteira fica visível.
 - **Rodapé:** nas internas, a faixa "Solicite gratuitamente seu estudo de viabilidade" fica ativa.
 - **No protótipo:** header e rodapé ficam em `prototipo/_partes/`; depois de editá-los, rodar `python3 sincronizar.py` na pasta `prototipo/` para aplicar em todas as páginas. As 15 páginas da nova arquitetura já estão no mapa `PAGINAS` do `proto.js`, para a navegação local funcionar. O selo tracejado "A validar" (`.proto-validar`, em `proto.css`) marca as seções que dependem de validação; ele existe só no protótipo.
 - **Tabelas técnicas (padrão de alinhamento):** primeira coluna (identificação da linha, ex.: Modelo) à esquerda; **todas as demais colunas, números e textos, centralizadas** (título e valor); títulos de grupo (ex.: Standby, Prime, COP) centralizados sobre o bloco; espaçamento igual dos dois lados (12 px) em todas as células, sem exceções por coluna. Notas como "*" ficam fora do alinhamento (`<span class="hr-spec__ref">*</span>`). Variante zebrada: `hr-spec--zebra`, começando pela linha mais escura.
 - **Faixa de foto (páginas de produto):** composição visual, não ilustração do produto. Ocupa a largura total da tela, com altura controlada (de 280 a 440 px no desktop, 220 px no celular) e a foto em `object-fit: cover`; o enquadramento se ajusta em `object-position`. Overlay preto puro (`#000`, 60% de opacidade). Usar foto real do ambiente de operação, com pelo menos 2.400 px de largura, em WebP. Nada de banco de imagens nem render. Na página de gás, a foto é **provisória** (geradores na fábrica).
 - [ ] Fotos reais em operação para cada página de produto: diesel, Minigen PRO, gás, data centers, BESS STEMAC e painéis (marketing).
+- **Seção azul-marinho (regra):** toda página interna tem pelo menos uma seção com fundo azul-marinho (`hr-section--navy`), normalmente a das informações principais da página (diferenciais, números, canais). Não usar o fundo escuro em seções com tabela técnica ou com foto de produto de fundo branco. As variantes escuras de diferenciais, números, faixas, listas, canais e links já estão em `interna-refresh.css`.
+
+  | Página | Seção azul-marinho |
+  |---|---|
+  | Gás | Aplicações |
+  | Diesel | Diferenciais |
+  | Minigen PRO | Vantagens |
+  | Data centers | Diferenciais e níveis de ruído |
+  | BESS STEMAC | Diferenciais e "indicado para" |
+  | Painéis e monitoramento | Transferência e paralelismo |
+  | Serviços e peças | Atendimento 24 h |
+  | Aplicações e referências | Modos de operação |
+  | Exportação | Por que a STEMAC |
+  | Quem somos | Fábrica e estrutura |
+  | Governança e sustentabilidade | Governança corporativa |
+  | Contato e unidades | Canais de atendimento |
+  | Área do cliente | Serviços online |
+  | Política de privacidade | Seus dados, seus direitos (resumo com o contato do encarregado) |
 - **Regras:** nada de conteúdo em imagem (tabelas, diferenciais e indicadores sempre em HTML); `<title>` próprio no padrão "STEMAC Sua solução em energia - Nome da página" (lista em "Todas as páginas internas"); texto alternativo descritivo em toda imagem.
 - **Pendências da página de gás:** a tabela técnica usa os dados do site atual (7 modelos, de 80 a 1.400 kVA, 60 Hz), com o motor identificado como Baudouin, marca de motores do grupo Weichai. A faixa de potência é **80 a 1.400 kVA** (dado atualizado depois da apresentação, que cita 75 kVA). Falta o catálogo em PDF; confirmar os recursos de controle do motor para a linha Baudouin; autorização para citar TBG, Centro Empresarial Nações Unidas e ULBRA.
 
 ## Protótipo das páginas internas
 
-As páginas seguem a nova arquitetura (15 páginas) e estão sendo prototipadas em 3 lotes. Cada arquivo do protótipo tem o nome da URL nova de produção (`grupos-geradores-a-diesel.html` → `grupos-geradores-a-diesel.aspx`). As URLs seguem as boas práticas (minúsculas, hífen e nome que descreve a página); as que mudam recebem 301 da URL antiga, conforme [arquitetura-do-site.md](arquitetura-do-site.md). As seções que recebem os redirecionamentos 301 têm a âncora indicada em [arquitetura-do-site.md](arquitetura-do-site.md).
+As 15 páginas da nova arquitetura estão prototipadas (home + 14 internas, em 3 lotes). Cada arquivo do protótipo tem o nome da URL nova de produção (`grupos-geradores-a-diesel.html` → `grupos-geradores-a-diesel.aspx`). As URLs seguem as boas práticas (minúsculas, hífen e nome que descreve a página); as que mudam recebem 301 da URL antiga, conforme [arquitetura-do-site.md](arquitetura-do-site.md). As seções que recebem os redirecionamentos 301 têm a âncora indicada em [arquitetura-do-site.md](arquitetura-do-site.md).
 
 | Lote | Página | Arquivo | Situação |
 |---|---|---|---|
@@ -40,7 +59,9 @@ As páginas seguem a nova arquitetura (15 páginas) e estão sendo prototipadas 
 | 2 | Exportação | `exportacao.html` | Pronta |
 | 2 | Quem somos | `quem-somos.html` | Pronta |
 | 2 | Governança e sustentabilidade | `governanca-e-sustentabilidade.html` | Pronta |
-| 3 | Contato e unidades, Área do cliente, Política de privacidade | | A fazer |
+| 3 | Contato e unidades | `contato.html` | Pronta |
+| 3 | Área do cliente | `area-do-cliente.html` | Pronta |
+| 3 | Política de privacidade | `politica-de-privacidade.html` | Pronta |
 
 **Lote 1 · o que mudou e o que falta**
 - **Diesel:** o catálogo usa os mesmos 82 modelos do catálogo atual (65 em 60 Hz e 17 em 50 Hz), agora numa tabela HTML com abas de frequência e filtros por potência e motor. As fichas em PDF continuam com os mesmos links; os modelos sem ficha têm o botão "Consultar" no WhatsApp, como hoje. As faixas por fabricante vêm da apresentação (p. 17). A seção `#duogen` está marcada como **a validar**.
@@ -60,6 +81,14 @@ As páginas seguem a nova arquitetura (15 páginas) e estão sendo prototipadas 
 - **Quem somos:** reúne Institucional, Estrutura (`#fabrica`) e Gestão de qualidade (`#qualidade`), com o selo de fusão **a validar**. Missão, visão e valores são os da home. A história resume as décadas do texto atual. A parte do Grupo Weichai traz os números da apresentação (p. 14).
 - **Governança e sustentabilidade:** reúne Governança corporativa e Responsabilidade socioambiental (`#sustentabilidade`, **a validar**). Os documentos (balanço, transparência salarial e recuperação judicial) são os mesmos do site atual. O balanço social de 2016 saiu.
   - A marca STEMAC S/A Participações não é mais usada: a página fala só da STEMAC, sem o logo e sem o organograma da holding.
+**Lote 3 · o que mudou e o que falta**
+- **Contato e unidades:** os 8 canais de atendimento, antes em imagens, agora em HTML com ícones Phosphor. O formulário é o mesmo da home, com 6 campos obrigatórios (antes eram 15), e mais assuntos (fornecedores, imprensa, gestão ambiental e SAC). O aviso de fraudes ficou fixo no topo. A seção `#unidades` (antes Operações) mostra a sede, a fábrica e o mapa de cobertura.
+  - [ ] Comercial: enviar a lista dos +52 pontos de atendimento (cidade, endereço e telefone) para publicar em HTML.
+  - [ ] Aprovar a fusão com Operações.
+- **Área do cliente:** os três acessos (segunda via de boleto, documentos e manuais técnicos) levam aos mesmos sistemas de hoje (cobrança Nexx e Portal de Documentos). O aviso em imagem virou texto, e o modal virou aviso fixo.
+  - [ ] Financeiro: o comunicado de fraudes traz (51) 2131-3838 e WhatsApp (51) 99187-1893; a Área do cliente traz (51) 2131-3848 e WhatsApp (51) 99290-9598. Confirmar os números certos.
+- **Política de privacidade:** o texto é o mesmo do site atual, palavra por palavra (2.925 palavras, conferido), organizado em 13 seções com índice fixo. A central de preferências de cookies (`#preferencias`) é o destino do link "Preferências de cookies" do rodapé; em produção, ela usa o mesmo gerenciador de consentimento do banner, com a opção de recusar.
+  - [ ] Jurídico: revisar o texto (ex.: "Lei de Geral de Proteção de Dados", erro do original) e o nome do encarregado (DPO).
 - **Fotos provisórias nas faixas:** diesel e data centers usam fotos da apresentação; Minigen PRO, BESS e painéis usam imagens da home. Todas estão marcadas no HTML.
 
 **Regra para todas as páginas:** usar a mesma formulação dos números. Rede de atendimento: **"+52 pontos de atendimento e 213 parceiros credenciados"**, não "52 operações em 24 estados", porque a apresentação não cita a quantidade de estados.

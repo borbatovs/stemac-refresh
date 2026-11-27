@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STEMAC Sua solução em energia - Contato e unidades</title>
+  <meta name="description" content="Canais de atendimento da STEMAC: vendas, atendimento técnico 24 horas, peças, SAC e ouvidoria. Formulário de contato e unidades em todo o Brasil.">
+
+  <!-- Mesmo ambiente de produção: Bootstrap 3.3.7 + Montserrat.
+       Em produção, acrescentar o peso 500 na URL do Google Fonts que já existe. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800&display=swap">
+
+  <!-- NOVO: componentes compartilhados (tokens, seções, botões, FAQ) + componentes das páginas internas -->
+  <link rel="stylesheet" href="home-refresh.css">
+  <link rel="stylesheet" href="interna-refresh.css">
+  <!-- NOVO: CSS da barra superior do header, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="header-refresh.css">
+  <!-- NOVO: CSS do rodapé, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="footer-refresh.css">
+
+  <!-- Apenas para o protótipo: representação do header atual -->
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+
+  <!-- HEADER — representação simplificada do header atual, com as mudanças do refresh
+       (barra superior, header fixo, menu hambúrguer). Ver seção 3 do guia de implementação. -->
+  <header class="proto-header" data-proto-header data-hr-header>
+    <!-- NOVO: barra superior (acessos rápidos). Vai no topo do header da master page,
+         em todas as páginas. Estilos em header-refresh.css. Ícones: Phosphor (SVG inline). -->
+    <div class="hr-topbar">
+      <div class="container">
+        <!-- Aviso em rolagem infinita (CSS). O 2º grupo é cópia para o loop e fica oculto
+             para leitores de tela. Pausa ao passar o mouse, ao focar e no botão (WCAG 2.2.2).
+             Para trocar o aviso, editar os <li> dos DOIS grupos; no grupo-cópia,
+             os links levam tabindex="-1" para não receberem foco. -->
+        <div class="hr-ticker" data-hr-ticker role="region" aria-label="Aviso">
+          <button type="button" class="hr-ticker__toggle" data-hr-ticker-toggle aria-label="Pausar aviso em movimento">
+            <svg class="hr-ticker__icon-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
+            <svg class="hr-ticker__icon-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+          </button>
+          <div class="hr-ticker__viewport">
+            <div class="hr-ticker__track">
+              <ul class="hr-ticker__group">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx">formulário de contato</a>.</li>
+              </ul>
+              <ul class="hr-ticker__group" aria-hidden="true">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800" tabindex="-1">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx" tabindex="-1">formulário de contato</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul class="hr-topbar__links">
+          <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg><span>Loja online</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="area-do-cliente.aspx"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Área do cliente</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container proto-header__row">
+      <a class="proto-header__logo" href="/"><img src="images/home/logo-stemac-azul.svg" width="196" height="41" alt="STEMAC, sua solução em energia, página inicial"></a>
+      <button class="proto-burger" type="button" aria-expanded="false" aria-controls="proto-nav" aria-label="Abrir menu" data-proto-burger>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="proto-nav" id="proto-nav" aria-label="Menu principal">
+        <ul class="proto-nav__list">
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-produtos">Produtos <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--wide" id="proto-sub-produtos">
+              <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx"><strong>Grupos geradores a diesel</strong><span>25 a 6.250 kVA</span></a></li>
+              <li><a href="minigen-pro.aspx"><strong>Minigen PRO</strong><span>25, 32 e 42 kVA, para residências e pequenos negócios</span></a></li>
+              <li><a href="grupos-geradores-a-gas.aspx"><strong>Grupos geradores a gás</strong><span>80 a 1.400 kVA</span></a></li>
+              <li><a href="geradores-data-centers.aspx"><strong>Data centers</strong><span>Linha DCP, 2.250 a 6.250 kVA</span></a></li>
+              <li><a href="bess-stemac.aspx"><strong>BESS STEMAC</strong><span>Armazenamento de energia em baterias</span></a></li>
+              <li><a href="paineis-e-monitoramento.aspx"><strong>Painéis e monitoramento</strong><span>Controle, força e supervisão remota</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="exportacao.aspx">Exportação</a></li>
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-stemac">A STEMAC <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--right" id="proto-sub-stemac">
+              <ul>
+              <li><a href="quem-somos.aspx"><strong>Quem somos</strong></a></li>
+              <li><a href="quem-somos.aspx#fabrica"><strong>Fábrica e estrutura</strong></a></li>
+              <li><a href="quem-somos.aspx#qualidade"><strong>Qualidade e certificações</strong></a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx"><strong>Governança e sustentabilidade</strong></a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener"><strong>Trabalhe conosco <svg class="proto-sub__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="contato.aspx">Contato</a></li>
+        </ul>
+        <a class="proto-nav__util" href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg>Loja online<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="proto-nav__util" href="area-do-cliente.aspx"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg>Área do cliente</a>
+        <a class="proto-nav__cta" href="/#hr-contato">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <!-- NOVO (master page): header compacto ao rolar + pausa do aviso -->
+  <script src="header-refresh.js"></script>
+  <!-- Apenas para o protótipo: menu hambúrguer e navegação entre as páginas do protótipo -->
+  <script src="proto.js"></script>
+
+  <main id="topo">
+
+<!-- =====================================================================
+     INÍCIO DO CONTEÚDO DA PÁGINA — Contato e unidades (contato.aspx; URL mantida)
+     Reúne Contato + Operações (#unidades). Recebe o 301 de operacoes.aspx (#unidades).
+     Mudanças: canais em HTML (antes 9 imagens); formulário enxuto, igual ao da home (antes 15 campos,
+     com endereço, complemento e CEP obrigatórios); aviso de fraudes fixo, no lugar do modal.
+     A VALIDAR: aprovação da fusão com Operações.
+     ===================================================================== -->
+
+    <!-- HERO INTERNO (só texto) + aviso fixo -->
+    <section class="hr-section hr-page-hero hr-page-hero--text" aria-labelledby="hr-page-title">
+      <div class="container">
+        <div>
+          <nav class="hr-breadcrumb" aria-label="Você está em">
+            <ol>
+              <li><a href="/">Início</a></li>
+              <li><span aria-current="page">Contato e unidades</span></li>
+            </ol>
+          </nav>
+          <h1 class="hr-display" id="hr-page-title">Contato e unidades</h1>
+          <p class="hr-lead">Fale com a STEMAC pelo canal do seu assunto. O atendimento técnico funciona 24 horas por dia, 365 dias por ano.</p>
+          <!-- AVISO FIXO no lugar do modal que abria a cada visita (comunicado sobre fraudes em boletos).
+               A VALIDAR (financeiro): o comunicado traz (51) 2131-3838 e WhatsApp (51) 99187-1893, enquanto a Área do cliente
+               e o aviso em imagem trazem (51) 2131-3848 e WhatsApp (51) 99290-9598. Confirmar os números corretos. -->
+          <div class="hr-notice" role="note">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg>
+            <div>
+              <p><strong>Atenção a fraudes em boletos.</strong> A STEMAC só envia boletos e dados bancários por e-mails dos domínios @stemac.com.br, @blbpo.com.br e @cobrance.com.br. Desconfie de mensagens de outros endereços.</p>
+              <details>
+                <summary>Ler o comunicado completo</summary>
+                <p>Pedimos a máxima atenção com as recorrentes tentativas de fraudes em boletos e depósitos bancários, as quais têm sido cada vez mais comuns no mercado.</p>
+                <p>Todos os documentos para pagamentos e informações bancárias são enviados pela nossa equipe financeira, utilizando e-mails com os domínios @stemac.com.br, @blbpo.com.br e @cobrance.com.br. Fica o alerta quanto ao recebimento de e-mails que não sejam do nosso domínio, informando alterações e cancelamentos de boletos, crédito referente a erro de cálculo na cobrança da alíquota de impostos ou pendências que podem levar a protesto junto ao cartório. Estes e outros pontos que saem da normalidade são indícios de fraude.</p>
+                <p>Em hipótese alguma, após a negociação da forma de pagamento, enviamos novos boletos via e-mail ou solicitamos troca de informações bancárias. Recomendamos que você habilite o sistema de recebimento e cobrança bancária DDA (Débito Direto Autorizado), que reduz drasticamente as fraudes com boletos falsos.</p>
+                <ul>
+                  <li>Desconfie de ofertas com reduções de valores recebidas por mensagens ou e-mails suspeitos.</li>
+                  <li>Use senhas fortes em seus e-mails, redes sociais e celular, troque-as com frequência e ative a autenticação em dois fatores.</li>
+                  <li>Verifique a origem dos boletos: o emitente, o domínio da mensagem e se os valores condizem com o que foi acordado.</li>
+                </ul>
+                <p>Em caso de dúvida, antes de qualquer ação, fale com a Gestão de Crédito e Cobrança: <a href="mailto:boletos@stemac.com.br">boletos@stemac.com.br</a>, (51) 2131-3838 ou WhatsApp (51) 99187-1893.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="hr-anchors" aria-label="Nesta página" data-hr-anchors>
+      <div class="container">
+        <ol>
+          <li><a href="#canais">Canais de atendimento</a></li>
+          <li><a href="#formulario">Formulário</a></li>
+          <li><a href="#unidades">Unidades</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- CANAIS DE ATENDIMENTO (antes, 9 imagens com texto; ícones Phosphor) -->
+    <section class="hr-section hr-section--navy" id="canais" aria-labelledby="hr-can-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-can-title">Canais de atendimento.</h2></div>
+          <div class="hr-head__aside"><p>Atendimento humanizado em todos os canais.</p></div>
+        </div>
+        <ul class="hr-channels">
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z"/></svg><h3>Vendas de grupos geradores</h3><p>Fale com a equipe da sua região para compra e atendimento comercial.</p><p class="hr-channel__links"><a href="tel:08007233800">0800 723 3800</a><a href="https://wa.me/5551992909598" target="_blank" rel="noopener"><small>WhatsApp</small>(51) 99290-9598<span class="sr-only"> (abre em nova aba)</span></a></p></li>
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg><h3>Acompanhe o pedido do seu grupo gerador</h3><p>Peça por Administração de Contratos e informe o seu estado.</p><p class="hr-channel__links"><a href="tel:+555121313800">(51) 2131-3800</a></p></li>
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg><h3>Atendimento técnico especializado</h3><p>Assistência técnica 24 horas, 7 dias por semana, e contratação de serviços de manutenção.</p><p class="hr-channel__links"><a href="tel:08007893800">0800 789 3800</a></p></li>
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z"/></svg><h3>Compra de peças com assessoria técnica</h3><p>Peças originais com orientação de quem conhece o equipamento.</p><p class="hr-channel__links"><a href="tel:08007893800">0800 789 3800</a></p></li>
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.14,58.87A8,8,0,0,0,224,56H62.68L56.6,22.57A8,8,0,0,0,48.73,16H24a8,8,0,0,0,0,16h18L67.56,172.29a24,24,0,0,0,5.33,11.27,28,28,0,1,0,44.4,8.44h45.42A27.75,27.75,0,0,0,160,204a28,28,0,1,0,28-28H91.17a8,8,0,0,1-7.87-6.57L80.13,152h116a24,24,0,0,0,23.61-19.71l12.16-66.86A8,8,0,0,0,230.14,58.87ZM104,204a12,12,0,1,1-12-12A12,12,0,0,1,104,204Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,200,204Zm4-74.57A8,8,0,0,1,196.1,136H77.22L65.59,72H214.41Z"/></svg><h3>Compra de peças online</h3><p>Loja oficial de peças STEMAC.</p><p class="hr-channel__links"><a href="https://loja.stemac.com.br" target="_blank" rel="noopener">loja.stemac.com.br<span class="sr-only"> (abre em nova aba)</span></a></p></li>
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg><h3>Administração, RH, financeiro e suprimentos</h3><p>Sede administrativa em Porto Alegre (RS).</p><p class="hr-channel__links"><a href="tel:+555121313800">(51) 2131-3800</a></p></li>
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z"/></svg><h3>SAC</h3><p>Serviço de atendimento ao cliente, para críticas e sugestões.</p><p class="hr-channel__links"><a href="tel:08007023800">0800 702 3800</a></p></li>
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></svg><h3>Ouvidoria</h3><p>Canal independente e confidencial.</p><p class="hr-channel__links"><a href="tel:08007007110">0800 700 7110</a><a href="https://www.contatoseguro.com.br/stemac" target="_blank" rel="noopener">contatoseguro.com.br/stemac<span class="sr-only"> (abre em nova aba)</span></a></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO: mesmo componente da home (nome, empresa opcional, e-mail, telefone, cidade/UF, assunto e mensagem) -->
+    <section class="hr-section hr-section--soft" id="formulario" aria-labelledby="hr-contato-title">
+      <div class="container">
+        <div class="hr-contact-grid">
+          <div class="hr-contact-aside">
+            <h2 class="hr-title" id="hr-contato-title">Envie uma mensagem.</h2>
+            <p class="hr-lead">Escolha o assunto e o time certo retorna o seu contato.</p>
+          </div>
+
+          <form class="hr-form" action="contato.aspx" method="post" novalidate data-hr-form>
+            <div class="hr-field hr-field--full">
+              <label for="hr-assunto">Assunto</label>
+              <select id="hr-assunto" name="Assunto" required>
+                    <option value="Compra de Grupo Gerador">Compra de grupo gerador</option>
+                    <option value="BESS STEMAC">BESS STEMAC</option>
+                    <option value="Compra de Peças">Compra de peças</option>
+                    <option value="Contratação de Atendimento Técnico">Atendimento técnico</option>
+                    <option value="Solicitação de Entrega Técnica">Entrega técnica</option>
+                    <option value="Departamento de Exportação">Exportação</option>
+                    <option value="Parceiro Comercial">Parceiro comercial</option>
+                    <option value="Suprimentos/Fábrica">Fornecedores e suprimentos</option>
+                    <option value="Marketing e Assessoria de Imprensa">Imprensa e marketing</option>
+                    <option value="Gestão Ambiental">Gestão ambiental</option>
+                    <option value="SAC">SAC: críticas e sugestões</option>
+                    <option value="Outros">Outros</option>
+              </select>
+            </div>
+            <div class="hr-field">
+              <label for="hr-nome">Nome Completo</label>
+              <input id="hr-nome" name="Nome" type="text" autocomplete="name" placeholder="Ex.: Maria Silva" required>
+            </div>
+            <div class="hr-field">
+              <label for="hr-empresa">Empresa <span class="hr-optional">(opcional)</span></label>
+              <input id="hr-empresa" name="Empresa" type="text" autocomplete="organization" placeholder="Ex.: Indústria ABC Ltda.">
+            </div>
+            <div class="hr-field">
+              <label for="hr-email">E-mail</label>
+              <input id="hr-email" name="Email" type="email" autocomplete="email" inputmode="email" placeholder="nome@empresa.com.br" required>
+            </div>
+            <div class="hr-field">
+              <label for="hr-telefone">Telefone</label>
+              <input id="hr-telefone" name="Telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+            </div>
+            <div class="hr-field hr-field--city">
+              <label for="hr-cidade">Cidade</label>
+              <input id="hr-cidade" name="Cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Porto Alegre" required>
+            </div>
+            <div class="hr-field hr-field--uf">
+              <label for="hr-estado">UF</label>
+              <select id="hr-estado" name="Estado" autocomplete="address-level1" required>
+                <option value="" disabled selected>Selecione</option>
+                    <option>AC</option>
+                    <option>AL</option>
+                    <option>AP</option>
+                    <option>AM</option>
+                    <option>BA</option>
+                    <option>CE</option>
+                    <option>DF</option>
+                    <option>ES</option>
+                    <option>GO</option>
+                    <option>MA</option>
+                    <option>MT</option>
+                    <option>MS</option>
+                    <option>MG</option>
+                    <option>PA</option>
+                    <option>PB</option>
+                    <option>PR</option>
+                    <option>PE</option>
+                    <option>PI</option>
+                    <option>RJ</option>
+                    <option>RN</option>
+                    <option>RS</option>
+                    <option>RO</option>
+                    <option>RR</option>
+                    <option>SC</option>
+                    <option>SP</option>
+                    <option>SE</option>
+                    <option>TO</option>
+              </select>
+            </div>
+            <div class="hr-field hr-field--full">
+              <label for="hr-mensagem">Mensagem</label>
+              <textarea id="hr-mensagem" name="Mensagem" rows="5" placeholder="Como podemos ajudar?" required></textarea>
+            </div>
+            <label class="hr-check hr-field--full">
+              <input type="checkbox" name="ReceberEmail">
+              <span>Quero receber informações da STEMAC por e-mail.</span>
+            </label>
+            <div class="hr-form__submit hr-field--full">
+              <p>Ao enviar, você concorda com a <a href="politica-de-privacidade.aspx">Política de Privacidade</a>.</p>
+              <button class="hr-btn hr-btn--primary" type="submit">Enviar mensagem <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+            </div>
+            <div class="hr-form__success hr-field--full" role="status" hidden>
+              <strong>Mensagem enviada.</strong> Obrigado! Nosso time vai retornar o seu contato em breve.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIDADES (destino do 301 de operacoes.aspx; antes, só um mapa e uma legenda em imagem)
+         A RECEBER (comercial): a lista dos +52 pontos de atendimento (cidade, endereço e telefone) para publicar em HTML.
+         Até lá, a página mostra as duas unidades principais e a cobertura nacional. -->
+    <section class="hr-section" id="unidades" aria-labelledby="hr-uni-title">
+      <div class="container">
+        <span class="proto-validar">A validar: fusão com Operações e lista completa de unidades</span>
+        <div class="hr-split">
+          <div>
+            <h2 class="hr-title" id="hr-uni-title">Presentes em todo o Brasil.</h2>
+            <p class="hr-lead">+52 pontos de atendimento e 213 parceiros credenciados, com técnicos próprios treinados na fábrica.</p>
+            <dl class="hr-units">
+              <div class="hr-unit"><dt>Sede administrativa</dt><dd><strong>Porto Alegre (RS)</strong>Av. Severo Dullius, 1395, Anchieta</dd></div>
+              <div class="hr-unit"><dt>Unidade fabril</dt><dd><strong>Itumbiara (GO)</strong>KM 692, BR-153, 7015, Distrito Agroindustrial II</dd></div>
+              <div class="hr-unit"><dt>Encontre a unidade mais próxima</dt><dd><a class="hr-link" href="tel:08007893800">0800 789 3800 <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a></dd></div>
+            </dl>
+          </div>
+          <div class="hr-split__media">
+            <img src="images/internas/mapa-unidades.webp" width="515" height="538" alt="Mapa do Brasil com os pontos de atendimento da STEMAC em todas as regiões, a unidade fabril em Goiás e a sede administrativa no Rio Grande do Sul" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário: validação nativa com foco no primeiro campo inválido (mesmo script da home).
+         O bloco marcado "APENAS PROTÓTIPO" simula o envio; em produção o envio é feito pelo servidor. -->
+    <script>
+    (function () {
+      var form = document.querySelector('[data-hr-form]');
+      if (!form) return;
+      var assunto = form.querySelector('#hr-assunto');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-hr-assunto]'), function (a) {
+        a.addEventListener('click', function () { assunto.value = a.getAttribute('data-hr-assunto'); });
+      });
+      form.addEventListener('submit', function (e) {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          form.classList.add('hr-form--validated');
+          var first = form.querySelector(':invalid');
+          if (first) first.focus();
+          return;
+        }
+        /* APENAS PROTÓTIPO: simula o envio bem-sucedido */
+        e.preventDefault();
+        form.querySelector('.hr-form__success').hidden = false;
+        form.querySelector('button[type="submit"]').disabled = true;
+      });
+    })();
+    </script>
+
+<!-- ===================== FIM DO CONTEÚDO DA PÁGINA ===================== -->
+
+    <!-- FAQ: uma pergunta aberta por vez (reserva para navegadores antigos) -->
+    <script>
+    (function () {
+      var items = document.querySelectorAll('.hr-faq details');
+      Array.prototype.forEach.call(items, function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          Array.prototype.forEach.call(items, function (o) { if (o !== d && o.open) o.open = false; });
+        });
+      });
+    })();
+    </script>
+    <!-- Âncoras: destaca a seção visível -->
+    <script>
+    (function () {
+      var nav = document.querySelector('[data-hr-anchors]');
+      if (!nav || !('IntersectionObserver' in window)) return;
+      var links = nav.querySelectorAll('a[href^="#"]');
+      var map = {};
+      Array.prototype.forEach.call(links, function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Array.prototype.forEach.call(links, function (a) { a.removeAttribute('aria-current'); });
+          var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+    </script>
+  </main>
+
+  <!-- =====================================================================
+       INÍCIO DO RODAPÉ (global)
+       Substitui o <footer class="c-layout-footer ..."> da master page.
+       CSS: footer-refresh.css, carregado em todas as páginas.
+       ===================================================================== -->
+  <footer class="hr-footer" id="rodape">
+
+    <!-- FAIXA-CTA:INÍCIO — faixa de chamada das páginas internas (na home fica de fora, porque o formulário está logo acima) -->
+    <div class="hr-footer__cta">
+      <div class="container">
+        <h2>Solicite gratuitamente seu estudo de viabilidade.</h2>
+        <a class="hr-footer__btn" href="/#hr-contato">Falar com um especialista <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+    <!-- FAIXA-CTA:FIM -->
+
+    <div class="container hr-footer__body">
+      <div class="hr-footer__top">
+        <div>
+          <a class="hr-footer__logo" href="/"><img src="images/home/logo-stemac-75-branco.svg" width="240" height="48" alt="STEMAC 75 anos, página inicial"></a>
+          <p class="hr-footer__tagline">Energia ininterrupta para operações que não podem parar, desde 1951.</p>
+          <ul class="hr-footer__social" aria-label="STEMAC nas redes sociais">
+            <li><a href="https://www.facebook.com/stemacgruposgeradores/" target="_blank" rel="noopener" aria-label="STEMAC no Facebook (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/stemacoficial/" target="_blank" rel="noopener" aria-label="STEMAC no Instagram (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/stemac/" target="_blank" rel="noopener" aria-label="STEMAC no LinkedIn (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/user/STEMACGeradores" target="_blank" rel="noopener" aria-label="STEMAC no YouTube (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-73.74,65-40,28A8,8,0,0,1,108,156V100a8,8,0,0,1,12.59-6.55l40,28a8,8,0,0,1,0,13.1Z"/></svg></a></li>
+          </ul>
+        </div>
+        <ul class="hr-footer__phones" aria-label="Telefones de atendimento">
+          <li><span>Vendas</span><a href="tel:08007233800">0800 723 3800</a></li>
+          <li><span>Assistência técnica 24h</span><a href="tel:08007893800">0800 789 3800</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/5551992909598" target="_blank" rel="noopener">(51) 99290-9598<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="hr-footer__nav" aria-label="Mapa do site">
+        <div class="hr-footer__col">
+          <h2>Produtos</h2>
+          <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx">Grupos geradores a diesel</a></li>
+              <li><a href="minigen-pro.aspx">Minigen PRO</a></li>
+              <li><a href="grupos-geradores-a-gas.aspx">Grupos geradores a gás</a></li>
+              <li><a href="geradores-data-centers.aspx">Data centers</a></li>
+              <li><a href="bess-stemac.aspx">BESS STEMAC</a></li>
+              <li><a href="paineis-e-monitoramento.aspx">Painéis e monitoramento</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>Serviços</h2>
+          <ul>
+              <li><a href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+              <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener">Loja de peças <span class="hr-footer__nowrap">online<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="area-do-cliente.aspx">Área do cliente</a></li>
+              <li><a href="exportacao.aspx">Exportação</a></li>
+              <li><a href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>A STEMAC</h2>
+          <ul>
+              <li><a href="quem-somos.aspx">Quem somos</a></li>
+              <li><a href="quem-somos.aspx#fabrica">Fábrica e estrutura</a></li>
+              <li><a href="quem-somos.aspx#qualidade">Qualidade e certificações</a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx">Governança e sustentabilidade</a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener">Trabalhe <span class="hr-footer__nowrap">conosco<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="http://www.blogstemac.com.br/" target="_blank" rel="noopener"><span class="hr-footer__nowrap">Blog<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col hr-footer__col--contact">
+          <h2>Contato</h2>
+          <ul class="hr-footer__contact">
+            <li><small>Administração, financeiro, RH e compras</small><a href="tel:+555121313800">(51) 2131-3800</a></li>
+            <li><small>E-mail</small><a href="mailto:stemac@stemac.com.br">stemac@stemac.com.br</a></li>
+            <li><small>Sede administrativa</small><span>Av. Severo Dullius, 1395 - Anchieta, Porto Alegre - RS</span></li>
+            <li><small>Unidade fabril</small><span>KM 692, BR-153, 7015 - Distrito Agroindustrial II, Itumbiara - GO</span></li>
+            <li><a class="hr-footer__more" href="contato.aspx#unidades">Localize a unidade mais próxima <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="hr-footer__legal">
+        <!-- Em produção, ano automático: © <%= DateTime.Now.Year %> -->
+        <p>© 2026 STEMAC. Todos os direitos reservados.</p>
+        <ul>
+          <li><a href="politica-de-privacidade.aspx">Política de privacidade</a></li>
+          <li><a href="politica-de-privacidade.aspx#preferencias">Preferências de cookies</a></li>
+          <li><a href="contato.aspx">Aviso sobre fraudes em boletos</a></li>
+        </ul>
+        <a class="hr-footer__totop" href="#topo">Voltar ao topo <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp: o único widget flutuante do site, em todas as páginas (o chat Octadesk sai).
+       Em produção fica na master page, junto do rodapé.
+       Ícone: logo oficial do WhatsApp (Simple Icons, CC0), para reconhecimento imediato.
+       Mesmo link do site atual (tintim.link, que rastreia a origem do contato e leva ao (51) 99290-9598). -->
+  <a class="hr-whats" href="https://tintim.link/whatsapp/61a454f5-4449-4f22-b34d-04253f152001/d9f6d502-128d-4c81-81e1-aeeabecc6e83" target="_blank" rel="noopener" aria-label="Falar com a STEMAC pelo WhatsApp (abre em nova aba)">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <!-- ===================== FIM DO RODAPÉ ===================== -->
+
+</body>
+</html>

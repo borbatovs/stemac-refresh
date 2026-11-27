@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STEMAC Sua solução em energia - Política de privacidade</title>
+  <meta name="description" content="Política de privacidade da STEMAC S/A Grupos Geradores: como tratamos os dados pessoais, direitos do titular, cookies e contato do encarregado (DPO), conforme a LGPD.">
+
+  <!-- Mesmo ambiente de produção: Bootstrap 3.3.7 + Montserrat.
+       Em produção, acrescentar o peso 500 na URL do Google Fonts que já existe. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800&display=swap">
+
+  <!-- NOVO: componentes compartilhados (tokens, seções, botões, FAQ) + componentes das páginas internas -->
+  <link rel="stylesheet" href="home-refresh.css">
+  <link rel="stylesheet" href="interna-refresh.css">
+  <!-- NOVO: CSS da barra superior do header, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="header-refresh.css">
+  <!-- NOVO: CSS do rodapé, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="footer-refresh.css">
+
+  <!-- Apenas para o protótipo: representação do header atual -->
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+
+  <!-- HEADER — representação simplificada do header atual, com as mudanças do refresh
+       (barra superior, header fixo, menu hambúrguer). Ver seção 3 do guia de implementação. -->
+  <header class="proto-header" data-proto-header data-hr-header>
+    <!-- NOVO: barra superior (acessos rápidos). Vai no topo do header da master page,
+         em todas as páginas. Estilos em header-refresh.css. Ícones: Phosphor (SVG inline). -->
+    <div class="hr-topbar">
+      <div class="container">
+        <!-- Aviso em rolagem infinita (CSS). O 2º grupo é cópia para o loop e fica oculto
+             para leitores de tela. Pausa ao passar o mouse, ao focar e no botão (WCAG 2.2.2).
+             Para trocar o aviso, editar os <li> dos DOIS grupos; no grupo-cópia,
+             os links levam tabindex="-1" para não receberem foco. -->
+        <div class="hr-ticker" data-hr-ticker role="region" aria-label="Aviso">
+          <button type="button" class="hr-ticker__toggle" data-hr-ticker-toggle aria-label="Pausar aviso em movimento">
+            <svg class="hr-ticker__icon-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
+            <svg class="hr-ticker__icon-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+          </button>
+          <div class="hr-ticker__viewport">
+            <div class="hr-ticker__track">
+              <ul class="hr-ticker__group">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx">formulário de contato</a>.</li>
+              </ul>
+              <ul class="hr-ticker__group" aria-hidden="true">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800" tabindex="-1">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx" tabindex="-1">formulário de contato</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul class="hr-topbar__links">
+          <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg><span>Loja online</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="area-do-cliente.aspx"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Área do cliente</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container proto-header__row">
+      <a class="proto-header__logo" href="/"><img src="images/home/logo-stemac-azul.svg" width="196" height="41" alt="STEMAC, sua solução em energia, página inicial"></a>
+      <button class="proto-burger" type="button" aria-expanded="false" aria-controls="proto-nav" aria-label="Abrir menu" data-proto-burger>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="proto-nav" id="proto-nav" aria-label="Menu principal">
+        <ul class="proto-nav__list">
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-produtos">Produtos <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--wide" id="proto-sub-produtos">
+              <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx"><strong>Grupos geradores a diesel</strong><span>25 a 6.250 kVA</span></a></li>
+              <li><a href="minigen-pro.aspx"><strong>Minigen PRO</strong><span>25, 32 e 42 kVA, para residências e pequenos negócios</span></a></li>
+              <li><a href="grupos-geradores-a-gas.aspx"><strong>Grupos geradores a gás</strong><span>80 a 1.400 kVA</span></a></li>
+              <li><a href="geradores-data-centers.aspx"><strong>Data centers</strong><span>Linha DCP, 2.250 a 6.250 kVA</span></a></li>
+              <li><a href="bess-stemac.aspx"><strong>BESS STEMAC</strong><span>Armazenamento de energia em baterias</span></a></li>
+              <li><a href="paineis-e-monitoramento.aspx"><strong>Painéis e monitoramento</strong><span>Controle, força e supervisão remota</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="exportacao.aspx">Exportação</a></li>
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-stemac">A STEMAC <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--right" id="proto-sub-stemac">
+              <ul>
+              <li><a href="quem-somos.aspx"><strong>Quem somos</strong></a></li>
+              <li><a href="quem-somos.aspx#fabrica"><strong>Fábrica e estrutura</strong></a></li>
+              <li><a href="quem-somos.aspx#qualidade"><strong>Qualidade e certificações</strong></a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx"><strong>Governança e sustentabilidade</strong></a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener"><strong>Trabalhe conosco <svg class="proto-sub__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="contato.aspx">Contato</a></li>
+        </ul>
+        <a class="proto-nav__util" href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg>Loja online<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="proto-nav__util" href="area-do-cliente.aspx"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg>Área do cliente</a>
+        <a class="proto-nav__cta" href="/#hr-contato">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <!-- NOVO (master page): header compacto ao rolar + pausa do aviso -->
+  <script src="header-refresh.js"></script>
+  <!-- Apenas para o protótipo: menu hambúrguer e navegação entre as páginas do protótipo -->
+  <script src="proto.js"></script>
+
+  <main id="topo">
+
+<!-- =====================================================================
+     INÍCIO DO CONTEÚDO DA PÁGINA — Política de privacidade (politica-de-privacidade.aspx, nova)
+     Recebe o 301 de Termos-de-uso.aspx, onde o texto está hoje.
+     O texto é o mesmo do site atual, palavra por palavra (conferido: 2.925 palavras, sem diferenças),
+     só reorganizado em títulos, parágrafos e listas. Qualquer mudança de redação passa pelo jurídico.
+     ===================================================================== -->
+
+    <!-- HERO INTERNO (só texto) -->
+    <section class="hr-section hr-page-hero hr-page-hero--text" aria-labelledby="hr-page-title">
+      <div class="container">
+        <div>
+          <nav class="hr-breadcrumb" aria-label="Você está em">
+            <ol>
+              <li><a href="/">Início</a></li>
+              <li><span aria-current="page">Política de privacidade</span></li>
+            </ol>
+          </nav>
+          <h1 class="hr-display" id="hr-page-title">Política de privacidade</h1>
+          <p class="hr-lead">Como a STEMAC trata os seus dados pessoais, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEUS DIREITOS (fundo azul-marinho): resumo das seções 10 e 12 da política, com o contato do encarregado.
+         Não substitui o texto jurídico, que segue completo logo abaixo. -->
+    <section class="hr-section hr-section--navy" aria-labelledby="hr-dir-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-dir-title">Seus dados, seus direitos.</h2></div>
+          <div class="hr-head__aside"><p>Você pode pedir a confirmação, o acesso, a correção, a exclusão ou a portabilidade dos seus dados, e revogar o consentimento a qualquer momento. A STEMAC responde em até 15 dias.</p></div>
+        </div>
+        <ul class="hr-channels">
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg><h3>Encarregado de dados (DPO)</h3><p>Para exercer os seus direitos ou tirar dúvidas sobre esta política.</p><p class="hr-channel__links"><a href="mailto:dpo@stemac.com.br">dpo@stemac.com.br</a><a href="tel:08007023800">0800 702 3800</a></p></li>
+          <li class="hr-channel"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></svg><h3>Preferências de cookies</h3><p>Escolha quais cookies este site pode usar.</p><p class="hr-channel__links"><a href="#preferencias">Ajustar preferências</a></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TEXTO DA POLÍTICA com índice fixo -->
+    <section class="hr-section">
+      <div class="container">
+        <div class="hr-legal">
+          <nav class="hr-toc" aria-label="Seções da política">
+            <strong>Nesta página</strong>
+            <ol>
+              <li><a href="#siglas-e-definicoes">1. Siglas e definições</a></li>
+              <li><a href="#fontes-de-dados-pessoais">2. Fontes de dados pessoais</a></li>
+              <li><a href="#tipos-de-dados-pessoais-coletados">3. Tipos de dados pessoais coletados</a></li>
+              <li><a href="#utilizacao-dos-dados-pessoais-coletados">4. Utilização dos dados pessoais coletados</a></li>
+              <li><a href="#fundamentos-juridicos-para-o-tratamento-dos-dados-pessoais">5. Fundamentos jurídicos para o tratamento dos dados pessoais</a></li>
+              <li><a href="#compartilhamento-dos-dados-pessoais-com-terceiros">6. Compartilhamento dos dados pessoais com terceiros</a></li>
+              <li><a href="#transferencia-de-dados-pessoais-internacional">7. Transferência de dados pessoais internacional</a></li>
+              <li><a href="#protecao-dos-dados-pessoais">8. Proteção dos dados pessoais</a></li>
+              <li><a href="#prazo-de-tratamento-dos-dados-pessoais">9. Prazo de tratamento dos dados pessoais</a></li>
+              <li><a href="#direitos-do-titular-de-dados">10. Direitos do titular de dados</a></li>
+              <li><a href="#cookies">11. Cookies</a></li>
+              <li><a href="#endereco-fisico-e-informacoes-de-contato">12. Endereço físico e informações de contato</a></li>
+              <li><a href="#legislacao-e-foro">13. Legislação e foro</a></li>
+              <li><a href="#preferencias">Preferências de cookies</a></li>
+            </ol>
+          </nav>
+          <article class="hr-prose">
+          <p>A STEMAC S/A GRUPOS GERADORES em suas operações de negócios cotidianas faz uso de uma variedade de dados sobre indivíduos identificáveis, como:</p>
+          <ul>
+            <li>Funcionários atuais, passados e potenciais</li>
+            <li>Clientes</li>
+            <li>Usuários de suas Plataformas</li>
+            <li>Fornecedores e Parceiros</li>
+            <li>Outras partes interessadas</li>
+          </ul>
+          <p>A STEMAC S/A GRUPOS GERADORES entende a importância fundamental da privacidade, proteção de dados e segurança. Nós levamos a sua privacidade a sério e estamos comprometidos em proteger seus dados pessoais.</p>
+          <p>Ao coletar e usar seus dados, a empresa está sujeita a legislações que regulam como tais atividades podem ser realizadas e as salvaguardas que devem ser colocadas em prática para protegê-los. A Lei Geral de Proteção de Dados Pessoais do Brasil (LGPD) é uma das legislações mais significativas que afetam a forma como a STEMAC S/A GRUPOS GERADORES realiza suas atividades de tratamento de dados.</p>
+          <p>O objetivo desta política é definir e descrever os passos que a STEMAC S/A GRUPOS GERADORES segue para garantir que os requisitos da LGPD sejam cumpridos.</p>
+          <p>Esse controle se aplica a todos os sistemas, pessoas e processos que constituem os sistemas de informação da organização, incluindo diretores, funcionários, parceiros, fornecedores e outros terceiros que tenham acesso aos sistemas da STEMAC S/A GRUPOS GERADORES.</p>
+          <p>Esta Política poderá ser atualizada a qualquer tempo e, se tratando de modificações atreladas a compartilhamento, finalidade e duração do tratamento dos dados pessoais do Titular, este será informado através do e-mail registrado em nossos serviços com antecedência de 30 (trinta) dias. Caso haja discordância das alterações, o Titular poderá revogar o consentimento fornecido, ficando impossibilitado de utilização dos serviços da STEMAC S/A GRUPOS GERADORES. A versão atualizada sempre estará publicada no site www.stemac.com.br.</p>
+          <h2 id="siglas-e-definicoes">1. Siglas e definições</h2>
+          <p><strong>Bases legais</strong>: São as alternativas legais que autorizam a STEMAC S/A GRUPOS GERADORES, tratar dados pessoais: o consentimento do Titular, a necessidade de cumprir um contrato que temos com o Titular, ou por exemplo, cumprimento de uma obrigação legal.</p>
+          <p><strong>Consentimento</strong>: É a opção que autoriza o Tratamento de Dados Pessoais com base na manifestação livre, informada e inequívoca do Titular ao concordar com o Tratamento de seus Dados Pessoais para uma finalidade específica, informada por nós.</p>
+          <p><strong>Interesse Legítimo da STEMAC S/A GRUPOS GERADORES</strong>: É outra hipótese que permite que o tratamento de Dados Pessoais, sempre que o uso desses Dados seja necessário ao atendimento de interesses legítimos nossos, como no contexto de atendimento, no qual pode ser necessário que o Titular (você) forneça algumas confirmações de seus Dados Pessoais para que possamos ter certeza de que estamos falando com você mesmo e de que não se trata de uma fraude. A LGPD define que os interesses só serão considerados legítimos se a forma de uso dos seus Dados não for contrária à legislação brasileira, e desde que seja dada efetiva transparência de tais usos, bem como sejam respeitados os direitos do Titular.</p>
+          <p><strong>Dado Pessoal</strong>: É o dado relativo a uma pessoa física, que seja capaz de identificar a pessoa ou tornar possível a sua identificação. São exemplos de Dados Pessoais que permitem a identificação do Titular: Nome, CPF, RG, endereço, celular, e-mail etc.</p>
+          <p><strong>Dado Sensível</strong>: É qualquer informação sobre origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico quando vinculado a uma pessoa natural.</p>
+          <p><strong>Encarregado</strong>: É o Encarregado de Proteção de Dados Pessoais (DPO), que atua como canal de comunicação entre o Controlador, os Titulares dos Dados e a Autoridade Nacional de Proteção de Dados (ANPD), quando o assunto é a proteção dos seus Dados Pessoais.</p>
+          <p><strong>Plataformas</strong>: Nosso site, redes sociais e aplicativos de titularidade da STEMAC S/A GRUPOS GERADORES.</p>
+          <p><strong>Titular dos Dados</strong>: É a pessoa física a quem os Dados Pessoais se referem. Seja na condição de colaborador, parceiro ou usuário das nossas plataformas.</p>
+          <p><strong>Tratamentos</strong>: São os usos que nós fazemos dos Dados Pessoais, incluindo, mas não limitando às seguintes atividades: coleta, armazenamento, consulta, uso, compartilhamento, transmissão, classificação, exclusão, inativação, enriquecimento e avaliação destes.</p>
+          <p><strong>LGPD</strong>: É a Lei 13.709/2018, Lei de Geral de Proteção de Dados Pessoais.</p>
+          <h2 id="fontes-de-dados-pessoais">2. Fontes de dados pessoais</h2>
+          <p>Os Dados podem ser coletados diretamente, por meio de formulários que o Titular preenche, por meio de contratos firmados conosco, por meio da utilização e interação com os nossos Produtos, Negócios e Experiências, tanto on-line como off-line, nos eventos, e/ou de forma automática, por meio de Cookies ou Tecnologias similares relacionadas às Plataformas.</p>
+          <p>A STEMAC S/A GRUPOS GERADORES coleta dados pessoais:</p>
+          <ul>
+            <li>Que o Titular nos fornece por meio de cadastro em Plataformas além de outras interações que tem conosco;</li>
+            <li>Quando o Titular entra em contato conosco ativamente, como por meio de nossos serviços de atendimento, seja presencial, por telefone, chat ou e-mail;</li>
+            <li>Automaticamente, por meio de Cookies, alguns Dados relativos à navegação e ao dispositivo utilizado para acessar as Plataformas;</li>
+            <li>De nossos funcionários, fornecedores e parceiros.</li>
+          </ul>
+          <h2 id="tipos-de-dados-pessoais-coletados">3. Tipos de dados pessoais coletados</h2>
+          <p>Os tipos de Dados Pessoais e a forma como nós os coletamos depende de como você se relaciona com a gente e por quê. Por exemplo, os Dados Pessoais coletados serão diferentes caso você seja nosso cliente, colaborador ou parceiro de negócio ou utilize os canais de “contato” disponíveis em nosso site.</p>
+          <p>Os dados pessoais que podem ser coletados pela STEMAC S/A GRUPOS GERADORES são nome, CPF, RG, endereço, e-mail, data de nascimento, telefone e IP do dispositivo.</p>
+          <h2 id="utilizacao-dos-dados-pessoais-coletados">4. Utilização dos dados pessoais coletados</h2>
+          <p>A STEMAC S/A GRUPOS GERADORES utiliza os dados pessoais para:</p>
+          <ul>
+            <li>Execução de contrato;</li>
+            <li>Cadastrar o Titular em diferentes Plataformas;</li>
+            <li>Avaliar candidatura do Titular para vagas e oportunidades na STEMAC S/A GRUPOS GERADORES;</li>
+            <li>Realizar análises ou coletar estatísticas;</li>
+            <li>Manter Cadastro atualizado;</li>
+            <li>Responder perguntas do Titular;</li>
+            <li>Resguardar direitos do própria STEMAC S/A GRUPOS GERADORES e manter a segurança dos nossos Produtos, Negócios e Experiências;</li>
+            <li>Proteger o Titular e nós mesmos contra fraudes, incluindo a troca de informações com outras empresas e organizações;</li>
+            <li>Investigar fraudes ou de alterações indevidas nos sistemas e nos seus cadastros;</li>
+            <li>Estar em conformidade com as solicitações dos tribunais, autoridades policiais, órgãos normativos e outras instituições públicas e autoridades governamentais, inclusive onde elas estão fora do seu país de residência;</li>
+            <li>O exercício dos direitos da STEMAC S/A GRUPOS GERADORES e para se defender de eventuais ações judiciais, bem como para o cumprimento de qualquer legislação ou regulamento aplicável à STEMAC S/A GRUPOS GERADORES ou terceiros com quem trabalhamos.</li>
+          </ul>
+          <p>Quando for preciso fornecer ao Titular informações adicionais sobre como seus Dados Pessoais são usados em relação a determinados serviços forneceremos avisos de privacidade separados ou adicionais.</p>
+          <h2 id="fundamentos-juridicos-para-o-tratamento-dos-dados-pessoais">5. Fundamentos jurídicos para o tratamento dos dados pessoais</h2>
+          <p>Ao utilizar os serviços do site, o Titular está consentindo com a presente Política de Privacidade.</p>
+          <p>O Titular tem o direito de retirar seu consentimento a qualquer momento, não comprometendo a licitude do tratamento de seus dados pessoais antes da retirada.</p>
+          <p>O consentimento dos relativamente ou absolutamente incapazes, especialmente de crianças menores de 16 (dezesseis) anos, apenas poderá ser feito, respectivamente, se devidamente assistidos ou representados.</p>
+          <p>O tratamento de dados pessoais sem o consentimento do Titular apenas será realizado em razão de interesse legítimo ou para as hipóteses previstas em lei, ou seja, dentre outras, as seguintes:</p>
+          <ul>
+            <li>Para o cumprimento de obrigação legal ou regulatória pelo controlador;</li>
+            <li>Para a realização de estudos por órgão de pesquisa, garantida, sempre que possível, a anonimização dos dados pessoais;</li>
+            <li>Quando necessário para a execução de contrato ou de procedimentos preliminares relacionados a contrato do qual seja parte o Titular, a seu pedido;</li>
+            <li>Para o exercício regular de direitos em processo judicial, administrativo ou arbitral, esse último nos termos da Lei nº 9.307, de 23 de setembro de 1996 (Lei de Arbitragem);</li>
+            <li>Quando necessário para atender aos interesses legítimos do controlador ou de terceiros, exceto no caso de prevalecerem direitos e liberdades fundamentais do Titular dos dados que exijam a proteção dos dados pessoais;</li>
+            <li>Para a proteção do crédito, inclusive quanto ao disposto na legislação pertinente.</li>
+          </ul>
+          <h2 id="compartilhamento-dos-dados-pessoais-com-terceiros">6. Compartilhamento dos dados pessoais com terceiros</h2>
+          <p>Em algumas situações utilizamos serviços de empresas especializadas. Sendo assim, podemos compartilhar seus Dados Pessoais com essas empresas sempre buscando preservar ao máximo a sua privacidade e, sempre que possível, de forma anonimizada e criptografada.</p>
+          <p>Em que situações iremos compartilhar seus Dados Pessoais:</p>
+          <ul>
+            <li>Fornecedores e Parceiros: contamos com fornecedores que podem tratar Dados Pessoais que coletamos. Sempre avaliamos criteriosamente nossos fornecedores e firmamos com eles obrigações contratuais de segurança da informação e proteção de Dados Pessoais, com o objetivo de mitigar riscos para o Titular de Dados. Entre estes fornecedores, estão os que atuam nos seguintes ramos: distribuidores STEMAC S/A GRUPOS GERADORES, contabilidade e recursos humanos, hospedagem de dados, desenvolvimento e suporte de informática, segurança pessoal e patrimonial e de análises consultivas e de auditoria;</li>
+            <li>Terceiros para o qual a STEMAC S/A GRUPOS GERADORES deva uma satisfação ou tenha autorização para divulgação de informações por lei (Exemplo: órgãos governamentais, poder judiciário e outras autoridades públicas);</li>
+            <li>Terceiros que necessitem dos dados para proteger os direitos da STEMAC S/A GRUPOS GERADORES;</li>
+            <li>Qualquer pessoa física ou jurídica para o qual o Titular solicite a portabilidade de seus dados.</li>
+          </ul>
+          <h2 id="transferencia-de-dados-pessoais-internacional">7. Transferência de dados pessoais internacional</h2>
+          <p>Com nossa sede no Brasil, aplicando-se, assim, as leis brasileiras relacionadas à proteção de Dados Pessoais, os Dados Pessoais que coletamos podem ser transferidos para outros países. Essa transferência ocorre por conta de alguns dos nossos fornecedores e distribuidores, que podem estar localizados nesses países. Essas transferências envolvem apenas empresas que demonstrem estar em conformidade com as leis aplicáveis, e mantenham um nível de compliance semelhante ou até mesmo mais rigoroso do que o previsto na legislação brasileira aplicável.</p>
+          <p>Caso tenha qualquer dúvida em relação a quais são essas empresas, entre em contato por meio dos nossos canais de atendimento.</p>
+          <h2 id="protecao-dos-dados-pessoais">8. Proteção dos dados pessoais</h2>
+          <p>A STEMAC S/A GRUPOS GERADORES utiliza tecnologias e procedimentos adequados para proteger os dados pessoais (incluindo proteção administrativas, técnicas e físicas) de acordo com o nível de risco e o serviço fornecido, de forma que a segurança da informação e gerenciamento de riscos estejam alinhados com as previsões legais, requisitos regulatórios, mudanças de tecnologia, dentre outros fatores relevantes que possam influenciar na forma de proteger os dados pessoais.</p>
+          <p>A STEMAC S/A GRUPOS GERADORES emprega todos os esforços razoáveis de mercado para garantir a segurança de seus sistemas e dos dados coletados, utilizando provedores de Internet e servidores de bancos de dados e armazenamento altamente qualificados e conceituados, além de certificados de segurança (SSL) e software de proteção contra acesso não autorizado aos sistemas, bem como métodos padrões para criptografar, pseudonimizar e anonimizar os dados coletados. Além disso, a STEMAC S/A GRUPOS GERADORES autoriza o acesso aos locais onde são armazenados os dados somente às pessoas previamente autorizadas, exigindo sigilo absoluto sobre os dados coletados.</p>
+          <p>A presente Política representa o esforço da STEMAC S/A GRUPOS GERADORES em resguardar as informações do Titular. No entanto, em razão da própria natureza da Internet, não é possível garantir que terceiros mal-intencionados não logrem sucesso em acessar indevidamente as informações armazenadas, razão pela qual, caso isso ocorra, a STEMAC S/A GRUPOS GERADORES se responsabilizará nos limites previstos em Lei.</p>
+          <p>A STEMAC S/A GRUPOS GERADORES, em prazo razoável a ser definido pela Autoridade Nacional de Proteção de Dados, deverá comunicar a própria ANPD e ao Titular a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante.</p>
+          <h2 id="prazo-de-tratamento-dos-dados-pessoais">9. Prazo de tratamento dos dados pessoais</h2>
+          <p>A STEMAC S/A GRUPOS GERADORES possui uma política de retenção e registros corporativos que é baseada em um esquema de classificação que consiste em funções comerciais, classes de registro e tipos de registro, calculando o período de retenção dos dados pessoais de acordo com os seguintes critérios:</p>
+          <ul>
+            <li>Período necessário para cumprir o propósito da coleta;</li>
+            <li>Quando o Titular ou terceiro que concedeu acesso aos serviços da STEMAC S/A GRUPOS GERADORES deixar de utilizar estes serviços ou solicitar a revogação do consentimento;</li>
+            <li>O tempo necessário para demonstrar o cumprimento dos deveres e obrigações da STEMAC S/A GRUPOS GERADORES;</li>
+            <li>O período necessário previsto em Lei, regulamentações, decisões judiciais etc;</li>
+            <li>Determinação da Autoridade Nacional de Proteção de Dados.</li>
+          </ul>
+          <h2 id="direitos-do-titular-de-dados">10. Direitos do titular de dados</h2>
+          <p>Conforme Lei Geral de Proteção de Dados brasileira, o Titular terá os seguintes direitos quanto ao tratamento de seus dados pessoais:</p>
+          <ul>
+            <li>Direito de Confirmação: o Titular poderá confirmar se a STEMAC S/A GRUPOS GERADORES realiza o tratamento de algum dado pessoal seu;</li>
+            <li>Direito de Acesso: o Titular poderá fazer uma solicitação por escrito para obter detalhes de como suas informações estão sendo utilizadas, bem como de ter uma cópia das referidas informações;</li>
+            <li>Direito a Correção: o Titular poderá corrigir ou remover eventuais dados seus que estejam incompletos, inexatos ou desatualizados;</li>
+            <li>Direito de Anonimização, bloqueio ou eliminação: o Titular poderá solicitar a anonimização, bloqueio ou eliminação de dados desnecessário, excessivos ou tratados em desconformidade com as finalidades a qual deu consentimento;</li>
+            <li>Direito de Exclusão: o Titular poderá solicitar a exclusão de alguns dados, exceto aqueles em que a Lei autorize a sua conservação;</li>
+            <li>Direito de Informação: O Titular poderá solicitar informações das entidades públicas e privadas com as quais a STEMAC S/A GRUPOS GERADORES realizou o uso compartilhado de seus dados, bem como das consequências caso opte por não consentir na coleta e tratamento de seus dados pessoais;</li>
+            <li>Direito a Restrição de Processamento: O Titular poderá restringir o uso de determinados dados;</li>
+            <li>Direito de Recusar Marketing: O Titular poderá, a qualquer momento, solicitar o cancelamento de recebimento de propagandas e outros materiais pelo próprio link disponibilizado no e-mail marketing enviado.</li>
+            <li>Direito de Portabilidade: O Titular poderá solicitar que seus dados pessoais sejam transferidos a si próprios ou terceiros, salvo aqueles que já tenham sido anonimizados pela STEMAC S/A GRUPOS GERADORES.</li>
+            <li>Direito de Revogação do Consentimento: O Titular poderá cancelar qualquer consentimento concedido de maneira prévia à STEMAC S/A GRUPOS GERADORES para utilizar seus dados pessoais. O Titular tem ciência que o cancelamento não afetará a utilização ou compartilhamento dos dados realizados anteriormente ao pedido de revogação do consentimento.</li>
+          </ul>
+          <p>Os direitos previstos neste capítulo não são absolutos, devendo o Titular, sempre que quiser exercê-los, enviar um e-mail para <a href="mailto:dpo@stemac.com.br">dpo@stemac.com.br</a>.</p>
+          <p>A STEMAC S/A GRUPOS GERADORES se compromete em atender a tais solicitações o mais breve possível e sem custo para o Titular, limitando-se ao prazo máximo de 15 (quinze) dias, a contar do recebimento da solicitação, a menos que um período mais longo para responder seja necessário em virtude da complexidade, razões de fato ou de direito, oportunidade na qual o Titular será comunicado. A STEMAC S/A GRUPOS GERADORES comunicará de maneira imediata aos agentes de tratamento com os quais tenha realizado uso compartilhado de dados do Titular sobre a correção, a eliminação, a anonimização ou o bloqueio dos dados, para que repitam idêntico procedimento.</p>
+          <h2 id="cookies">11. Cookies</h2>
+          <p>A STEMAC S/A GRUPOS GERADORES e seus fornecedores terceirizados utilizam cookies e outras tecnologias semelhantes para armazenar e gerenciar as preferências do Titular, habilitar conteúdos e coletar dados analíticos e de utilização, por exemplo. O uso de cookies e outras tecnologias de rastreamento é um padrão em sites e aplicativos, através do qual são coletadas informações sobre as atividades do Titular em aplicativos, sites ou outros serviços.</p>
+          <p>Cookies são ferramentas essenciais na navegação online. Consistem em arquivos que identificam a interação entre você, nosso Site e nossas redes sociais ou anúncios, e que são transferidos para o seu equipamento (computador, tablet ou smartphone) visando otimizar e personalizar a sua experiência de navegação. Abaixo listamos os diferentes tipos de cookies que podem ser utilizados no Site da STEMAC S/A GRUPOS GERADORES.</p>
+          <ul>
+            <li>Cookies essenciais: são necessários para o funcionamento do Site e prestação dos serviços a você. Sem estes cookies, o Site não funciona tão bem como nós gostaríamos e podemos não ser capazes de fornecer determinados serviços ou recursos a ele associado.</li>
+            <li>Cookies de preferências: coletam informações sobre suas escolhas e preferências, permitindo que o nosso Site se lembre do idioma, localização, dispositivo utilizado ou outras configurações, para que sua experiência seja personalizada de acordo com essas preferências.</li>
+            <li>Cookies analíticos: coletam informações sobre a utilização do Site, permitindo- nos aperfeiçoar o seu funcionamento. Mostram, por exemplo, quais são as páginas mais visitadas no Site, ajudam-nos a registar quaisquer dificuldades que os usuários sintam na navegação e mostram-nos se a nossa publicidade é eficaz ou não. Isso nos possibilita ver os padrões de uso do Site de forma anônima e agregada.</li>
+            <li>Cookies de publicidade: são utilizados para fins de marketing, permitindo o direcionamento dos anúncios que aparecem para você com base nos seus interesses. O objetivo é tornar o conteúdo publicitário mais relevante para você, melhorar os relatórios sobre o desempenho da campanha e evitar a exibição de anúncios que você já viu.</li>
+          </ul>
+          <p>A qualquer momento, o Titular poderá revogar seu consentimento quanto aos cookies diretamente perante a STEMAC S/A GRUPOS GERADORES.</p>
+          <!-- CENTRAL DE PREFERÊNCIAS DE COOKIES (destino do link "Preferências de cookies" do rodapé).
+               Em produção, ligada ao gerenciador de consentimento da master page (o mesmo do banner de cookies),
+               com a opção de recusar os cookies opcionais. No protótipo, só mostra a confirmação. -->
+          <h2 id="preferencias">Preferências de cookies</h2>
+          <p>Escolha quais cookies este site pode usar. Você pode mudar as suas preferências a qualquer momento.</p>
+          <form class="hr-consent" data-hr-consent>
+            <div class="hr-consent__item"><h3>Cookies necessários</h3><p>Necessários para o site funcionar; não podem ser desligados. São definidos em resposta às suas ações, como escolher preferências de privacidade, fazer login ou preencher formulários.</p><span class="hr-consent__fixed">Sempre ativos</span></div>
+            <div class="hr-consent__item"><h3 id="ck-ana">Cookies analíticos</h3><p>Mostram como o site é usado, para melhorar a experiência. Os dados são agregados e anonimizados.</p><label class="hr-switch"><input type="checkbox" name="analiticos" aria-labelledby="ck-ana"><span></span></label></div>
+            <div class="hr-consent__item"><h3 id="ck-mkt">Cookies de marketing</h3><p>Mostram como você interage com o conteúdo do site e dos e-mails, para entendermos o que funciona melhor.</p><label class="hr-switch"><input type="checkbox" name="marketing" aria-labelledby="ck-mkt"><span></span></label></div>
+            <div class="hr-consent__item"><h3 id="ck-pub">Cookies de publicidade</h3><p>Definidos pelos parceiros de publicidade para mostrar anúncios relevantes em outros sites. Sem eles, você vê menos publicidade direcionada.</p><label class="hr-switch"><input type="checkbox" name="publicidade" aria-labelledby="ck-pub"><span></span></label></div>
+            <div class="hr-consent__actions">
+              <button class="hr-btn hr-btn--primary" type="submit">Salvar preferências</button>
+              <button class="hr-btn hr-btn--outline" type="button" data-hr-consent-recusar>Recusar opcionais</button>
+            </div>
+            <p class="hr-consent__status" role="status" hidden>Preferências salvas.</p>
+          </form>
+          <h2 id="endereco-fisico-e-informacoes-de-contato">12. Endereço físico e informações de contato</h2>
+          <p>Caso o Titular tenha qualquer dúvida, comentário, reclamações ou sugestões relacionadas à Proteção de Dados e esta Política de Privacidade, recomendamos que entre em contato no endereço: Av. Severo Dullius, 1395 – 11º Andar, Bairro São João, Porto Alegre - RS, Porto Alegre/RS, CEP 90.200-310, fone 0800 702 3800 ou através do e-mail <a href="mailto:dpo@stemac.com.br">dpo@stemac.com.br</a> com o Encarregado de Dados/DPO André Luiz Marques da Silva.</p>
+          <h2 id="legislacao-e-foro">13. Legislação e foro</h2>
+          <p>Essa Política será regida, interpretada e executada de acordo com as leis da República Federativa do Brasil, independentemente dos conflitos dessas leis com leis de outros países, sendo competente o Foro da cidade de Porto Alegre/RS, para dirimir qualquer dúvida decorrente deste instrumento. O Titular consente, expressamente, com a competência desse juízo, e renuncia, neste ato, à competência de qualquer outro foro, por mais privilegiado que seja ou venha a ser.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APENAS PROTÓTIPO: simula o salvamento das preferências de cookies -->
+    <script>
+    (function () {
+      var f = document.querySelector('[data-hr-consent]'); if (!f) return;
+      var status = f.querySelector('.hr-consent__status');
+      function ok() { status.hidden = false; }
+      f.addEventListener('submit', function (e) { e.preventDefault(); ok(); });
+      f.querySelector('[data-hr-consent-recusar]').addEventListener('click', function () {
+        Array.prototype.forEach.call(f.querySelectorAll('input[type=checkbox]'), function (c) { c.checked = false; }); ok();
+      });
+    })();
+    </script>
+
+<!-- ===================== FIM DO CONTEÚDO DA PÁGINA ===================== -->
+
+    <!-- FAQ: uma pergunta aberta por vez (reserva para navegadores antigos) -->
+    <script>
+    (function () {
+      var items = document.querySelectorAll('.hr-faq details');
+      Array.prototype.forEach.call(items, function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          Array.prototype.forEach.call(items, function (o) { if (o !== d && o.open) o.open = false; });
+        });
+      });
+    })();
+    </script>
+    <!-- Âncoras: destaca a seção visível -->
+    <script>
+    (function () {
+      var nav = document.querySelector('[data-hr-anchors]');
+      if (!nav || !('IntersectionObserver' in window)) return;
+      var links = nav.querySelectorAll('a[href^="#"]');
+      var map = {};
+      Array.prototype.forEach.call(links, function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Array.prototype.forEach.call(links, function (a) { a.removeAttribute('aria-current'); });
+          var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+    </script>
+  </main>
+
+  <!-- =====================================================================
+       INÍCIO DO RODAPÉ (global)
+       Substitui o <footer class="c-layout-footer ..."> da master page.
+       CSS: footer-refresh.css, carregado em todas as páginas.
+       ===================================================================== -->
+  <footer class="hr-footer" id="rodape">
+
+    <!-- FAIXA-CTA:INÍCIO — faixa de chamada das páginas internas (na home fica de fora, porque o formulário está logo acima) -->
+    <div class="hr-footer__cta">
+      <div class="container">
+        <h2>Solicite gratuitamente seu estudo de viabilidade.</h2>
+        <a class="hr-footer__btn" href="/#hr-contato">Falar com um especialista <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+    <!-- FAIXA-CTA:FIM -->
+
+    <div class="container hr-footer__body">
+      <div class="hr-footer__top">
+        <div>
+          <a class="hr-footer__logo" href="/"><img src="images/home/logo-stemac-75-branco.svg" width="240" height="48" alt="STEMAC 75 anos, página inicial"></a>
+          <p class="hr-footer__tagline">Energia ininterrupta para operações que não podem parar, desde 1951.</p>
+          <ul class="hr-footer__social" aria-label="STEMAC nas redes sociais">
+            <li><a href="https://www.facebook.com/stemacgruposgeradores/" target="_blank" rel="noopener" aria-label="STEMAC no Facebook (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/stemacoficial/" target="_blank" rel="noopener" aria-label="STEMAC no Instagram (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/stemac/" target="_blank" rel="noopener" aria-label="STEMAC no LinkedIn (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/user/STEMACGeradores" target="_blank" rel="noopener" aria-label="STEMAC no YouTube (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-73.74,65-40,28A8,8,0,0,1,108,156V100a8,8,0,0,1,12.59-6.55l40,28a8,8,0,0,1,0,13.1Z"/></svg></a></li>
+          </ul>
+        </div>
+        <ul class="hr-footer__phones" aria-label="Telefones de atendimento">
+          <li><span>Vendas</span><a href="tel:08007233800">0800 723 3800</a></li>
+          <li><span>Assistência técnica 24h</span><a href="tel:08007893800">0800 789 3800</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/5551992909598" target="_blank" rel="noopener">(51) 99290-9598<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="hr-footer__nav" aria-label="Mapa do site">
+        <div class="hr-footer__col">
+          <h2>Produtos</h2>
+          <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx">Grupos geradores a diesel</a></li>
+              <li><a href="minigen-pro.aspx">Minigen PRO</a></li>
+              <li><a href="grupos-geradores-a-gas.aspx">Grupos geradores a gás</a></li>
+              <li><a href="geradores-data-centers.aspx">Data centers</a></li>
+              <li><a href="bess-stemac.aspx">BESS STEMAC</a></li>
+              <li><a href="paineis-e-monitoramento.aspx">Painéis e monitoramento</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>Serviços</h2>
+          <ul>
+              <li><a href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+              <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener">Loja de peças <span class="hr-footer__nowrap">online<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="area-do-cliente.aspx">Área do cliente</a></li>
+              <li><a href="exportacao.aspx">Exportação</a></li>
+              <li><a href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>A STEMAC</h2>
+          <ul>
+              <li><a href="quem-somos.aspx">Quem somos</a></li>
+              <li><a href="quem-somos.aspx#fabrica">Fábrica e estrutura</a></li>
+              <li><a href="quem-somos.aspx#qualidade">Qualidade e certificações</a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx">Governança e sustentabilidade</a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener">Trabalhe <span class="hr-footer__nowrap">conosco<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="http://www.blogstemac.com.br/" target="_blank" rel="noopener"><span class="hr-footer__nowrap">Blog<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col hr-footer__col--contact">
+          <h2>Contato</h2>
+          <ul class="hr-footer__contact">
+            <li><small>Administração, financeiro, RH e compras</small><a href="tel:+555121313800">(51) 2131-3800</a></li>
+            <li><small>E-mail</small><a href="mailto:stemac@stemac.com.br">stemac@stemac.com.br</a></li>
+            <li><small>Sede administrativa</small><span>Av. Severo Dullius, 1395 - Anchieta, Porto Alegre - RS</span></li>
+            <li><small>Unidade fabril</small><span>KM 692, BR-153, 7015 - Distrito Agroindustrial II, Itumbiara - GO</span></li>
+            <li><a class="hr-footer__more" href="contato.aspx#unidades">Localize a unidade mais próxima <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="hr-footer__legal">
+        <!-- Em produção, ano automático: © <%= DateTime.Now.Year %> -->
+        <p>© 2026 STEMAC. Todos os direitos reservados.</p>
+        <ul>
+          <li><a href="politica-de-privacidade.aspx">Política de privacidade</a></li>
+          <li><a href="politica-de-privacidade.aspx#preferencias">Preferências de cookies</a></li>
+          <li><a href="contato.aspx">Aviso sobre fraudes em boletos</a></li>
+        </ul>
+        <a class="hr-footer__totop" href="#topo">Voltar ao topo <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp: o único widget flutuante do site, em todas as páginas (o chat Octadesk sai).
+       Em produção fica na master page, junto do rodapé.
+       Ícone: logo oficial do WhatsApp (Simple Icons, CC0), para reconhecimento imediato.
+       Mesmo link do site atual (tintim.link, que rastreia a origem do contato e leva ao (51) 99290-9598). -->
+  <a class="hr-whats" href="https://tintim.link/whatsapp/61a454f5-4449-4f22-b34d-04253f152001/d9f6d502-128d-4c81-81e1-aeeabecc6e83" target="_blank" rel="noopener" aria-label="Falar com a STEMAC pelo WhatsApp (abre em nova aba)">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <!-- ===================== FIM DO RODAPÉ ===================== -->
+
+</body>
+</html>
