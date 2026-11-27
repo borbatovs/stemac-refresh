@@ -21,7 +21,7 @@
   --hr-muted: #6b7280;          /* rótulos — 4.8:1 */
   --hr-rule: #e4e7ec;           /* réguas de 1px */
   --hr-rule-strong: #0b1526;    /* régua de destaque (topo do FAQ) */
-  --hr-soft: #f6f7f9;           /* fundo das seções Portfólio e FAQ */
+  --hr-soft: #f6f7f9;           /* fundo das seções BESS e FAQ */
   --hr-white: #ffffff;
   --hr-on-dark: rgba(255, 255, 255, .72);
   --hr-rule-dark: rgba(255, 255, 255, .16);
@@ -373,7 +373,7 @@
 .hr-product { display: flex; flex-direction: column; }
 .hr-product__media {
   aspect-ratio: 4 / 3;
-  background: var(--hr-white);   /* branco sobre o fundo #F6F7F9 da seção */
+  background: var(--hr-white);   /* cartão branco sobre o azul-marinho da seção */
   border-radius: var(--hr-radius);
   overflow: hidden;
   display: flex;
@@ -401,6 +401,12 @@
 }
 .hr-product__power small { font-size: 18px; letter-spacing: 0; color: var(--hr-muted); margin-left: 4px; }
 .hr-product__desc { margin: 12px 0 24px !important; font-size: 15px; flex: 1; }  /* flex:1 alinha os links na base */
+/* Seção de soluções sobre o azul-marinho: os cartões das fotos seguem brancos */
+.hr-section--navy .hr-head__aside p { color: var(--hr-on-dark); }
+.hr-section.hr-section--navy .hr-product__name { color: var(--hr-white); }
+.hr-section--navy .hr-product__power { color: var(--hr-white); }
+.hr-section--navy .hr-product__power small { color: var(--hr-on-dark); }
+.hr-section--navy .hr-product__desc { color: var(--hr-on-dark); }
 
 /* ==========================================================================
    3. BESS STEMAC
@@ -412,16 +418,18 @@
   gap: 8px;
   margin-bottom: 24px;
   padding: 6px 12px 6px 10px;
-  border: 1px solid rgba(255, 255, 255, .28);
+  border: 1px solid rgba(2, 29, 73, .2);
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--hr-white);
+  color: var(--hr-navy);
 }
-.hr-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--hr-red-light); box-shadow: 0 0 0 3px rgba(255, 107, 116, .2); }
+.hr-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--hr-red); box-shadow: 0 0 0 3px rgba(227, 6, 20, .14); }
+.hr-section--navy .hr-badge { border-color: rgba(255, 255, 255, .28); color: var(--hr-white); }
+.hr-section--navy .hr-badge::before { background: var(--hr-red-light); box-shadow: 0 0 0 3px rgba(255, 107, 116, .2); }
 .hr-bess { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
 .hr-section .hr-bess__text .hr-lead { margin: 24px 0 32px !important; max-width: 460px; }
 /* Três imagens sem fundo, uma de cada vez, em rolagem infinita da direita para a esquerda (CSS puro, sem JS).
@@ -431,7 +439,7 @@
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  /* bordas esmaecidas: a imagem entra e sai sem "corte" visível sobre o azul */
+  /* bordas esmaecidas: a imagem entra e sai sem "corte" visível sobre o fundo */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
           mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
@@ -449,7 +457,7 @@
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain;   /* sem sombra: transparência total sobre o azul */
+  object-fit: contain;   /* sem sombra: transparência total sobre o fundo */
 }
 /* 15 s por ciclo: 4 s parada em cada imagem + 1 s de deslize (ease-in-out) para a próxima */
 @keyframes hr-bess-swap {
