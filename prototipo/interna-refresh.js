@@ -30,6 +30,14 @@
       });
     });
     select(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]);
+    /* Link direto para um painel (ex.: aplicacoes-e-referencias.aspx#hospitais, destino de 301): abre a aba certa */
+    function porHash() {
+      var id = location.hash.slice(1); if (!id) return;
+      var tab = tabs.filter(function (t) { return t.getAttribute('aria-controls') === id; })[0];
+      if (tab) { select(tab); document.getElementById(id).scrollIntoView(); }
+    }
+    porHash();
+    window.addEventListener('hashchange', porHash);
   });
 
   /* Catálogo: filtra as linhas por potência (data-kva) e marca do motor (data-marca)

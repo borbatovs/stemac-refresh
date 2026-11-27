@@ -7,7 +7,7 @@ Refresh de www.stemac.com.br em duas frentes: **home e master page** (Frente 1) 
 | Arquivo | Conteúdo |
 |---|---|
 | [problemas-site-atual.md](problemas-site-atual.md) | Diagnóstico: 67 problemas, por frente e área, com gravidade e status |
-| [arquitetura-do-site.md](arquitetura-do-site.md) | Nova arquitetura (25 → 15 páginas) e redirecionamentos 301 |
+| [arquitetura-do-site.md](arquitetura-do-site.md) | Nova arquitetura (33 → 15 páginas), inventário completo e redirecionamentos 301 |
 | [guia-implementacao-home.md](guia-implementacao-home.md) | Guia da Frente 1: home, header, rodapé e base técnica |
 | [guia-paginas-internas.md](guia-paginas-internas.md) | Guia da Frente 2: template e ajustes de cada página interna |
 

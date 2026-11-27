@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STEMAC Sua solução em energia - Aplicações e referências</title>
+  <meta name="description" content="Aplicações dos grupos geradores STEMAC (emergência, horário de ponta, cogeração e operação contínua), soluções por segmento e projetos especiais no Brasil e no exterior.">
+
+  <!-- Mesmo ambiente de produção: Bootstrap 3.3.7 + Montserrat.
+       Em produção, acrescentar o peso 500 na URL do Google Fonts que já existe. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800&display=swap">
+
+  <!-- NOVO: componentes compartilhados (tokens, seções, botões, FAQ) + componentes das páginas internas -->
+  <link rel="stylesheet" href="home-refresh.css">
+  <link rel="stylesheet" href="interna-refresh.css">
+  <!-- NOVO: CSS da barra superior do header, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="header-refresh.css">
+  <!-- NOVO: CSS do rodapé, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="footer-refresh.css">
+
+  <!-- Apenas para o protótipo: representação do header atual -->
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+
+  <!-- HEADER — representação simplificada do header atual, com as mudanças do refresh
+       (barra superior, header fixo, menu hambúrguer). Ver seção 3 do guia de implementação. -->
+  <header class="proto-header" data-proto-header data-hr-header>
+    <!-- NOVO: barra superior (acessos rápidos). Vai no topo do header da master page,
+         em todas as páginas. Estilos em header-refresh.css. Ícones: Phosphor (SVG inline). -->
+    <div class="hr-topbar">
+      <div class="container">
+        <!-- Aviso em rolagem infinita (CSS). O 2º grupo é cópia para o loop e fica oculto
+             para leitores de tela. Pausa ao passar o mouse, ao focar e no botão (WCAG 2.2.2).
+             Para trocar o aviso, editar os <li> dos DOIS grupos; no grupo-cópia,
+             os links levam tabindex="-1" para não receberem foco. -->
+        <div class="hr-ticker" data-hr-ticker role="region" aria-label="Aviso">
+          <button type="button" class="hr-ticker__toggle" data-hr-ticker-toggle aria-label="Pausar aviso em movimento">
+            <svg class="hr-ticker__icon-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
+            <svg class="hr-ticker__icon-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+          </button>
+          <div class="hr-ticker__viewport">
+            <div class="hr-ticker__track">
+              <ul class="hr-ticker__group">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx">formulário de contato</a>.</li>
+              </ul>
+              <ul class="hr-ticker__group" aria-hidden="true">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800" tabindex="-1">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx" tabindex="-1">formulário de contato</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul class="hr-topbar__links">
+          <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg><span>Loja online</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="area-do-cliente.aspx"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Área do cliente</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container proto-header__row">
+      <a class="proto-header__logo" href="/"><img src="images/home/logo-stemac-azul.svg" width="196" height="41" alt="STEMAC, sua solução em energia, página inicial"></a>
+      <button class="proto-burger" type="button" aria-expanded="false" aria-controls="proto-nav" aria-label="Abrir menu" data-proto-burger>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="proto-nav" id="proto-nav" aria-label="Menu principal">
+        <ul class="proto-nav__list">
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-produtos">Produtos <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--wide" id="proto-sub-produtos">
+              <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx"><strong>Grupos geradores a diesel</strong><span>25 a 6.250 kVA</span></a></li>
+              <li><a href="minigen-pro.aspx"><strong>Minigen PRO</strong><span>25, 32 e 42 kVA, para residências e pequenos negócios</span></a></li>
+              <li><a href="grupos-geradores-a-gas.aspx"><strong>Grupos geradores a gás</strong><span>80 a 1.400 kVA</span></a></li>
+              <li><a href="geradores-data-centers.aspx"><strong>Data centers</strong><span>Linha DCP, 2.250 a 6.250 kVA</span></a></li>
+              <li><a href="bess-stemac.aspx"><strong>BESS STEMAC</strong><span>Armazenamento de energia em baterias</span></a></li>
+              <li><a href="paineis-e-monitoramento.aspx"><strong>Painéis e monitoramento</strong><span>Controle, força e supervisão remota</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="exportacao.aspx">Exportação</a></li>
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-stemac">A STEMAC <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--right" id="proto-sub-stemac">
+              <ul>
+              <li><a href="quem-somos.aspx"><strong>Quem somos</strong></a></li>
+              <li><a href="quem-somos.aspx#fabrica"><strong>Fábrica e estrutura</strong></a></li>
+              <li><a href="quem-somos.aspx#qualidade"><strong>Qualidade e certificações</strong></a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx"><strong>Governança e sustentabilidade</strong></a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener"><strong>Trabalhe conosco <svg class="proto-sub__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="contato.aspx">Contato</a></li>
+        </ul>
+        <a class="proto-nav__util" href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg>Loja online<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="proto-nav__util" href="area-do-cliente.aspx"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg>Área do cliente</a>
+        <a class="proto-nav__cta" href="/#hr-contato">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <!-- NOVO (master page): header compacto ao rolar + pausa do aviso -->
+  <script src="header-refresh.js"></script>
+  <!-- Apenas para o protótipo: menu hambúrguer e navegação entre as páginas do protótipo -->
+  <script src="proto.js"></script>
+
+  <main id="topo">
+
+<!-- =====================================================================
+     INÍCIO DO CONTEÚDO DA PÁGINA — Aplicações e referências (aplicacoes-e-referencias.aspx; URL mantida)
+     Reúne as 6 páginas de segmento do site atual (Agronegocio.aspx, Comercio-Atacado-Varejo.aspx,
+     Condominios.aspx, Industrias.aspx, Hospitais.aspx e Servicos.aspx), cada uma numa aba com âncora
+     própria (destino dos 301). interna-refresh.js abre a aba certa quando a URL traz a âncora.
+     Projetos especiais: apresentação institucional, p. 25 a 30 (uso dos nomes depende de autorização).
+     ===================================================================== -->
+
+    <!-- HERO INTERNO (só texto) -->
+    <section class="hr-section hr-page-hero hr-page-hero--text" aria-labelledby="hr-page-title">
+      <div class="container">
+        <div>
+          <nav class="hr-breadcrumb" aria-label="Você está em">
+            <ol>
+              <li><a href="/">Início</a></li>
+              <li><span aria-current="page">Aplicações e referências</span></li>
+            </ol>
+          </nav>
+          <h1 class="hr-display" id="hr-page-title">Aplicações e referências</h1>
+          <p class="hr-lead">Do pequeno comércio ao grande data center, da casa automatizada ao hospital de ponta, do agronegócio à indústria pesada: energia para operações que não podem parar.</p>
+          <dl class="hr-keyfacts">
+            <div><dt>Grupos geradores comercializados</dt><dd>+150 mil</dd></div>
+            <div><dt>Segmentos atendidos</dt><dd>6</dd></div>
+            <div><dt>Atuação</dt><dd>Brasil e exterior</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <nav class="hr-anchors" aria-label="Nesta página" data-hr-anchors>
+      <div class="container">
+        <ol>
+          <li><a href="#aplicacoes">Modos de operação</a></li>
+          <li><a href="#segmentos">Segmentos</a></li>
+          <li><a href="#projetos">Projetos especiais</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- MODOS DE OPERAÇÃO (texto atual da página) -->
+    <section class="hr-section" id="aplicacoes" aria-labelledby="hr-apl-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-apl-title">Quatro formas de usar um grupo gerador.</h2></div>
+          <div class="hr-head__aside"><p>Nossa engenharia dimensiona cada solução conforme a criticidade da carga, o perfil da operação e a autonomia necessária.</p></div>
+        </div>
+        <ul class="hr-features hr-features--2">
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg><h3>Emergência</h3><p>Entra em operação na falta de energia da rede, com cargas variáveis, por até 300 horas por ano.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><h3>Horário de ponta</h3><p>Opera entre 17h e 22h, quando a energia é mais cara, com economia de até 35% nos custos de energia.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/></svg><h3>Cogeração</h3><p>Produz energia elétrica e térmica (vapor, água quente, ar quente ou frio), com rendimento térmico em torno de 80%.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg><h3>Operação contínua</h3><p>Cargas constantes por tempo ilimitado, indicada para regiões isoladas da rede elétrica.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEGMENTOS: uma aba por segmento.
+         A ATUALIZAR (marketing): os folders em PDF dos segmentos estão desatualizados; os links voltam quando chegarem os novos. -->
+    <section class="hr-section hr-section--soft" id="segmentos" aria-labelledby="hr-seg-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-seg-title">Soluções por segmento.</h2></div>
+          <div class="hr-head__aside"><p>Escolha o seu segmento para ver como a STEMAC atende e quem já usa.</p></div>
+        </div>
+        <div class="hr-tabs">
+          <div class="hr-tabs__list" role="tablist" aria-label="Segmentos">
+              <button type="button" class="hr-tabs__tab" role="tab" id="tab-agronegocio" aria-controls="agronegocio" aria-selected="true">Agronegócio</button>
+              <button type="button" class="hr-tabs__tab" role="tab" id="tab-comercio" aria-controls="comercio" aria-selected="false">Comércio</button>
+              <button type="button" class="hr-tabs__tab" role="tab" id="tab-condominios" aria-controls="condominios" aria-selected="false">Condomínios</button>
+              <button type="button" class="hr-tabs__tab" role="tab" id="tab-industria" aria-controls="industria" aria-selected="false">Indústria</button>
+              <button type="button" class="hr-tabs__tab" role="tab" id="tab-hospitais" aria-controls="hospitais" aria-selected="false">Hospitais e clínicas</button>
+              <button type="button" class="hr-tabs__tab" role="tab" id="tab-servicos" aria-controls="servicos" aria-selected="false">Serviços</button>
+          </div>
+          <!-- Agronegócio: antes Agronegocio.aspx (301 para #agronegocio). Clientes: lista "Quem já usa" do site atual. -->
+          <div class="hr-tab-panel" id="agronegocio" role="tabpanel" aria-labelledby="tab-agronegocio" tabindex="0">
+            <div class="hr-split">
+              <div>
+                <h3>Agronegócio</h3>
+                <p class="hr-lead">Silos, aviários, frigoríficos e irrigação funcionando sem perdas, mesmo longe dos grandes centros.</p>
+                <p>Todos os elos da cadeia agroindustrial, da armazenagem à industrialização, dependem de energia. Um sistema próprio mantém a produção funcionando quando a rede falha.</p>
+                <h4>Quem já usa</h4>
+                <ul class="hr-bullets"><li>Bonasa</li><li>Ave Serra</li><li>Languiru</li><li>Cofril (Abatedouro Atílio Vivacqua)</li><li>Super Frango</li><li>Cooperativa Santa Clara</li></ul>
+                <ul class="hr-downloads">
+                  <li><span class="hr-downloads__item"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>Folder do segmento<small>PDF · a atualizar</small></span></li>
+                </ul>
+              </div>
+              <div class="hr-split__media hr-page-hero__media--photo">
+                <img src="images/home/setor-agro.webp" width="720" height="900" alt="Lavoura e silos de armazenagem de grãos ao pôr do sol" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <!-- Comércio: antes Comercio-Atacado-Varejo.aspx (301 para #comercio). Clientes: lista "Quem já usa" do site atual. -->
+          <div class="hr-tab-panel" id="comercio" role="tabpanel" aria-labelledby="tab-comercio" tabindex="0">
+            <div class="hr-split">
+              <div>
+                <h3>Comércio</h3>
+                <p class="hr-lead">Caixas, segurança e estoques protegidos durante a falta de energia.</p>
+                <p>Além da emergência, o gerador pode operar no horário de ponta e reduzir em até 35% a conta mensal de energia.</p>
+                <h4>Quem já usa</h4>
+                <ul class="hr-bullets"><li>Supermarket (Campo Grande e São Gonçalo, RJ)</li><li>Shopping Gravataí</li><li>Shopping Pelotas</li><li>Shopping Flamboyant</li><li>Midway Mall</li></ul>
+                <ul class="hr-downloads">
+                  <li><span class="hr-downloads__item"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>Folder do segmento<small>PDF · a atualizar</small></span></li>
+                </ul>
+              </div>
+              <div class="hr-split__media hr-page-hero__media--photo">
+                <img src="images/home/setor-comercio.webp" width="720" height="900" alt="Corredor de um supermercado com prateleiras abastecidas" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <!-- Condomínios e construção civil: antes Condominios.aspx (301 para #condominios). Clientes: lista "Quem já usa" do site atual. -->
+          <div class="hr-tab-panel" id="condominios" role="tabpanel" aria-labelledby="tab-condominios" tabindex="0">
+            <div class="hr-split">
+              <div>
+                <h3>Condomínios e construção civil</h3>
+                <p class="hr-lead">Elevadores, portões, bombas d’água e segurança funcionando 24 horas.</p>
+                <p>Energia segura para áreas comuns e equipamentos essenciais de condomínios residenciais e comerciais, com valorização do patrimônio.</p>
+                <h4>Quem já usa</h4>
+                <ul class="hr-bullets"><li>Residencial Maison Amaro</li><li>Residencial Villa Serena</li><li>Águas do Santinho Residence</li><li>Residencial Náutico</li></ul>
+                <ul class="hr-downloads">
+                  <li><span class="hr-downloads__item"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>Folder do segmento<small>PDF · a atualizar</small></span></li>
+                </ul>
+              </div>
+              <div class="hr-split__media hr-page-hero__media--photo">
+                <img src="images/home/setor-construcao.webp" width="720" height="900" alt="Edifício residencial em construção com guindaste" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <!-- Indústria: antes Industrias.aspx (301 para #industria). Clientes: lista "Quem já usa" do site atual. -->
+          <div class="hr-tab-panel" id="industria" role="tabpanel" aria-labelledby="tab-industria" tabindex="0">
+            <div class="hr-split">
+              <div>
+                <h3>Indústria</h3>
+                <p class="hr-lead">Operação contínua na fábrica, 24 horas por dia.</p>
+                <p>Soluções para os mais variados setores da indústria, para fornecimento contínuo ou para o horário de ponta, com economia de até 35% na conta de energia.</p>
+                <h4>Quem já usa</h4>
+                <ul class="hr-bullets"><li>Celulose Riograndense</li><li>Abatedouro São Salvador</li><li>Laticínios Bela Vista</li></ul>
+                <ul class="hr-downloads">
+                  <li><span class="hr-downloads__item"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>Folder do segmento<small>PDF · a atualizar</small></span></li>
+                </ul>
+              </div>
+              <div class="hr-split__media hr-page-hero__media--photo">
+                <img src="images/home/setor-industria.webp" width="720" height="900" alt="Interior de uma planta industrial" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <!-- Hospitais e clínicas: antes Hospitais.aspx (301 para #hospitais). Clientes: lista "Quem já usa" do site atual. -->
+          <div class="hr-tab-panel" id="hospitais" role="tabpanel" aria-labelledby="tab-hospitais" tabindex="0">
+            <div class="hr-split">
+              <div>
+                <h3>Hospitais e clínicas</h3>
+                <p class="hr-lead">Energia para emergências, diagnósticos e equipamentos de apoio à vida.</p>
+                <p>Segurança, confiabilidade e disponibilidade para que atendimentos críticos, como hemodiálise e procedimentos invasivos, nunca sejam interrompidos.</p>
+                <h4>Quem já usa</h4>
+                <ul class="hr-bullets"><li>Fiocruz</li><li>Instituto Butantan</li><li>Hospital Santo Ângelo</li><li>Hospital Unimed Pindamonhangaba</li><li>Hospital Unimed Regional Jaú</li><li>Instituto de Oncologia do Vale (IOV)</li></ul>
+                <ul class="hr-downloads">
+                  <li><span class="hr-downloads__item"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>Folder do segmento<small>PDF · a atualizar</small></span></li>
+                </ul>
+              </div>
+              <div class="hr-split__media hr-page-hero__media--photo">
+                <img src="images/home/setor-saude.webp" width="720" height="900" alt="Corredor de hospital com equipe médica" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <!-- Serviços: antes Servicos.aspx (301 para #servicos). Clientes: lista "Quem já usa" do site atual. -->
+          <div class="hr-tab-panel" id="servicos" role="tabpanel" aria-labelledby="tab-servicos" tabindex="0">
+            <div class="hr-split">
+              <div>
+                <h3>Serviços</h3>
+                <p class="hr-lead">Hotéis, restaurantes, data centers, clubes e parques sem interrupção.</p>
+                <p>O gerador restabelece as instalações na hora e também pode operar no horário de ponta, com economia de até 35% na conta de energia.</p>
+                <h4>Quem já usa</h4>
+                <ul class="hr-bullets"><li>Data Center Santander</li><li>Hotel Transamérica São Paulo</li><li>Royal Macaé Palace Hotel</li><li>Hotel Casa da Montanha</li><li>Brava Home Resort</li><li>Parque Cascanéia</li></ul>
+                <ul class="hr-downloads">
+                  <li><span class="hr-downloads__item"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>Folder do segmento<small>PDF · a atualizar</small></span></li>
+                </ul>
+              </div>
+              <div class="hr-split__media hr-page-hero__media--photo">
+                <img src="images/home/setor-datacenter.webp" width="720" height="900" alt="Corredor de servidores num data center" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS ESPECIAIS (apresentação institucional, p. 25 a 30; uso dos nomes depende de autorização) -->
+    <section class="hr-section" id="projetos" aria-labelledby="hr-proj-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-proj-title">Projetos especiais.</h2></div>
+          <div class="hr-head__aside"><p>Soluções desenvolvidas para operações estratégicas e críticas, no Brasil e no exterior.</p></div>
+        </div>
+        <ul class="hr-cases">
+          <li class="hr-case">
+            <p class="hr-case__equip">21,6 MVA<small>Diesel e gás natural</small></p>
+            <h3>Centro de Pesquisas (CENPES)</h3>
+            <p>Rio de Janeiro (RJ). Um dos maiores complexos de pesquisa aplicada do mundo.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">3.700 kVA<small>Gás natural, offshore</small></p>
+            <h3>Plataforma P-34</h3>
+            <p>Vitória (ES). A primeira a produzir petróleo na camada do pré-sal.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">28 × 1.298 kVA<small>Gás natural</small></p>
+            <h3>Gasoduto Bolívia-Brasil</h3>
+            <p>2.593 km de gasoduto, com estações em 5 estados.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">24,7 MVA<small>19 geradores a biogás de 1.298 kVA</small></p>
+            <h3>Usina termoelétrica de Salvador</h3>
+            <p>Salvador (BA). A primeira termoelétrica a biogás de aterro sanitário do Nordeste.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">20,8 MVA<small>16 UPS diesel de 1.300 kVA</small></p>
+            <h3>Data center em Campinas</h3>
+            <p>Campinas (SP). 83 mil m², com 3 edifícios de processamento de dados.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">5 × 1.000 kVA<small>Gás natural, em paralelo</small></p>
+            <h3>Centro Empresarial Nações Unidas</h3>
+            <p>São Paulo (SP). Operação no horário de ponta.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">2 × 2.000 kVA<small>UPS rotativa Rotabloc Dual</small></p>
+            <h3>Morumbi Shopping</h3>
+            <p>São Paulo (SP). Duas torres comerciais no complexo.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">6 MW<small>Usina de cogeração a gás natural</small></p>
+            <h3>ULBRA</h3>
+            <p>Canoas (RS). Maior universidade privada do estado.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">15 MVA<small>6 geradores diesel de 2.500 kVA</small></p>
+            <h3>Lar Cooperativa Agroindustrial</h3>
+            <p>Medianeira (PR). Operação no horário de ponta.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">116 geradores<small>Diesel, de diversas potências</small></p>
+            <h3>SISFRON</h3>
+            <p>Fronteira oeste do Brasil. Projeto final para 1.100 geradores.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">525 MVA<small>1.178 geradores diesel de 425 a 500 kVA</small></p>
+            <h3>Energoimport</h3>
+            <p>Cuba. Conexão ao sistema energético do país.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">110 MVA<small>780 geradores diesel de 130 a 156 kVA</small></p>
+            <h3>MCV</h3>
+            <p>Cuba. Equipamentos para aplicações pontuais e estratégicas.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VEJA TAMBÉM -->
+    <section class="hr-section hr-section--soft" aria-labelledby="hr-rel-title">
+      <div class="container">
+        <h2 class="hr-title" id="hr-rel-title">Veja também.</h2>
+        <ul class="hr-related">
+          <li><a href="grupos-geradores-a-diesel.aspx"><strong>Grupos geradores a diesel <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>De 25 a 6.250 kVA, para emergência, ponta ou operação contínua.</span></a></li>
+          <li><a href="grupos-geradores-a-gas.aspx"><strong>Grupos geradores a gás <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>De 80 a 1.400 kVA, para geração elétrica, térmica e cogeração.</span></a></li>
+          <li><a href="exportacao.aspx"><strong>Exportação <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>Linha dedicada ao mercado externo, em 50 e 60 Hz.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+<!-- ===================== FIM DO CONTEÚDO DA PÁGINA ===================== -->
+
+    <!-- FAQ: uma pergunta aberta por vez (reserva para navegadores antigos) -->
+    <script>
+    (function () {
+      var items = document.querySelectorAll('.hr-faq details');
+      Array.prototype.forEach.call(items, function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          Array.prototype.forEach.call(items, function (o) { if (o !== d && o.open) o.open = false; });
+        });
+      });
+    })();
+    </script>
+    <!-- Âncoras: destaca a seção visível -->
+    <script>
+    (function () {
+      var nav = document.querySelector('[data-hr-anchors]');
+      if (!nav || !('IntersectionObserver' in window)) return;
+      var links = nav.querySelectorAll('a[href^="#"]');
+      var map = {};
+      Array.prototype.forEach.call(links, function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Array.prototype.forEach.call(links, function (a) { a.removeAttribute('aria-current'); });
+          var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+    </script>
+    <!-- NOVO: abas e filtro das páginas internas (JS puro) -->
+    <script src="interna-refresh.js"></script>
+  </main>
+
+  <!-- =====================================================================
+       INÍCIO DO RODAPÉ (global)
+       Substitui o <footer class="c-layout-footer ..."> da master page.
+       CSS: footer-refresh.css, carregado em todas as páginas.
+       ===================================================================== -->
+  <footer class="hr-footer" id="rodape">
+
+    <!-- FAIXA-CTA:INÍCIO — faixa de chamada das páginas internas (na home fica de fora, porque o formulário está logo acima) -->
+    <div class="hr-footer__cta">
+      <div class="container">
+        <h2>Solicite gratuitamente seu estudo de viabilidade.</h2>
+        <a class="hr-footer__btn" href="/#hr-contato">Falar com um especialista <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+    <!-- FAIXA-CTA:FIM -->
+
+    <div class="container hr-footer__body">
+      <div class="hr-footer__top">
+        <div>
+          <a class="hr-footer__logo" href="/"><img src="images/home/logo-stemac-75-branco.svg" width="240" height="48" alt="STEMAC 75 anos, página inicial"></a>
+          <p class="hr-footer__tagline">Energia ininterrupta para operações que não podem parar, desde 1951.</p>
+          <ul class="hr-footer__social" aria-label="STEMAC nas redes sociais">
+            <li><a href="https://www.facebook.com/stemacgruposgeradores/" target="_blank" rel="noopener" aria-label="STEMAC no Facebook (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/stemacoficial/" target="_blank" rel="noopener" aria-label="STEMAC no Instagram (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/stemac/" target="_blank" rel="noopener" aria-label="STEMAC no LinkedIn (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/user/STEMACGeradores" target="_blank" rel="noopener" aria-label="STEMAC no YouTube (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-73.74,65-40,28A8,8,0,0,1,108,156V100a8,8,0,0,1,12.59-6.55l40,28a8,8,0,0,1,0,13.1Z"/></svg></a></li>
+          </ul>
+        </div>
+        <ul class="hr-footer__phones" aria-label="Telefones de atendimento">
+          <li><span>Vendas</span><a href="tel:08007233800">0800 723 3800</a></li>
+          <li><span>Assistência técnica 24h</span><a href="tel:08007893800">0800 789 3800</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/5551992909598" target="_blank" rel="noopener">(51) 99290-9598<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="hr-footer__nav" aria-label="Mapa do site">
+        <div class="hr-footer__col">
+          <h2>Produtos</h2>
+          <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx">Grupos geradores a diesel</a></li>
+              <li><a href="minigen-pro.aspx">Minigen PRO</a></li>
+              <li><a href="grupos-geradores-a-gas.aspx">Grupos geradores a gás</a></li>
+              <li><a href="geradores-data-centers.aspx">Data centers</a></li>
+              <li><a href="bess-stemac.aspx">BESS STEMAC</a></li>
+              <li><a href="paineis-e-monitoramento.aspx">Painéis e monitoramento</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>Serviços</h2>
+          <ul>
+              <li><a href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+              <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener">Loja de peças <span class="hr-footer__nowrap">online<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="area-do-cliente.aspx">Área do cliente</a></li>
+              <li><a href="exportacao.aspx">Exportação</a></li>
+              <li><a href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>A STEMAC</h2>
+          <ul>
+              <li><a href="quem-somos.aspx">Quem somos</a></li>
+              <li><a href="quem-somos.aspx#fabrica">Fábrica e estrutura</a></li>
+              <li><a href="quem-somos.aspx#qualidade">Qualidade e certificações</a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx">Governança e sustentabilidade</a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener">Trabalhe <span class="hr-footer__nowrap">conosco<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="http://www.blogstemac.com.br/" target="_blank" rel="noopener"><span class="hr-footer__nowrap">Blog<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col hr-footer__col--contact">
+          <h2>Contato</h2>
+          <ul class="hr-footer__contact">
+            <li><small>Administração, financeiro, RH e compras</small><a href="tel:+555121313800">(51) 2131-3800</a></li>
+            <li><small>E-mail</small><a href="mailto:stemac@stemac.com.br">stemac@stemac.com.br</a></li>
+            <li><small>Sede administrativa</small><span>Av. Severo Dullius, 1395 - Anchieta, Porto Alegre - RS</span></li>
+            <li><small>Unidade fabril</small><span>KM 692, BR-153, 7015 - Distrito Agroindustrial II, Itumbiara - GO</span></li>
+            <li><a class="hr-footer__more" href="contato.aspx#unidades">Localize a unidade mais próxima <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="hr-footer__legal">
+        <!-- Em produção, ano automático: © <%= DateTime.Now.Year %> -->
+        <p>© 2026 STEMAC. Todos os direitos reservados.</p>
+        <ul>
+          <li><a href="politica-de-privacidade.aspx">Política de privacidade</a></li>
+          <li><a href="politica-de-privacidade.aspx#cookies">Preferências de cookies</a></li>
+          <li><a href="contato.aspx">Aviso sobre fraudes em boletos</a></li>
+        </ul>
+        <a class="hr-footer__totop" href="#topo">Voltar ao topo <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp: o único widget flutuante do site, em todas as páginas (o chat Octadesk sai).
+       Em produção fica na master page, junto do rodapé.
+       Ícone: logo oficial do WhatsApp (Simple Icons, CC0), para reconhecimento imediato.
+       Mesmo link do site atual (tintim.link, que rastreia a origem do contato e leva ao (51) 99290-9598). -->
+  <a class="hr-whats" href="https://tintim.link/whatsapp/61a454f5-4449-4f22-b34d-04253f152001/d9f6d502-128d-4c81-81e1-aeeabecc6e83" target="_blank" rel="noopener" aria-label="Falar com a STEMAC pelo WhatsApp (abre em nova aba)">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <!-- ===================== FIM DO RODAPÉ ===================== -->
+
+</body>
+</html>

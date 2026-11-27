@@ -4,7 +4,7 @@ O refresh cobre o site inteiro, em duas frentes. Este guia trata da **Frente 2**
 
 Os dados seguem a apresentação institucional, que é a fonte de verdade do projeto. Header, rodapé, logo e CSS globais chegam pela master page (Frente 1); as páginas internas herdam esses elementos sem trabalho extra.
 
-**Arquitetura:** a proposta reduz o site de 25 para 15 páginas, com redirecionamentos 301 para as que saem. Ver [arquitetura-do-site.md](arquitetura-do-site.md). As seções abaixo descrevem o conteúdo de cada página atual; ao fundir páginas, o conteúdo vai para a seção correspondente da página de destino.
+**Arquitetura:** a proposta reduz o site de 33 para 15 páginas (o inventário completo das 33 está no documento), com redirecionamentos 301 para as que saem. Ver [arquitetura-do-site.md](arquitetura-do-site.md). As seções abaixo descrevem o conteúdo de cada página atual; ao fundir páginas, o conteúdo vai para a seção correspondente da página de destino.
 
 ## Template das páginas internas
 
@@ -13,7 +13,8 @@ Referência: [prototipo/grupos-geradores-a-gas.html](prototipo/grupos-geradores-
 - **CSS:** `home-refresh.css` (tokens e componentes compartilhados) + `interna-refresh.css` (componentes das internas), nesta ordem. Header e rodapé chegam pela master page.
 - **Componentes:** hero interno claro com breadcrumb real, H1, números-chave e botões; faixa de foto (`hr-photoband`, só nas páginas de produto, logo abaixo do hero); âncoras (para páginas longas ou que reúnem conteúdos); diferenciais em lista com régua; lista numerada; tabela técnica em HTML com rolagem lateral no celular; downloads; cases; FAQ; "Veja também".
 - **Componentes do Lote 1:** abas (`hr-tabs`, para 60/50 Hz); barra do catálogo com filtros por potência e motor (`hr-catalog`); faixas por fabricante ou linha (`hr-families`); versões do produto com imagem (`hr-versions`); bloco texto + imagem para subprodutos e seções de páginas fundidas (`hr-split`); lista com traço vermelho (`hr-bullets`).
-- **JS:** `interna-refresh.js` (puro, sem dependências) cuida das abas, com teclado (setas, Home e End), e dos filtros do catálogo. Carregar só nas páginas que usam abas ou catálogo. Sem JS, todas as abas aparecem abertas e a tabela inteira fica visível.
+- **Componentes do Lote 2:** foto de ambiente no hero e nos blocos texto + imagem (`hr-page-hero__media--photo`, sem o efeito de mesclagem das fotos de produto); painéis de aba com conteúdo editorial (`hr-tab-panel`); linha do tempo (`hr-timeline`, com a variante compacta para prêmios); subtítulo (`hr-subtitle`); números editoriais da home (`hr-figures`) também nas internas.
+- **JS:** `interna-refresh.js` (puro, sem dependências) cuida das abas, com teclado (setas, Home e End), e dos filtros do catálogo. Carregar só nas páginas que usam abas ou catálogo. Um link com a âncora de um painel (ex.: `#hospitais`) abre a aba correspondente. Sem JS, todas as abas aparecem abertas e a tabela inteira fica visível.
 - **Rodapé:** nas internas, a faixa "Solicite gratuitamente seu estudo de viabilidade" fica ativa.
 - **No protótipo:** header e rodapé ficam em `prototipo/_partes/`; depois de editá-los, rodar `python3 sincronizar.py` na pasta `prototipo/` para aplicar em todas as páginas. As 15 páginas da nova arquitetura já estão no mapa `PAGINAS` do `proto.js`, para a navegação local funcionar. O selo tracejado "A validar" (`.proto-validar`, em `proto.css`) marca as seções que dependem de validação; ele existe só no protótipo.
 - **Tabelas técnicas (padrão de alinhamento):** primeira coluna (identificação da linha, ex.: Modelo) à esquerda; **todas as demais colunas, números e textos, centralizadas** (título e valor); títulos de grupo (ex.: Standby, Prime, COP) centralizados sobre o bloco; espaçamento igual dos dois lados (12 px) em todas as células, sem exceções por coluna. Notas como "*" ficam fora do alinhamento (`<span class="hr-spec__ref">*</span>`). Variante zebrada: `hr-spec--zebra`, começando pela linha mais escura.
@@ -34,7 +35,11 @@ As páginas seguem a nova arquitetura (15 páginas) e estão sendo prototipadas 
 | 1 | Data centers | `geradores-data-centers.html` | Pronta |
 | 1 | BESS STEMAC | `bess-stemac.html` | Pronta |
 | 1 | Painéis e monitoramento | `paineis-e-monitoramento.html` | Pronta |
-| 2 | Serviços e peças, Aplicações e referências, Exportação, Quem somos, Governança e sustentabilidade | | A fazer |
+| 2 | Serviços e peças | `servicos-e-pecas.html` | Pronta |
+| 2 | Aplicações e referências | `aplicacoes-e-referencias.html` | Pronta |
+| 2 | Exportação | `exportacao.html` | Pronta |
+| 2 | Quem somos | `quem-somos.html` | Pronta |
+| 2 | Governança e sustentabilidade | `governanca-e-sustentabilidade.html` | Pronta |
 | 3 | Contato e unidades, Área do cliente, Política de privacidade | | A fazer |
 
 **Lote 1 · o que mudou e o que falta**
@@ -44,6 +49,17 @@ As páginas seguem a nova arquitetura (15 páginas) e estão sendo prototipadas 
 - **BESS STEMAC:** diferenciais, "como funciona" e tabela agora em HTML. A tabela está marcada como **a validar com a engenharia**: as potências e tensões vêm da tabela atual, feita para baterias de 11,5 kWh, e a coluna "Marca" (WEG) saiu. O material comercial em PDF aguarda a versão "BESS STEMAC".
 - **Painéis e monitoramento:** reúne Painéis de controle e força e Supervisão remota (`#monitoramento`, **a validar**). A isolação da média tensão segue a apresentação (**até 36 kV**); o site atual diz 24 kV.
   - [ ] Engenharia: confirmar a classe de isolação da média tensão.
+**Lote 2 · o que mudou e o que falta**
+- **Serviços e peças:** os números da apresentação (p. 9 a 12) em HTML. Os pacotes de revisão elétrica e mecânica saíram, e ficaram Revisão Programada e Manutenção Corretiva. Os documentos são os mesmos do site atual.
+  - [ ] Confirmar se a política de garantia, que é de 2016, continua válida.
+  - [ ] Marketing: manter ou não os logos de marcas do bloco "Peças originais" (ficaram de fora).
+- **Aplicações e referências:** os modos de operação (emergência, ponta, cogeração e contínua), os seis segmentos em abas (ver [arquitetura-do-site.md](arquitetura-do-site.md)) e os 12 projetos especiais da apresentação (p. 25 a 30). As listas "Quem já usa" são as do site atual. Os folders em PDF aparecem como "a atualizar" até chegarem os novos.
+  - [ ] Autorização para citar os nomes dos projetos especiais e dos clientes.
+- **Exportação:** o posicionamento novo e as tabelas de 50 Hz (18 modelos) e 60 Hz (30 modelos) do site atual em abas, com os casos de Cuba da apresentação. As dimensões das carenagens SL e SSL ficaram só no catálogo em PDF.
+  - [ ] Confirmar se o catálogo de exportação em PDF está atualizado.
+- **Quem somos:** reúne Institucional, Estrutura (`#fabrica`) e Gestão de qualidade (`#qualidade`), com o selo de fusão **a validar**. Missão, visão e valores são os da home. A história resume as décadas do texto atual. A parte do Grupo Weichai traz os números da apresentação (p. 14).
+- **Governança e sustentabilidade:** reúne Governança corporativa e Responsabilidade socioambiental (`#sustentabilidade`, **a validar**). Os documentos (balanço, transparência salarial e recuperação judicial) são os mesmos do site atual. O balanço social de 2016 saiu.
+  - A marca STEMAC S/A Participações não é mais usada: a página fala só da STEMAC, sem o logo e sem o organograma da holding.
 - **Fotos provisórias nas faixas:** diesel e data centers usam fotos da apresentação; Minigen PRO, BESS e painéis usam imagens da home. Todas estão marcadas no HTML.
 
 **Regra para todas as páginas:** usar a mesma formulação dos números. Rede de atendimento: **"+52 pontos de atendimento e 213 parceiros credenciados"**, não "52 operações em 24 estados", porque a apresentação não cita a quantidade de estados.
@@ -110,7 +126,7 @@ Os indicadores estão num **infográfico em imagem**. Recriar em HTML (texto rea
 ## Demais produtos
 [minigen.aspx](https://www.stemac.com.br/minigen.aspx) · [minigen-pro.aspx](https://www.stemac.com.br/minigen-pro.aspx) · [minigen-pro-garden.aspx](https://www.stemac.com.br/minigen-pro-garden.aspx) · [duogen.aspx](https://www.stemac.com.br/duogen.aspx) · [GrupoGeradorDuoSoldaEnergia.aspx](https://www.stemac.com.br/GrupoGeradorDuoSoldaEnergia.aspx) · [paineis-de-controle-e-forca.aspx](https://www.stemac.com.br/paineis-de-controle-e-forca.aspx) · [supervisao-remota.aspx](https://www.stemac.com.br/supervisao-remota.aspx) · [ups-rotativa.aspx](https://www.stemac.com.br/ups-rotativa.aspx)
 
-- **Páginas órfãs:** Minigen 25/32 kVA, Duo Solda/Energia e UPS rotativa já saíram do menu e do rodapé (os links estão comentados no HTML), mas as páginas continuam no ar. Minigen e UPS ainda estão no `sitemap.xml`, e a Duo Solda exibe uma cópia da home antiga. Redirecionar cada uma (301) para a página da família mais próxima (ex.: Minigen → Minigen PRO) e tirá-las do sitemap.
+- **Páginas órfãs:** Minigen 25/32 kVA, Duo Solda/Energia e UPS rotativa já saíram do menu e do rodapé (os links estão comentados no HTML), mas as páginas continuam no ar. Minigen e UPS ainda estão no `sitemap.xml`, e a Duo Solda exibe uma cópia da home antiga. Redirecionar cada uma (301) para a página da família mais próxima (ex.: Minigen → Minigen PRO) e tirá-las do sitemap. As duas páginas antigas de diesel, `GruposGeradoresDiesel.aspx` e `grupos-geradores-diesel-330-3438-kva.aspx` (linhas Sprint e GL), também saem, com 301 para a página de diesel; hoje o bloco "Outras soluções" do Minigen PRO, da Garden e do Duogen aponta para elas.
 - [ ] **Comercial: validar o portfólio do menu.** A apresentação traz diesel (com o Minigen PRO de 25, 32 e 42 kVA), data centers, painéis de controle e força, gás e BESS. Duogen e Supervisão remota estão no menu, mas não aparecem nela.
 - **Minigen PRO e PRO Garden:** mesmo H1 ("25, 32 e 42 kVA") e o mesmo texto. A Garden diz "MINIGEN PRO disponível para operar" e usa `alt="Minigen PRO"`. Escrever o que diferencia a Garden ou unificar as duas numa página com as duas versões.
 - **UPS rotativa:** se o produto continuar, atualizar o catálogo do Rotabloc (parceria IEM), que é de julho de 2015, e voltar a página ao menu; se não, aplicar o 301 acima.
@@ -155,13 +171,13 @@ Os indicadores estão num **infográfico em imagem**. Recriar em HTML (texto rea
 [governanca-corporativa.aspx](https://www.stemac.com.br/governanca-corporativa.aspx) · [responsabilidade-socioambiental.aspx](https://www.stemac.com.br/responsabilidade-socioambiental.aspx)
 
 - Responsabilidade socioambiental está parada no tempo: o último balanço social publicado é de 2016, e os selos citados são de 2011.
-- Governança: a página descreve a **STEMAC S/A Participações** como a holding que reúne a STEMAC S/A Grupos Geradores e a STEMAC Energia S/A. **Manter o logo da Participações**, porque ele representa outra empresa, e não a marca comercial.
+- Governança: a página atual descreve a STEMAC S/A Participações como a holding que reúne a STEMAC S/A Grupos Geradores e a STEMAC Energia S/A. **Essa marca não é mais usada** (decisão de 27/11/2026): sai o logo, sai o organograma e a página passa a falar só da STEMAC.
 - [ ] O conteúdo atual das duas páginas continua válido? Há projetos, relatórios ou balanços novos para incluir?
 
 ## Todas as páginas internas
 
-- Breadcrumb "NOVO SITE > HOME > EXPORTAÇÃO": está no HTML de 23 páginas internas (invisível no banner azul). Corrigir no template, com o caminho real de cada página.
-- `<title>` único por página. Hoje 23 das 24 páginas internas usam "STEMAC GRUPOS GERADORES". Padrão: prefixo "STEMAC Sua solução em energia", hífen e o nome da página. A home usa só o prefixo.
+- Breadcrumb "NOVO SITE > HOME > EXPORTAÇÃO": está no HTML de 30 páginas internas (invisível no banner azul). Corrigir no template, com o caminho real de cada página.
+- `<title>` único por página. Hoje 31 das 32 páginas internas usam "STEMAC GRUPOS GERADORES". Padrão: prefixo "STEMAC Sua solução em energia", hífen e o nome da página. A home usa só o prefixo.
 
   | Página | URL | `<title>` |
   |---|---|---|

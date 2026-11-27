@@ -19,6 +19,7 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-page-hero .hr-lead { margin-top: 24px !important; max-width: 56ch; }
 .hr-page-hero__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
 .hr-page-hero__media img { margin: 0 auto; max-height: 420px; width: auto; mix-blend-mode: multiply; }   /* fotos de produto com fundo branco */
+.hr-section .hr-page-hero__media--photo img { width: 100%; height: 420px; max-height: none; object-fit: cover; border-radius: var(--hr-radius); mix-blend-mode: normal; }   /* fotos de ambiente (fábrica, equipe) */
 
 /* ---------- Faixa de foto: composição visual logo abaixo do hero ----------
    Largura total da tela e altura controlada: a foto recorta o ambiente de operação, não ilustra o produto. */
@@ -133,6 +134,8 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-cases { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 64px !important; border-top: 1px solid var(--hr-rule); }
 .hr-case { padding: 32px 32px 0 0; }
 .hr-case + .hr-case { padding-left: 32px; border-left: 1px solid var(--hr-rule); }
+.hr-case:nth-child(3n+1) { padding-left: 0; border-left: 0; }   /* grade com várias linhas: cada linha recomeça sem régua */
+.hr-case:nth-child(n+4) { margin-top: 40px; border-top: 1px solid var(--hr-rule); }
 .hr-case .hr-case__equip { margin-top: 0 !important; font-size: 40px; line-height: 1.05; font-weight: 300; letter-spacing: -.035em; color: var(--hr-navy); font-variant-numeric: tabular-nums; }
 .hr-case .hr-case__equip small { display: block; margin-top: 8px; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--hr-muted); }
 .hr-section .hr-case h3 { margin-top: 28px; font-size: 20px; line-height: 1.3; font-weight: 600; }
@@ -148,11 +151,12 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 /* ---------- Abas (catálogo 60/50 Hz e conteúdos alternativos) ----------
    Marcação: .hr-tabs > [role=tablist] > button[role=tab] + [role=tabpanel].
    Comportamento em interna-refresh.js (setas do teclado, Home/End). Sem JS, todos os painéis ficam visíveis. */
-.hr-tabs__list { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--hr-soft); }
+.hr-tabs__list { display: inline-flex; gap: 4px; max-width: 100%; padding: 4px; overflow-x: auto; scrollbar-width: none; border-radius: 999px; background: var(--hr-soft); }
+.hr-tabs__list::-webkit-scrollbar { display: none; }
 .hr-section--soft .hr-tabs__list { background: var(--hr-white); }
 .hr-tabs__tab {
   min-height: 40px; padding: 8px 20px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
-  font-family: inherit; font-size: 15px; font-weight: 600; color: var(--hr-muted);
+  font-family: inherit; font-size: 15px; font-weight: 600; color: var(--hr-muted); white-space: nowrap; flex: none;
   transition: background-color .2s var(--hr-ease), color .2s var(--hr-ease);
 }
 .hr-tabs__tab:hover { color: var(--hr-navy); }
@@ -216,8 +220,31 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-bullets li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid var(--hr-rule); font-size: 16px; line-height: 1.5; color: var(--hr-ink); }
 .hr-bullets li::before { content: ""; position: absolute; left: 0; top: 25px; width: 14px; height: 2px; background: var(--hr-red); }
 
+/* Painel de aba com conteúdo editorial (segmentos) */
+.hr-tab-panel { margin-top: 56px; scroll-margin-top: 160px; }
+.hr-section .hr-split h4 { margin: 32px 0 0; font-size: 15px; font-weight: 600; color: var(--hr-navy); }
+.hr-split h4 + .hr-bullets { margin-top: 12px !important; }
+
+/* Números editoriais (componente .hr-figures da home) dentro das internas */
+.hr-figures--spaced { margin-top: 64px !important; }
+
+/* ---------- Linha do tempo (história) ---------- */
+.hr-timeline { margin-top: 64px !important; border-top: 1px solid var(--hr-rule); }
+.hr-timeline > div { display: grid; grid-template-columns: 160px 1fr; gap: 32px; padding: 24px 0; border-bottom: 1px solid var(--hr-rule); }
+.hr-timeline dt { font-size: 28px; line-height: 1.1; font-weight: 300; letter-spacing: -.03em; color: var(--hr-red); font-variant-numeric: tabular-nums; }
+.hr-timeline dd { max-width: 72ch; font-size: 16px; line-height: 1.6; color: var(--hr-text); }
+.hr-timeline--compact { margin-top: 20px !important; }
+.hr-timeline--compact > div { grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 0; }
+.hr-timeline--compact dt { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--hr-navy); }
+.hr-timeline--compact dd { font-size: 15px; }
+.hr-section .hr-subtitle--flush { margin-top: 0; }
+.hr-section .hr-split h3.hr-subtitle { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+.hr-split--top { align-items: start; grid-template-columns: 1fr 1fr; }
+.hr-downloads--flush { margin-top: 0 !important; }
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 991px) {
+  .hr-section .hr-page-hero__media--photo img { height: 320px; }
   .hr-families { grid-template-columns: repeat(3, 1fr); }
   .hr-families > div:nth-child(4) { padding-left: 0; border-left: 0; }
   .hr-families > div:nth-child(n+4) { margin-top: 28px; border-top: 1px solid var(--hr-rule); }
@@ -233,6 +260,7 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
   .hr-features, .hr-related { grid-template-columns: 1fr 1fr; }
   .hr-cases { grid-template-columns: 1fr; }
   .hr-case, .hr-case + .hr-case { padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--hr-rule); }
+  .hr-case:nth-child(n+4) { margin-top: 0; border-top: 0; }
 }
 @media (max-width: 767px) {
   .hr-section.hr-page-hero { padding: 140px 0 56px; }
@@ -249,5 +277,7 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
   .hr-versions, .hr-bullets { grid-template-columns: 1fr; }
   .hr-catalog__bar { align-items: flex-start; flex-direction: column; }
   .hr-split + .hr-split { margin-top: 64px; padding-top: 64px; }
+  .hr-timeline > div { grid-template-columns: 1fr; gap: 8px; }
+  .hr-section .hr-page-hero__media--photo img { height: 240px; }
 }
 @media (prefers-reduced-motion: reduce) { .hr-anchors a { transition: none; } }

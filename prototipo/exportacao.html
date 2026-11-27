@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STEMAC Sua solução em energia - Exportação</title>
+  <meta name="description" content="Grupos geradores STEMAC para exportação, em 50 e 60 Hz, de 25 a 1.000 kVA, com motores Baudouin e peças de reposição disponíveis nos países em que atuamos.">
+
+  <!-- Mesmo ambiente de produção: Bootstrap 3.3.7 + Montserrat.
+       Em produção, acrescentar o peso 500 na URL do Google Fonts que já existe. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800&display=swap">
+
+  <!-- NOVO: componentes compartilhados (tokens, seções, botões, FAQ) + componentes das páginas internas -->
+  <link rel="stylesheet" href="home-refresh.css">
+  <link rel="stylesheet" href="interna-refresh.css">
+  <!-- NOVO: CSS da barra superior do header, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="header-refresh.css">
+  <!-- NOVO: CSS do rodapé, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="footer-refresh.css">
+
+  <!-- Apenas para o protótipo: representação do header atual -->
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+
+  <!-- HEADER — representação simplificada do header atual, com as mudanças do refresh
+       (barra superior, header fixo, menu hambúrguer). Ver seção 3 do guia de implementação. -->
+  <header class="proto-header" data-proto-header data-hr-header>
+    <!-- NOVO: barra superior (acessos rápidos). Vai no topo do header da master page,
+         em todas as páginas. Estilos em header-refresh.css. Ícones: Phosphor (SVG inline). -->
+    <div class="hr-topbar">
+      <div class="container">
+        <!-- Aviso em rolagem infinita (CSS). O 2º grupo é cópia para o loop e fica oculto
+             para leitores de tela. Pausa ao passar o mouse, ao focar e no botão (WCAG 2.2.2).
+             Para trocar o aviso, editar os <li> dos DOIS grupos; no grupo-cópia,
+             os links levam tabindex="-1" para não receberem foco. -->
+        <div class="hr-ticker" data-hr-ticker role="region" aria-label="Aviso">
+          <button type="button" class="hr-ticker__toggle" data-hr-ticker-toggle aria-label="Pausar aviso em movimento">
+            <svg class="hr-ticker__icon-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
+            <svg class="hr-ticker__icon-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+          </button>
+          <div class="hr-ticker__viewport">
+            <div class="hr-ticker__track">
+              <ul class="hr-ticker__group">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx">formulário de contato</a>.</li>
+              </ul>
+              <ul class="hr-ticker__group" aria-hidden="true">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800" tabindex="-1">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx" tabindex="-1">formulário de contato</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul class="hr-topbar__links">
+          <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg><span>Loja online</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="area-do-cliente.aspx"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Área do cliente</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container proto-header__row">
+      <a class="proto-header__logo" href="/"><img src="images/home/logo-stemac-azul.svg" width="196" height="41" alt="STEMAC, sua solução em energia, página inicial"></a>
+      <button class="proto-burger" type="button" aria-expanded="false" aria-controls="proto-nav" aria-label="Abrir menu" data-proto-burger>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="proto-nav" id="proto-nav" aria-label="Menu principal">
+        <ul class="proto-nav__list">
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-produtos">Produtos <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--wide" id="proto-sub-produtos">
+              <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx"><strong>Grupos geradores a diesel</strong><span>25 a 6.250 kVA</span></a></li>
+              <li><a href="minigen-pro.aspx"><strong>Minigen PRO</strong><span>25, 32 e 42 kVA, para residências e pequenos negócios</span></a></li>
+              <li><a href="grupos-geradores-a-gas.aspx"><strong>Grupos geradores a gás</strong><span>80 a 1.400 kVA</span></a></li>
+              <li><a href="geradores-data-centers.aspx"><strong>Data centers</strong><span>Linha DCP, 2.250 a 6.250 kVA</span></a></li>
+              <li><a href="bess-stemac.aspx"><strong>BESS STEMAC</strong><span>Armazenamento de energia em baterias</span></a></li>
+              <li><a href="paineis-e-monitoramento.aspx"><strong>Painéis e monitoramento</strong><span>Controle, força e supervisão remota</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="exportacao.aspx">Exportação</a></li>
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-stemac">A STEMAC <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--right" id="proto-sub-stemac">
+              <ul>
+              <li><a href="quem-somos.aspx"><strong>Quem somos</strong></a></li>
+              <li><a href="quem-somos.aspx#fabrica"><strong>Fábrica e estrutura</strong></a></li>
+              <li><a href="quem-somos.aspx#qualidade"><strong>Qualidade e certificações</strong></a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx"><strong>Governança e sustentabilidade</strong></a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener"><strong>Trabalhe conosco <svg class="proto-sub__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="contato.aspx">Contato</a></li>
+        </ul>
+        <a class="proto-nav__util" href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg>Loja online<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="proto-nav__util" href="area-do-cliente.aspx"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg>Área do cliente</a>
+        <a class="proto-nav__cta" href="/#hr-contato">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <!-- NOVO (master page): header compacto ao rolar + pausa do aviso -->
+  <script src="header-refresh.js"></script>
+  <!-- Apenas para o protótipo: menu hambúrguer e navegação entre as páginas do protótipo -->
+  <script src="proto.js"></script>
+
+  <main id="topo">
+
+<!-- =====================================================================
+     INÍCIO DO CONTEÚDO DA PÁGINA — Exportação (exportacao.aspx; URL mantida)
+     Posicionamento novo (apresentação institucional): sai "Líder na fabricação e comercialização...".
+     Tabelas: dados do site atual (50 Hz: 18 modelos; 60 Hz: 30 modelos), antes também publicadas como imagem.
+     ===================================================================== -->
+
+    <!-- HERO INTERNO -->
+    <section class="hr-section hr-page-hero" aria-labelledby="hr-page-title">
+      <div class="container">
+        <div>
+          <nav class="hr-breadcrumb" aria-label="Você está em">
+            <ol>
+              <li><a href="/">Início</a></li>
+              <li><span aria-current="page">Exportação</span></li>
+            </ol>
+          </nav>
+          <h1 class="hr-display" id="hr-page-title">Exportação</h1>
+          <p class="hr-lead">A maior fábrica de grupos geradores da América Latina, com uma linha dedicada ao mercado externo e componentes de fabricantes reconhecidos mundialmente, que facilitam a reposição de peças nos países em que atuamos.</p>
+          <dl class="hr-keyfacts">
+            <div><dt>Frequência</dt><dd>50 e 60 Hz</dd></div>
+            <div><dt>Potência</dt><dd>25 a 1.000 kVA</dd></div>
+            <div><dt>Motores</dt><dd>Baudouin</dd></div>
+          </dl>
+          <div class="hr-page-hero__actions">
+            <a class="hr-btn hr-btn--primary" href="contato.aspx">Falar com o time de exportação <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+            <a class="hr-btn hr-btn--outline" href="#linha">Ver a linha</a>
+          </div>
+        </div>
+        <div class="hr-page-hero__media hr-page-hero__media--photo">
+          <img src="images/home/fabrica-01-aerea.webp" width="1200" height="800" alt="Vista aérea da fábrica da STEMAC em Itumbiara, Goiás" >
+        </div>
+      </div>
+    </section>
+
+    <nav class="hr-anchors" aria-label="Nesta página" data-hr-anchors>
+      <div class="container">
+        <ol>
+          <li><a href="#por-que">Por que a STEMAC</a></li>
+          <li><a href="#linha">Linha de exportação</a></li>
+          <li><a href="#projetos">Projetos internacionais</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- POR QUE A STEMAC (apresentação institucional, p. 3, 6 e 14) -->
+    <section class="hr-section" id="por-que" aria-labelledby="hr-pq-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-pq-title">Uma das maiores empresas de engenharia do segmento.</h2></div>
+          <div class="hr-head__aside"><p>Projeto, fabricação, integração e manutenção de soluções de backup de energia, com atuação nacional e internacional.</p></div>
+        </div>
+        <ul class="hr-features">
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M116,176a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h28A8,8,0,0,1,116,176Zm60-8H148a8,8,0,0,0,0,16h28a8,8,0,0,0,0-16Zm64,48a8,8,0,0,1-8,8H24a8,8,0,0,1,0-16h8V88a8,8,0,0,1,12.8-6.4L96,120V88a8,8,0,0,1,12.8-6.4l38.74,29.05L159.1,29.74A16.08,16.08,0,0,1,174.94,16h18.12A16.08,16.08,0,0,1,208.9,29.74l15,105.13s.08.78.08,1.13v72h8A8,8,0,0,1,240,216Zm-77.86-94.4,8.53,6.4h36.11L193.06,32H174.94ZM48,208H208V144H168a8,8,0,0,1-4.8-1.6l-14.4-10.8,0,0L112,104v32a8,8,0,0,1-12.8,6.4L48,104Z"/></svg><h3>A maior fábrica da América Latina</h3><p>Em Itumbiara (GO), com capacidade para mais de mil grupos geradores por mês.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,104H227.31L192,68.69A15.86,15.86,0,0,0,180.69,64H140V40h24a8,8,0,0,0,0-16H100a8,8,0,0,0,0,16h24V64H64A16,16,0,0,0,48,80v52H24V108a8,8,0,0,0-16,0v64a8,8,0,0,0,16,0V148H48v20.69A15.86,15.86,0,0,0,52.69,180L92,219.31A15.86,15.86,0,0,0,103.31,224h77.38A15.86,15.86,0,0,0,192,219.31L227.31,184H240a16,16,0,0,0,16-16V120A16,16,0,0,0,240,104Zm0,64H224a8,8,0,0,0-5.66,2.34L180.69,208H103.31L64,168.69V80H180.69l37.65,37.66A8,8,0,0,0,224,120h16Z"/></svg><h3>Parceria com o Grupo Weichai</h3><p>Motores Baudouin, de um dos maiores grupos industriais do mundo, referência em motores para geração de energia.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.62,87.62,0,0,1-6.4,32.94l-44.7-27.49a15.92,15.92,0,0,0-6.24-2.23l-22.82-3.08a16.11,16.11,0,0,0-16,7.86h-8.72l-3.8-7.86a15.91,15.91,0,0,0-11-8.67l-8-1.73L96.14,104h16.71a16.06,16.06,0,0,0,7.73-2l12.25-6.76a16.62,16.62,0,0,0,3-2.14l26.91-24.34A15.93,15.93,0,0,0,166,49.1l-.36-.65A88.11,88.11,0,0,1,216,128ZM143.31,41.34,152,56.9,125.09,81.24,112.85,88H96.14a16,16,0,0,0-13.88,8l-8.73,15.23L63.38,84.19,74.32,58.32a87.87,87.87,0,0,1,69-17ZM40,128a87.53,87.53,0,0,1,8.54-37.8l11.34,30.27a16,16,0,0,0,11.62,10l21.43,4.61L96.74,143a16.09,16.09,0,0,0,14.4,9h1.48l-7.23,16.23a16,16,0,0,0,2.86,17.37l.14.14L128,205.94l-1.94,10A88.11,88.11,0,0,1,40,128Zm102.58,86.78,1.13-5.81a16.09,16.09,0,0,0-4-13.9,1.85,1.85,0,0,1-.14-.14L120,174.74,133.7,144l22.82,3.08,45.72,28.12A88.18,88.18,0,0,1,142.58,214.78Z"/></svg><h3>Peças em qualquer país</h3><p>Componentes de fabricantes reconhecidos mundialmente, fáceis de repor onde o equipamento estiver.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LINHA DE EXPORTAÇÃO: abas 50/60 Hz (dados do site atual) -->
+    <section class="hr-section hr-section--soft" id="linha" aria-labelledby="hr-lin-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-lin-title">Linha de exportação.</h2></div>
+          <div class="hr-head__aside"><p>Grupos geradores a diesel abertos e carenados, em 50 e 60 Hz.</p></div>
+        </div>
+        <div class="hr-tabs">
+          <div class="hr-tabs__list" role="tablist" aria-label="Frequência">
+            <button type="button" class="hr-tabs__tab" role="tab" id="tab-50" aria-controls="exp-50" aria-selected="true">50 Hz</button>
+            <button type="button" class="hr-tabs__tab" role="tab" id="tab-60" aria-controls="exp-60" aria-selected="false">60 Hz</button>
+          </div>
+          <div id="exp-50" role="tabpanel" aria-labelledby="tab-50" tabindex="0">
+            <div class="hr-spec hr-spec--wide hr-spec--zebra" role="region" aria-label="Linha de exportação 50 Hz" tabindex="0">
+              <table>
+                <caption>50 Hz, motores Baudouin. Dimensões e massa do grupo gerador aberto; as versões carenadas (SL e SSL) estão no catálogo. Consumo a 100% de carga em regime prime. — : não disponível.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" rowspan="2">Modelo</th>
+                    <th scope="colgroup" colspan="2" class="hr-spec__group">Standby</th>
+                    <th scope="colgroup" colspan="2" class="hr-spec__group">Prime</th>
+                    <th scope="colgroup" colspan="2" class="hr-spec__group">Motor</th>
+                    <th scope="col" rowspan="2">Consumo<br>(l/h)</th>
+                    <th scope="colgroup" colspan="2" class="hr-spec__group">Aberto</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">kVA</th><th scope="col">kWe</th>
+                    <th scope="col">kVA</th><th scope="col">kWe</th>
+                    <th scope="col">Modelo</th><th scope="col">Cil.</th>
+                    <th scope="col">C × L × A (mm)</th><th scope="col">Massa (kg)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">STD25B</th><td>25</td><td>20</td><td>23</td><td>18</td><td>4M06G25/6</td><td>4</td><td>6,1</td><td>1.462 × 730 × 1.195</td><td>608</td></tr>
+                  <tr><th scope="row">STD35B</th><td>35</td><td>28</td><td>33</td><td>26</td><td>4M06G33/6</td><td>4</td><td>7,9</td><td>1.524 × 730 × 1.195</td><td>635</td></tr>
+                  <tr><th scope="row">STD50B</th><td>50</td><td>40</td><td>46</td><td>37</td><td>4M06G50/6</td><td>4</td><td>10,8</td><td>1.653 × 855 × 1.286</td><td>792</td></tr>
+                  <tr><th scope="row">STD85B</th><td>85</td><td>68</td><td>75</td><td>60</td><td>4M10G83/6</td><td>4</td><td>18,2</td><td>1.768 × 830 × 1.336</td><td>1.008</td></tr>
+                  <tr><th scope="row">STD100B</th><td>100</td><td>80</td><td>90</td><td>72</td><td>4M10G100/6</td><td>4</td><td>21,5</td><td>1.950 × 980 × 1.465</td><td>1.223</td></tr>
+                  <tr><th scope="row">STD140B</th><td>140</td><td>112</td><td>123</td><td>99</td><td>6M11G135/6</td><td>6</td><td>28,6</td><td>2.319 × 1.135 × 1.782</td><td>1.681</td></tr>
+                  <tr><th scope="row">STD165B</th><td>165</td><td>132</td><td>148</td><td>118</td><td>6M11G160/6</td><td>6</td><td>33,3</td><td>2.333 × 1.135 × 1.793</td><td>1.730</td></tr>
+                  <tr><th scope="row">STD206B</th><td>206</td><td>165</td><td>180</td><td>144</td><td>6M11G8D0/S</td><td>6</td><td>40,5</td><td>2.333 × 1.135 × 1.793</td><td>1.730</td></tr>
+                  <tr><th scope="row">STD255B</th><td>255</td><td>204</td><td>230</td><td>184</td><td>6M16G250/6</td><td>6</td><td>51,7</td><td>2.855 × 1.180 × 1.889</td><td>2.390</td></tr>
+                  <tr><th scope="row">STD320B</th><td>320</td><td>256</td><td>288</td><td>230</td><td>6M16G308/6</td><td>6</td><td>65,6</td><td>2.970 × 1.270 × 1.889</td><td>2.776</td></tr>
+                  <tr><th scope="row">STD335B</th><td>335</td><td>268</td><td>298</td><td>239</td><td>6M21G330/6</td><td>6</td><td>68,6</td><td>2.875 × 1.270 × 1.891</td><td>2.937</td></tr>
+                  <tr><th scope="row">STD500B</th><td>500</td><td>400</td><td>450</td><td>360</td><td>6M21G500/5</td><td>6</td><td>95,9</td><td>3.400 × 1.230 × 1.830</td><td>3.265</td></tr>
+                  <tr><th scope="row">STD550B</th><td>550</td><td>440</td><td>500</td><td>400</td><td>6M21G550/5</td><td>6</td><td>109,5</td><td>3.400 × 1.230 × 1.830</td><td>3.265</td></tr>
+                  <tr><th scope="row">STD600B</th><td>600</td><td>480</td><td>551</td><td>441</td><td>6M33G600/6</td><td>6</td><td>123,7</td><td>4.200 × 1.680 × 2.155</td><td>5.100</td></tr>
+                  <tr><th scope="row">STD700B</th><td>700</td><td>560</td><td>635</td><td>508</td><td>6M33G715/5</td><td>6</td><td>136,3</td><td>4.200 × 1.680 × 2.155</td><td>5.100</td></tr>
+                  <tr><th scope="row">STD750B</th><td>750</td><td>600</td><td>680</td><td>544</td><td>6M33G750/5</td><td>6</td><td>153,8</td><td>4.200 × 1.680 × 2.155</td><td>5.100</td></tr>
+                  <tr><th scope="row">STD800B</th><td>800</td><td>640</td><td>738</td><td>590</td><td>8M33G800/6</td><td>8V</td><td>175,2</td><td>4.200 × 1.735 × 2.355</td><td>6.500</td></tr>
+                  <tr><th scope="row">STD1000B</th><td>1.000</td><td>800</td><td>900</td><td>720</td><td>8M33G1000/5</td><td>8V</td><td>194,1</td><td>4.200 × 1.735 × 2.355</td><td>6.500</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div id="exp-60" role="tabpanel" aria-labelledby="tab-60" tabindex="0">
+            <div class="hr-spec hr-spec--wide hr-spec--zebra" role="region" aria-label="Linha de exportação 60 Hz" tabindex="0">
+              <table>
+                <caption>60 Hz, motores Baudouin. Dimensões e massa do grupo gerador aberto; as versões carenadas (SL e SSL) estão no catálogo. Consumo a 100% de carga em regime prime. — : não disponível.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" rowspan="2">Modelo</th>
+                    <th scope="colgroup" colspan="2" class="hr-spec__group">Standby</th>
+                    <th scope="colgroup" colspan="2" class="hr-spec__group">Prime</th>
+                    <th scope="colgroup" colspan="2" class="hr-spec__group">Motor</th>
+                    <th scope="col" rowspan="2">Consumo<br>(l/h)</th>
+                    <th scope="colgroup" colspan="2" class="hr-spec__group">Aberto</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">kVA</th><th scope="col">kWe</th>
+                    <th scope="col">kVA</th><th scope="col">kWe</th>
+                    <th scope="col">Modelo</th><th scope="col">Cil.</th>
+                    <th scope="col">C × L × A (mm)</th><th scope="col">Massa (kg)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">STD25B</th><td>25</td><td>20</td><td>22</td><td>18</td><td>4M06G25/6</td><td>4</td><td>6,2</td><td>1.462 × 730 × 1.195</td><td>608</td></tr>
+                  <tr><th scope="row">STD30B</th><td>32</td><td>26</td><td>29</td><td>23</td><td>4M06G25/6</td><td>4</td><td>7,4</td><td>1.462 × 730 × 1.195</td><td>608</td></tr>
+                  <tr><th scope="row">STD41B</th><td>42</td><td>34</td><td>37</td><td>30</td><td>4M06G33/6</td><td>4</td><td>9,4</td><td>1.524 × 730 × 1.195</td><td>635</td></tr>
+                  <tr><th scope="row">STD55B</th><td>55</td><td>44</td><td>50</td><td>40</td><td>4M06G50/6</td><td>4</td><td>11,3</td><td>1.653 × 855 × 1.286</td><td>792</td></tr>
+                  <tr><th scope="row">STD60B</th><td>63</td><td>50</td><td>57</td><td>46</td><td>4M06G50/6</td><td>4</td><td>13,0</td><td>1.653 × 855 × 1.286</td><td>792</td></tr>
+                  <tr><th scope="row">STD85B</th><td>85</td><td>68</td><td>78</td><td>62</td><td>4M10G83/6</td><td>4</td><td>18,3</td><td>1.768 × 830 × 1.336</td><td>1.008</td></tr>
+                  <tr><th scope="row">STD104B</th><td>104</td><td>83</td><td>93</td><td>74</td><td>4M10G83/6</td><td>4</td><td>21,6</td><td>1.880 × 980 × 1.465</td><td>1.194</td></tr>
+                  <tr><th scope="row">STD125B</th><td>125</td><td>100</td><td>112</td><td>90</td><td>4M10G100/6</td><td>4</td><td>26,0</td><td>1.950 × 980 × 1.465</td><td>1.223</td></tr>
+                  <tr><th scope="row">STD150B</th><td>150</td><td>120</td><td>141</td><td>113</td><td>6M11G135/6</td><td>6</td><td>32,2</td><td>2.319 × 1.135 × 1.782</td><td>1.681</td></tr>
+                  <tr><th scope="row">STD170B</th><td>170</td><td>136</td><td>150</td><td>120</td><td>6M11G135/6</td><td>6</td><td>34,2</td><td>2.325 × 1.135 × 1.794</td><td>1.724</td></tr>
+                  <tr><th scope="row">STD180B</th><td>180</td><td>144</td><td>164</td><td>131</td><td>6M11G160/6</td><td>6</td><td>36,4</td><td>2.333 × 1.135 × 1.793</td><td>1.730</td></tr>
+                  <tr><th scope="row">STD200B</th><td>200</td><td>160</td><td>181</td><td>145</td><td>6M11G160/6</td><td>6</td><td>40,0</td><td>2.333 × 1.135 × 1.793</td><td>1.730</td></tr>
+                  <tr><th scope="row">STD220B</th><td>220</td><td>176</td><td>200</td><td>160</td><td>6M11G8D0/S</td><td>6</td><td>45,3</td><td>2.333 × 1.135 × 1.793</td><td>1.730</td></tr>
+                  <tr><th scope="row">STD260B</th><td>260</td><td>208</td><td>235</td><td>188</td><td>6M16G200/6</td><td>6</td><td>51,2</td><td>2.685 × 1.180 × 2.016</td><td>2.402</td></tr>
+                  <tr><th scope="row">STD315B</th><td>315</td><td>252</td><td>284</td><td>227</td><td>6M16G250/6</td><td>6</td><td>62,6</td><td>2.855 × 1.180 × 1.889</td><td>2.390</td></tr>
+                  <tr><th scope="row">STD330B</th><td>330</td><td>264</td><td>300</td><td>240</td><td>6M16G308/6</td><td>6</td><td>69,5</td><td>2.970 × 1.270 × 1.889</td><td>2.615</td></tr>
+                  <tr><th scope="row">STD375B</th><td>375</td><td>300</td><td>340</td><td>272</td><td>6M16G308/6</td><td>6</td><td>79,4</td><td>2.970 × 1.270 × 1.889</td><td>2.776</td></tr>
+                  <tr><th scope="row">STD400B</th><td>400</td><td>320</td><td>370</td><td>296</td><td>6M21G330/6</td><td>6</td><td>82,3</td><td>2.875 × 1.270 × 1.891</td><td>2.937</td></tr>
+                  <tr><th scope="row">STD460B</th><td>460</td><td>368</td><td>424</td><td>339</td><td>6M21G400/6</td><td>6</td><td>92,9</td><td>3.390 × 1.030 × 1.710</td><td>3.155</td></tr>
+                  <tr><th scope="row">STD500B</th><td>500</td><td>400</td><td>455</td><td>364</td><td>6M21G400/6</td><td>6</td><td>100,3</td><td>3.529 × 1.136 × 1.710</td><td>3.366</td></tr>
+                  <tr><th scope="row">STD550B</th><td>550</td><td>440</td><td>500</td><td>400</td><td>6M21G460/6</td><td>6</td><td>108,3</td><td>3.400 × 1.230 × 1.830</td><td>3.265</td></tr>
+                  <tr><th scope="row">STD575B</th><td>575</td><td>460</td><td>506</td><td>405</td><td>6M21G460/6</td><td>6</td><td>109,6</td><td>3.400 × 1.230 × 1.830</td><td>3.265</td></tr>
+                  <tr><th scope="row">STD650B</th><td>650</td><td>520</td><td>600</td><td>480</td><td>8M21G525/6</td><td>8V</td><td>127,1</td><td>3.550 × 1.370 × 1.794</td><td>4.125</td></tr>
+                  <tr><th scope="row">STD700B</th><td>700</td><td>560</td><td>635</td><td>508</td><td>6M33G600/6</td><td>6</td><td>141,0</td><td>4.200 × 1.680 × 2.155</td><td>5.100</td></tr>
+                  <tr><th scope="row">STD750B</th><td>750</td><td>600</td><td>688</td><td>550</td><td>6M33G600/6</td><td>6</td><td>150,7</td><td>4.200 × 1.680 × 2.155</td><td>5.100</td></tr>
+                  <tr><th scope="row">STD800B</th><td>800</td><td>640</td><td>719</td><td>575</td><td>6M33G633/6</td><td>6</td><td>160,1</td><td>4.200 × 1.680 × 2.155</td><td>5.100</td></tr>
+                  <tr><th scope="row">STD840B</th><td>840</td><td>672</td><td>770</td><td>616</td><td>6M31G660/6</td><td>6</td><td>158,0</td><td>4.200 × 1.680 × 2.155</td><td>5.240</td></tr>
+                  <tr><th scope="row">STD875B</th><td>875</td><td>700</td><td>800</td><td>640</td><td>6M31G700/6</td><td>6</td><td>174,0</td><td>4.200 × 1.680 × 2.155</td><td>5.240</td></tr>
+                  <tr><th scope="row">STD1000B</th><td>1.000</td><td>800</td><td>—</td><td>—</td><td>6M31G800/6</td><td>6</td><td>195,3</td><td>4.200 × 1.680 × 2.155</td><td>6.500</td></tr>
+                  <tr><th scope="row">STD1000B</th><td>1.000</td><td>800</td><td>900</td><td>720</td><td>8M33G800/6</td><td>8V</td><td>216,0</td><td>4.200 × 1.735 × 2.355</td><td>5.240</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="hr-spec__hint">Deslize a tabela para o lado para ver todas as colunas.</p>
+        <!-- A VALIDAR: catálogo de exportação do site atual; confirmar se está atualizado. -->
+        <ul class="hr-downloads">
+          <li><a href="https://www.stemac.com.br/uploads/CatalogoExportacao_PT.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>Catálogo de exportação<small>PDF<span class="sr-only">, abre em nova aba</span></small></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJETOS INTERNACIONAIS (apresentação institucional, p. 29) -->
+    <section class="hr-section" id="projetos" aria-labelledby="hr-proj-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-proj-title">Projetos internacionais.</h2></div>
+          <div class="hr-head__aside">
+            <p>Grandes fornecimentos para a geração de energia fora do Brasil.</p>
+            <a class="hr-link" href="aplicacoes-e-referencias.aspx#projetos">Ver todos os projetos especiais <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </div>
+        </div>
+        <ul class="hr-cases">
+          <li class="hr-case">
+            <p class="hr-case__equip">525 MVA<small>1.178 geradores diesel de 425 a 500 kVA</small></p>
+            <h3>Energoimport</h3>
+            <p>Cuba. Conexão ao sistema energético do país, com usinas em Havana, Matanzas, Ciego de Ávila e outras províncias.</p>
+          </li>
+          <li class="hr-case">
+            <p class="hr-case__equip">110 MVA<small>780 geradores diesel de 130 a 156 kVA</small></p>
+            <h3>MCV</h3>
+            <p>Cuba. Equipamentos para aplicações pontuais e estratégicas.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VEJA TAMBÉM -->
+    <section class="hr-section hr-section--soft" aria-labelledby="hr-rel-title">
+      <div class="container">
+        <h2 class="hr-title" id="hr-rel-title">Veja também.</h2>
+        <ul class="hr-related">
+          <li><a href="quem-somos.aspx#fabrica"><strong>Fábrica e estrutura <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>65 mil m² de área construída em Itumbiara (GO).</span></a></li>
+          <li><a href="grupos-geradores-a-diesel.aspx"><strong>Grupos geradores a diesel <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>Catálogo completo para o mercado brasileiro.</span></a></li>
+          <li><a href="servicos-e-pecas.aspx"><strong>Serviços e peças <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>Manutenção, revisão programada e peças originais.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+<!-- ===================== FIM DO CONTEÚDO DA PÁGINA ===================== -->
+
+    <!-- FAQ: uma pergunta aberta por vez (reserva para navegadores antigos) -->
+    <script>
+    (function () {
+      var items = document.querySelectorAll('.hr-faq details');
+      Array.prototype.forEach.call(items, function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          Array.prototype.forEach.call(items, function (o) { if (o !== d && o.open) o.open = false; });
+        });
+      });
+    })();
+    </script>
+    <!-- Âncoras: destaca a seção visível -->
+    <script>
+    (function () {
+      var nav = document.querySelector('[data-hr-anchors]');
+      if (!nav || !('IntersectionObserver' in window)) return;
+      var links = nav.querySelectorAll('a[href^="#"]');
+      var map = {};
+      Array.prototype.forEach.call(links, function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Array.prototype.forEach.call(links, function (a) { a.removeAttribute('aria-current'); });
+          var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+    </script>
+    <!-- NOVO: abas e filtro das páginas internas (JS puro) -->
+    <script src="interna-refresh.js"></script>
+  </main>
+
+  <!-- =====================================================================
+       INÍCIO DO RODAPÉ (global)
+       Substitui o <footer class="c-layout-footer ..."> da master page.
+       CSS: footer-refresh.css, carregado em todas as páginas.
+       ===================================================================== -->
+  <footer class="hr-footer" id="rodape">
+
+    <!-- FAIXA-CTA:INÍCIO — faixa de chamada das páginas internas (na home fica de fora, porque o formulário está logo acima) -->
+    <div class="hr-footer__cta">
+      <div class="container">
+        <h2>Solicite gratuitamente seu estudo de viabilidade.</h2>
+        <a class="hr-footer__btn" href="/#hr-contato">Falar com um especialista <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+    <!-- FAIXA-CTA:FIM -->
+
+    <div class="container hr-footer__body">
+      <div class="hr-footer__top">
+        <div>
+          <a class="hr-footer__logo" href="/"><img src="images/home/logo-stemac-75-branco.svg" width="240" height="48" alt="STEMAC 75 anos, página inicial"></a>
+          <p class="hr-footer__tagline">Energia ininterrupta para operações que não podem parar, desde 1951.</p>
+          <ul class="hr-footer__social" aria-label="STEMAC nas redes sociais">
+            <li><a href="https://www.facebook.com/stemacgruposgeradores/" target="_blank" rel="noopener" aria-label="STEMAC no Facebook (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/stemacoficial/" target="_blank" rel="noopener" aria-label="STEMAC no Instagram (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/stemac/" target="_blank" rel="noopener" aria-label="STEMAC no LinkedIn (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/user/STEMACGeradores" target="_blank" rel="noopener" aria-label="STEMAC no YouTube (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-73.74,65-40,28A8,8,0,0,1,108,156V100a8,8,0,0,1,12.59-6.55l40,28a8,8,0,0,1,0,13.1Z"/></svg></a></li>
+          </ul>
+        </div>
+        <ul class="hr-footer__phones" aria-label="Telefones de atendimento">
+          <li><span>Vendas</span><a href="tel:08007233800">0800 723 3800</a></li>
+          <li><span>Assistência técnica 24h</span><a href="tel:08007893800">0800 789 3800</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/5551992909598" target="_blank" rel="noopener">(51) 99290-9598<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="hr-footer__nav" aria-label="Mapa do site">
+        <div class="hr-footer__col">
+          <h2>Produtos</h2>
+          <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx">Grupos geradores a diesel</a></li>
+              <li><a href="minigen-pro.aspx">Minigen PRO</a></li>
+              <li><a href="grupos-geradores-a-gas.aspx">Grupos geradores a gás</a></li>
+              <li><a href="geradores-data-centers.aspx">Data centers</a></li>
+              <li><a href="bess-stemac.aspx">BESS STEMAC</a></li>
+              <li><a href="paineis-e-monitoramento.aspx">Painéis e monitoramento</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>Serviços</h2>
+          <ul>
+              <li><a href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+              <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener">Loja de peças <span class="hr-footer__nowrap">online<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="area-do-cliente.aspx">Área do cliente</a></li>
+              <li><a href="exportacao.aspx">Exportação</a></li>
+              <li><a href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>A STEMAC</h2>
+          <ul>
+              <li><a href="quem-somos.aspx">Quem somos</a></li>
+              <li><a href="quem-somos.aspx#fabrica">Fábrica e estrutura</a></li>
+              <li><a href="quem-somos.aspx#qualidade">Qualidade e certificações</a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx">Governança e sustentabilidade</a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener">Trabalhe <span class="hr-footer__nowrap">conosco<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="http://www.blogstemac.com.br/" target="_blank" rel="noopener"><span class="hr-footer__nowrap">Blog<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col hr-footer__col--contact">
+          <h2>Contato</h2>
+          <ul class="hr-footer__contact">
+            <li><small>Administração, financeiro, RH e compras</small><a href="tel:+555121313800">(51) 2131-3800</a></li>
+            <li><small>E-mail</small><a href="mailto:stemac@stemac.com.br">stemac@stemac.com.br</a></li>
+            <li><small>Sede administrativa</small><span>Av. Severo Dullius, 1395 - Anchieta, Porto Alegre - RS</span></li>
+            <li><small>Unidade fabril</small><span>KM 692, BR-153, 7015 - Distrito Agroindustrial II, Itumbiara - GO</span></li>
+            <li><a class="hr-footer__more" href="contato.aspx#unidades">Localize a unidade mais próxima <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="hr-footer__legal">
+        <!-- Em produção, ano automático: © <%= DateTime.Now.Year %> -->
+        <p>© 2026 STEMAC. Todos os direitos reservados.</p>
+        <ul>
+          <li><a href="politica-de-privacidade.aspx">Política de privacidade</a></li>
+          <li><a href="politica-de-privacidade.aspx#cookies">Preferências de cookies</a></li>
+          <li><a href="contato.aspx">Aviso sobre fraudes em boletos</a></li>
+        </ul>
+        <a class="hr-footer__totop" href="#topo">Voltar ao topo <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp: o único widget flutuante do site, em todas as páginas (o chat Octadesk sai).
+       Em produção fica na master page, junto do rodapé.
+       Ícone: logo oficial do WhatsApp (Simple Icons, CC0), para reconhecimento imediato.
+       Mesmo link do site atual (tintim.link, que rastreia a origem do contato e leva ao (51) 99290-9598). -->
+  <a class="hr-whats" href="https://tintim.link/whatsapp/61a454f5-4449-4f22-b34d-04253f152001/d9f6d502-128d-4c81-81e1-aeeabecc6e83" target="_blank" rel="noopener" aria-label="Falar com a STEMAC pelo WhatsApp (abre em nova aba)">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <!-- ===================== FIM DO RODAPÉ ===================== -->
+
+</body>
+</html>

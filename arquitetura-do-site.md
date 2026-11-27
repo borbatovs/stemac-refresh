@@ -1,6 +1,8 @@
-# Arquitetura do site: de 25 para 15 páginas
+# Arquitetura do site: de 33 para 15 páginas
 
-Proposta para a Frente 2. Hoje o site tem 25 páginas no domínio (home + 24 internas); a proposta reduz para **15** (home + 14), sem perder conteúdo.
+Proposta para a Frente 2. Hoje o site tem **33 páginas** no domínio (home + 32 internas); a proposta reduz para **15** (home + 14), sem perder conteúdo.
+
+O levantamento inicial contou 25 páginas, a partir do menu, do rodapé e do `sitemap.xml`. Em 27/11/2026, um rastreamento completo (todos os links internos de todas as páginas, a partir da home e do sitemap) encontrou mais 8. O inventário abaixo traz as 33, para nenhuma ficar de fora na publicação.
 
 **Critérios**
 - Unir páginas com o **mesmo público e a mesma intenção** (ex.: quem procura "estrutura" e "qualidade" quer avaliar se a STEMAC é confiável).
@@ -23,7 +25,7 @@ Proposta para a Frente 2. Hoje o site tem 25 páginas no domínio (home + 24 int
 | 6 | BESS STEMAC | `bess-stemac.aspx` (nova) | Sem mudança de escopo |
 | 7 | Painéis e monitoramento | `paineis-e-monitoramento.aspx` (nova) | Painéis de controle e força + Supervisão remota |
 | 8 | Serviços e peças | `servicos-e-pecas.aspx` | Sem mudança de escopo |
-| 9 | Aplicações e referências | `aplicacoes-e-referencias.aspx` | Setores + cases (fase 2) |
+| 9 | Aplicações e referências | `aplicacoes-e-referencias.aspx` | Modos de operação + as 6 páginas de segmento (em abas) + projetos especiais |
 | 10 | Exportação | `exportacao.aspx` | Sem mudança de escopo |
 | 11 | Quem somos | `quem-somos.aspx` (nova) | Institucional + Estrutura (fábrica) + Gestão de qualidade |
 | 12 | Governança e sustentabilidade | `governanca-e-sustentabilidade.aspx` (nova) | Governança corporativa + Responsabilidade socioambiental |
@@ -63,10 +65,64 @@ Proposta para a Frente 2. Hoje o site tem 25 páginas no domínio (home + 24 int
 | `responsabilidade-socioambiental.aspx` | `governanca-e-sustentabilidade.aspx#sustentabilidade` |
 | `operacoes.aspx` | `contato.aspx#unidades` |
 | `Termos-de-uso.aspx` | `politica-de-privacidade.aspx` |
+| `GruposGeradoresDiesel.aspx` (página antiga de diesel) | `grupos-geradores-a-diesel.aspx` |
+| `grupos-geradores-diesel-330-3438-kva.aspx` (linhas Sprint e GL) | `grupos-geradores-a-diesel.aspx#catalogo` |
+| `Agronegocio.aspx` | `aplicacoes-e-referencias.aspx#agronegocio` |
+| `Comercio-Atacado-Varejo.aspx` | `aplicacoes-e-referencias.aspx#comercio` |
+| `Condominios.aspx` | `aplicacoes-e-referencias.aspx#condominios` |
+| `Industrias.aspx` | `aplicacoes-e-referencias.aspx#industria` |
+| `Hospitais.aspx` | `aplicacoes-e-referencias.aspx#hospitais` |
+| `Servicos.aspx` | `aplicacoes-e-referencias.aspx#servicos` |
+
+Nas seis páginas de segmento, a âncora abre a aba do segmento em Aplicações e referências (`interna-refresh.js`).
 
 Cada redirecionamento vai direto para o destino final, sem passar por outra URL antiga. O `sitemap.xml` passa a listar só as 15 URLs novas.
 
 **Como implementar (IIS):** regras de redirecionamento permanente no `web.config` (módulo URL Rewrite) ou rotas do ASP.NET. Para manter as URLs novas sem renomear os arquivos `.aspx` de uma vez, dá para usar regras de *rewrite* (a URL nova serve o arquivo antigo) junto com o 301 da URL antiga para a nova.
+
+## Inventário das 33 páginas atuais
+
+Fonte: rastreamento de 27/11/2026. "Fica" = a página continua com a mesma URL; "URL nova" = continua, com 301 da antiga; "Sai" = o conteúdo vai para outra página, com 301.
+
+| Página atual | Como chega hoje | Destino |
+|---|---|---|
+| `Default.aspx` (home) | Menu | URL nova: `/` |
+| `solucoes-em-geradores.aspx` | Menu | URL nova: `grupos-geradores-a-diesel.aspx` |
+| `GruposGeradoresDiesel.aspx` | "Outras soluções" do Minigen PRO, da Garden e do Duogen | Sai: `grupos-geradores-a-diesel.aspx` |
+| `grupos-geradores-diesel-330-3438-kva.aspx` | Link em `GruposGeradoresDiesel.aspx` | Sai: `grupos-geradores-a-diesel.aspx#catalogo` |
+| `minigen.aspx` | Órfã (no sitemap) | Sai: `minigen-pro.aspx` |
+| `minigen-pro.aspx` | Menu | Fica |
+| `minigen-pro-garden.aspx` | Menu | Sai: `minigen-pro.aspx#garden` |
+| `duogen.aspx` | Menu | Sai: `grupos-geradores-a-diesel.aspx#duogen` |
+| `GrupoGeradorDuoSoldaEnergia.aspx` | Órfã (no sitemap) | Sai: `grupos-geradores-a-diesel.aspx` |
+| `GruposGeradoresGas.aspx` | Menu | URL nova: `grupos-geradores-a-gas.aspx` |
+| `geradores-data-centers.aspx` | Menu | Fica |
+| `ups-rotativa.aspx` | Órfã (no sitemap) | Sai: `geradores-data-centers.aspx#ups` |
+| `POWERBOX.aspx` | Menu | URL nova: `bess-stemac.aspx` |
+| `paineis-de-controle-e-forca.aspx` | Menu | URL nova: `paineis-e-monitoramento.aspx` |
+| `supervisao-remota.aspx` | Menu | Sai: `paineis-e-monitoramento.aspx#monitoramento` |
+| `servicos-e-pecas.aspx` | Menu | Fica |
+| `aplicacoes-e-referencias.aspx` | Menu | Fica |
+| `Agronegocio.aspx` | "Saiba mais" de Aplicações | Sai: `aplicacoes-e-referencias.aspx#agronegocio` |
+| `Comercio-Atacado-Varejo.aspx` | "Saiba mais" de Aplicações | Sai: `aplicacoes-e-referencias.aspx#comercio` |
+| `Condominios.aspx` | "Saiba mais" de Aplicações | Sai: `aplicacoes-e-referencias.aspx#condominios` |
+| `Industrias.aspx` | "Saiba mais" de Aplicações | Sai: `aplicacoes-e-referencias.aspx#industria` |
+| `Hospitais.aspx` | "Saiba mais" de Aplicações (fora do sitemap) | Sai: `aplicacoes-e-referencias.aspx#hospitais` |
+| `Servicos.aspx` | "Saiba mais" de Aplicações | Sai: `aplicacoes-e-referencias.aspx#servicos` |
+| `exportacao.aspx` | Menu | Fica |
+| `institucional.aspx` | Menu | URL nova: `quem-somos.aspx` |
+| `estrutura.aspx` | Menu | Sai: `quem-somos.aspx#fabrica` |
+| `gestao-de-qualidade.aspx` | Menu | Sai: `quem-somos.aspx#qualidade` |
+| `governanca-corporativa.aspx` | Menu | URL nova: `governanca-e-sustentabilidade.aspx` |
+| `responsabilidade-socioambiental.aspx` | Menu | Sai: `governanca-e-sustentabilidade.aspx#sustentabilidade` |
+| `contato.aspx` | Menu | Fica (inclusive `contato.aspx?categoria=Comercial`) |
+| `operacoes.aspx` | Menu | Sai: `contato.aspx#unidades` |
+| `financeiro.aspx` | Menu | URL nova: `area-do-cliente.aspx` |
+| `Termos-de-uso.aspx` | Rodapé | Sai: `politica-de-privacidade.aspx` |
+
+Total: 6 ficam, 8 ganham URL nova e 19 saem. As 15 páginas da nova arquitetura são as 14 que ficam ou mudam de URL, mais a política de privacidade (nova).
+
+**Fora do escopo (sistemas à parte, sem mudança):** a loja online (`loja.stemac.com.br`), o Portal de Documentos (`/portal/`, manuais técnicos, aberto a partir da Área do cliente), o blog e o Trabalhe conosco (Gupy). Eles continuam funcionando como estão; só os links que apontam para eles são revisados.
 
 ## Navegação proposta
 
