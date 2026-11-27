@@ -158,3 +158,38 @@
 }
 
 .hr-footer__nowrap { white-space: nowrap; }   /* mantém a última palavra junto do ícone de link externo */
+
+/* ---------- Botão flutuante do WhatsApp (global: único widget flutuante do site; o chat Octadesk sai) ----------
+   Verde oficial do WhatsApp (#25d366). O pulso são dois anéis que se expandem e somem,
+   defasados para um pulso contínuo; nada de movimento para quem pede menos animação. */
+.hr-whats {
+  position: fixed; right: 24px; bottom: 24px; z-index: 999;
+  display: flex; align-items: center; justify-content: center;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25d366; color: #fff;
+  box-shadow: 0 8px 24px rgba(11, 21, 38, .24);
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1), background-color .25s cubic-bezier(.2, .7, .2, 1);
+}
+.hr-whats::before, .hr-whats::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%;
+  background: #25d366; opacity: .5;
+  animation: hr-whats-pulse 2.4s cubic-bezier(.2, .7, .2, 1) infinite;
+  pointer-events: none;
+}
+.hr-whats::after { animation-delay: 1.2s; }
+.hr-whats svg { position: relative; width: 30px; height: 30px; }   /* logo oficial do WhatsApp (viewBox 24) */
+.hr-whats:hover, .hr-whats:focus { color: #fff; background: #1ebe5b; text-decoration: none; transform: scale(1.06); }
+.hr-whats:focus-visible { outline: 2px solid #021d49; outline-offset: 4px; }
+@keyframes hr-whats-pulse {
+  0%   { transform: scale(1);   opacity: .5; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@media (max-width: 767px) {
+  .hr-whats { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+  .hr-whats svg { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hr-whats, .hr-whats::before, .hr-whats::after { animation: none; transition: none; }
+  .hr-whats::before, .hr-whats::after { display: none; }
+  .hr-whats:hover, .hr-whats:focus { transform: none; }
+}

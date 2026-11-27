@@ -30,7 +30,7 @@ O refresh cobre o site inteiro, em duas frentes:
 | 🟡 | Carrossel de banners com alt vazio ou errado, links diferentes entre desktop e mobile, autoplay sem pausa e peça de "70 anos / 2021" | ✅ Substituído pelo hero |
 | 🟡 | Os 9 cartões "INFO" descrevem o organograma interno, não o benefício para o cliente | ✅ |
 | 🟡 | Animações de entrada em todos os blocos | ✅ Removidas |
-| 🟡 | Dois widgets flutuantes (WhatsApp e Octadesk) disputando o mesmo canto | ✅ Só o chat Octadesk; o botão flutuante do WhatsApp sai (o número segue no rodapé) |
+| 🟡 | Dois widgets flutuantes (WhatsApp e Octadesk) disputando o mesmo canto | ✅ Só o botão flutuante do WhatsApp, com efeito de pulso; o chat Octadesk sai |
 | 🟢 | Meta description cita "UPS diesel" e não menciona BESS | ✅ Nova description |
 | 🟢 | Typos: "assitência", "sobredimensionado", alt "voce" e "credito" | ✅ Saem com o conteúdo antigo |
 

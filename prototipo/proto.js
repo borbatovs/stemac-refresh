@@ -61,20 +61,3 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rewrite); else rewrite();
 })();
-
-(function () {
-  /* Chat Octadesk: no protótipo (fora do domínio da STEMAC) o widget real não
-     desenha o botão. Se ele não aparecer em 3 s, mostra uma representação no
-     mesmo lugar. Só nas páginas que carregam o Octadesk. */
-  setTimeout(function () {
-    if (!window.octadesk) return;   /* verificado depois do carregamento: o script do Octadesk fica no fim da página */
-    var real = document.querySelector('.octadesk-octachat-app');
-    if (real && real.getBoundingClientRect().width > 0) return;
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'proto-octa';
-    b.setAttribute('aria-label', 'Abrir chat');
-    b.title = 'Representação do chat Octadesk (no site, o próprio Octadesk desenha este botão)';
-    b.innerHTML = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z"/></svg>';
-    document.body.appendChild(b);
-  }, 3000);
-})();

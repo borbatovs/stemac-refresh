@@ -111,12 +111,3 @@ body { margin: 0; background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .proto-burger span, .proto-header, .proto-header__row, .proto-header__logo img, .proto-sub, .proto-nav__toggle svg { transition: none; } }
 
-/* Representação do botão do chat Octadesk (só no protótipo) */
-.proto-octa {
-  position: fixed; right: 24px; bottom: 24px; z-index: 999;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-  background: #021d49; color: #fff; box-shadow: 0 10px 30px rgba(2, 29, 73, .35);
-}
-.proto-octa svg { width: 28px; height: 28px; }
-.proto-octa:focus-visible { outline: 2px solid #5b9bff; outline-offset: 3px; }
