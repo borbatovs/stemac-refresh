@@ -88,8 +88,8 @@ A home nova já usa os dados da apresentação institucional. As páginas intern
 | Solução remota | 51% | +60% dos incidentes, sem custo |
 | Peças | +8 mil itens | 25 mil SKUs, +130 mil itens, envio a capitais em 24h |
 | Fábrica | 62.000 m²; 1.500/mês (Estrutura) | 65 mil m²; +1 mil/mês |
-| Data centers (DCP) | 2.250 a 6.250 kVA | 1.250 a 5.625 kVA |
-| Gás | 80 a 1.400 kVA; motores identificados como Weichai | 75 a 1.400 kVA; marca Baudouin (do grupo Weichai), como na apresentação |
+| Data centers (DCP) | 2.250 a 6.250 kVA | O site está certo: manter 2.250 a 6.250 kVA (dado confirmado depois da apresentação, que cita 1.250 a 5.625 kVA) |
+| Gás | Motores identificados como Weichai | Marca Baudouin (do grupo Weichai), como na apresentação. A potência segue 80 a 1.400 kVA (dado confirmado depois da apresentação, que cita 75 kVA) |
 | BESS | 2 a 8 baterias | 1 a 8 baterias de 10 kWh |
 | Nome do produto | "Powerbox, o BESS da STEMAC by WEG" | BESS STEMAC (página, menu e title; a URL `POWERBOX.aspx` fica) |
 | Visão institucional | "…até o ano de 2025" | Prazo vencido: reescrever |

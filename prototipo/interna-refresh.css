@@ -20,6 +20,12 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-page-hero__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
 .hr-page-hero__media img { margin: 0 auto; max-height: 420px; width: auto; mix-blend-mode: multiply; }   /* fotos de produto com fundo branco */
 
+/* ---------- Faixa de foto: composição visual logo abaixo do hero ----------
+   Largura total da tela e altura controlada: a foto recorta o ambiente de operação, não ilustra o produto. */
+.hr-section.hr-photoband { position: relative; padding: 0; height: clamp(280px, 26vw, 440px); overflow: hidden; background: var(--hr-navy); }
+.hr-section.hr-photoband::after { content: ""; position: absolute; inset: 0; background: var(--hr-navy); opacity: .6; pointer-events: none; }   /* overlay no azul-marinho do projeto */
+.hr-section.hr-photoband img { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: center 20%; }
+
 /* Breadcrumb com o caminho real da página */
 .hr-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--hr-muted); }
 .hr-breadcrumb li + li::before { content: "/"; margin-right: 8px; color: #b8bec9; }
@@ -151,6 +157,7 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 }
 @media (max-width: 767px) {
   .hr-section.hr-page-hero { padding: 140px 0 56px; }
+  .hr-section.hr-photoband { height: 220px; }
   .hr-keyfacts { grid-template-columns: 1fr 1fr; }
   .hr-keyfacts div, .hr-keyfacts div + div { padding: 16px 16px 0 0; border-left: 0; }
   .hr-keyfacts div:last-child { grid-column: 1 / -1; }

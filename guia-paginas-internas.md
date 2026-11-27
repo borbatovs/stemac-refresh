@@ -11,12 +11,14 @@ Os dados seguem a apresentação institucional, que é a fonte de verdade do pro
 Referência: [prototipo/GruposGeradoresGas.html](prototipo/GruposGeradoresGas.html), a primeira página interna prototipada.
 
 - **CSS:** `home-refresh.css` (tokens e componentes compartilhados) + `interna-refresh.css` (componentes das internas), nesta ordem. Header e rodapé chegam pela master page.
-- **Componentes:** hero interno claro com breadcrumb real, H1, números-chave e botões; âncoras (para páginas longas ou que reúnem conteúdos); diferenciais em lista com régua; lista numerada; tabela técnica em HTML com rolagem lateral no celular; downloads; cases; FAQ; "Veja também".
+- **Componentes:** hero interno claro com breadcrumb real, H1, números-chave e botões; faixa de foto (`hr-photoband`, só nas páginas de produto, logo abaixo do hero); âncoras (para páginas longas ou que reúnem conteúdos); diferenciais em lista com régua; lista numerada; tabela técnica em HTML com rolagem lateral no celular; downloads; cases; FAQ; "Veja também".
 - **Rodapé:** nas internas, a faixa "Solicite gratuitamente seu estudo de viabilidade" fica ativa.
 - **No protótipo:** header e rodapé ficam em `prototipo/_partes/`; depois de editá-los, rodar `python3 sincronizar.py` na pasta `prototipo/` para aplicar em todas as páginas. Cada página nova também entra no mapa `PAGINAS` do `proto.js`, para a navegação local funcionar.
 - **Tabelas técnicas (padrão de alinhamento):** primeira coluna (identificação da linha, ex.: Modelo) à esquerda; **todas as demais colunas, números e textos, centralizadas** (título e valor); títulos de grupo (ex.: Standby, Prime, COP) centralizados sobre o bloco; espaçamento igual dos dois lados (12 px) em todas as células, sem exceções por coluna. Notas como "*" ficam fora do alinhamento (`<span class="hr-spec__ref">*</span>`). Variante zebrada: `hr-spec--zebra`, começando pela linha mais escura.
+- **Faixa de foto (páginas de produto):** composição visual, não ilustração do produto. Ocupa a largura total da tela, com altura controlada (de 280 a 440 px no desktop, 220 px no celular) e a foto em `object-fit: cover`; o enquadramento se ajusta em `object-position`. Overlay no azul-marinho do projeto (`--hr-navy`, 60% de opacidade). Usar foto real do ambiente de operação, com pelo menos 2.400 px de largura, em WebP. Nada de banco de imagens nem render. Na página de gás, a foto é **provisória** (geradores na fábrica).
+- [ ] Fotos reais em operação para cada página de produto: diesel, Minigen PRO, gás, data centers, BESS STEMAC e painéis (marketing).
 - **Regras:** nada de conteúdo em imagem (tabelas, diferenciais e indicadores sempre em HTML); `<title>` próprio no padrão "Nome da página | STEMAC"; texto alternativo descritivo em toda imagem.
-- **Pendências da página de gás:** a tabela técnica usa os dados do site atual (7 modelos, de 80 a 1.400 kVA, 60 Hz), com o motor identificado como Baudouin, marca de motores do grupo Weichai. Falta o catálogo em PDF e confirmar o modelo de 75 kVA citado na apresentação, porque a tabela começa em 80 kVA (engenharia); confirmar os recursos de controle do motor para a linha Baudouin; autorização para citar TBG, Centro Empresarial Nações Unidas e ULBRA.
+- **Pendências da página de gás:** a tabela técnica usa os dados do site atual (7 modelos, de 80 a 1.400 kVA, 60 Hz), com o motor identificado como Baudouin, marca de motores do grupo Weichai. A faixa de potência é **80 a 1.400 kVA** (dado atualizado depois da apresentação, que cita 75 kVA). Falta o catálogo em PDF; confirmar os recursos de controle do motor para a linha Baudouin; autorização para citar TBG, Centro Empresarial Nações Unidas e ULBRA.
 
 **Regra para todas as páginas:** usar a mesma formulação dos números. Rede de atendimento: **"+52 pontos de atendimento e 213 parceiros credenciados"**, não "52 operações em 24 estados", porque a apresentação não cita a quantidade de estados.
 
@@ -53,7 +55,6 @@ Os indicadores estão num **infográfico em imagem**. Recriar em HTML (texto rea
 
 | Hoje | Novo |
 |---|---|
-| 80 a 1.400 kVA | 75 a 1.400 kVA |
 | Motores identificados como "Weichai" | "Baudouin", a marca de motores do grupo Weichai, como na apresentação |
 
 - **Diferenciais:** o site lista recursos do motor (ignição eletrônica, mistura ar/combustível, sensor de detonação, controle do turbo); a apresentação lista aplicações (geração elétrica, geração térmica e cogeração). As duas listas se completam: usar as **aplicações** como destaque e manter os recursos do motor como detalhe técnico.
@@ -62,10 +63,7 @@ Os indicadores estão num **infográfico em imagem**. Recriar em HTML (texto rea
 ## Data centers
 [geradores-data-centers.aspx](https://www.stemac.com.br/geradores-data-centers.aspx)
 
-| Hoje | Novo |
-|---|---|
-| 2.250 a 6.250 kVA | 1.250 a 5.625 kVA |
-
+- **Potência:** manter **2.250 a 6.250 kVA**, como no site atual (dado atualizado depois da apresentação, que cita 1.250 a 5.625 kVA).
 - **Diferenciais:** o site fala de serviço (projeto sob medida, comissionamento, pós-venda nacional); a apresentação fala do produto (motores Baudouin, carenagem acústica de alta resistência, pintura para ambientes agressivos, confiabilidade contínua, versões abertas e silenciadas, silenciosos hospitalares). Usar os **diferenciais de produto** como lista principal e resumir os de serviço em uma frase.
 - [ ] Comercial: validar a lista final de diferenciais.
 
