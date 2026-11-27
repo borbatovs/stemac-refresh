@@ -48,12 +48,27 @@
   /* URL de produção → arquivo do protótipo. Acrescentar cada página interna
      aqui à medida que ela for prototipada. */
   var PAGINAS = {
-    'default.aspx': 'index.html',
-    'gruposgeradoresgas.aspx': 'GruposGeradoresGas.html'
+    'grupos-geradores-a-diesel.aspx': 'grupos-geradores-a-diesel.html',
+    'minigen-pro.aspx': 'minigen-pro.html',
+    'grupos-geradores-a-gas.aspx': 'grupos-geradores-a-gas.html',
+    'geradores-data-centers.aspx': 'geradores-data-centers.html',
+    'bess-stemac.aspx': 'bess-stemac.html',
+    'paineis-e-monitoramento.aspx': 'paineis-e-monitoramento.html',
+    'servicos-e-pecas.aspx': 'servicos-e-pecas.html',
+    'aplicacoes-e-referencias.aspx': 'aplicacoes-e-referencias.html',
+    'exportacao.aspx': 'exportacao.html',
+    'quem-somos.aspx': 'quem-somos.html',
+    'governanca-e-sustentabilidade.aspx': 'governanca-e-sustentabilidade.html',
+    'contato.aspx': 'contato.html',
+    'area-do-cliente.aspx': 'area-do-cliente.html',
+    'politica-de-privacidade.aspx': 'politica-de-privacidade.html'
   };
   function rewrite() {
     document.querySelectorAll('a[href]').forEach(function (a) {
-      var m = a.getAttribute('href').match(/^([^#?:]+\.aspx)(#.*)?$/i);
+      var href = a.getAttribute('href');
+      var raiz = href.match(/^\/(#.*)?$/);   /* home na raiz do site ("/") */
+      if (raiz) { a.setAttribute('href', 'index.html' + (raiz[1] || '')); return; }
+      var m = href.match(/^([^#?:]+\.aspx)(#.*)?$/i);
       if (!m) return;
       var alvo = PAGINAS[m[1].toLowerCase()];
       if (alvo) a.setAttribute('href', alvo + (m[2] || ''));

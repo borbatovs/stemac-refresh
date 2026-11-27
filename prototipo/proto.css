@@ -111,3 +111,12 @@ body { margin: 0; background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .proto-burger span, .proto-header, .proto-header__row, .proto-header__logo img, .proto-sub, .proto-nav__toggle svg { transition: none; } }
 
+
+/* Selo "a validar" (só no protótipo): marca seções que dependem de validação do comercial ou do marketing.
+   Em produção, a seção entra sem o selo (ou sai, se for vetada). */
+.proto-validar {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 6px 12px;
+  border: 1px dashed #b45309; border-radius: 999px; background: #fffbeb;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #92400e;
+}
+.proto-validar::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #d97706; }

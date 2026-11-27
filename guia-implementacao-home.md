@@ -49,14 +49,15 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
    - **Menu com a nova arquitetura** (ver [arquitetura-do-site.md](arquitetura-do-site.md)), usando os dropdowns do tema:
      - **Produtos** (submenu em 2 colunas, cada item com uma linha de apoio): Grupos geradores a diesel · Minigen PRO · Grupos geradores a gás · Data centers · BESS STEMAC · Painéis e monitoramento.
      - **Serviços e peças** · **Aplicações e referências** · **Exportação** (links diretos).
-     - **A STEMAC** (submenu): Quem somos · Fábrica e estrutura (`institucional.aspx#fabrica`) · Qualidade e certificações (`institucional.aspx#qualidade`) · Governança e sustentabilidade · Trabalhe conosco (nova aba).
+     - **A STEMAC** (submenu): Quem somos · Fábrica e estrutura (`quem-somos.aspx#fabrica`) · Qualidade e certificações (`quem-somos.aspx#qualidade`) · Governança e sustentabilidade · Trabalhe conosco (nova aba).
      - **Contato** (link direto).
      - Submenus abrem com clique ou toque e com hover no desktop; Esc e clique fora fecham. No celular, viram grupos expansíveis dentro do menu.
    - Remover do menu principal o item "Blog" e o item "Loja" oculto (`display: none`, com `javascript:;`) e os links "Peças compre online" e "Área do cliente" da barra superior atual.
    - Trocar `images/logo-stemac.png` por `images/home/logo-stemac-azul.svg` (196 px de largura; 168 px com o header compacto; 152 px no celular). O selo de 75 anos fica só no rodapé (`logo-stemac-75-branco.svg`).
    - Correções: `tel:+08007893800` → `tel:08007893800`; `height"30"` → `height="30"`; link da loja em `https://`.
+   - **URLs:** os links internos usam as URLs novas (minúsculas, com hífen; ver [arquitetura-do-site.md](arquitetura-do-site.md)), e os links para a home apontam para `/`, não para `Default.aspx`.
 3. **Rodapé**
-   - **Ordem de publicação:** o menu e o rodapé novos apontam para a arquitetura nova (ex.: `institucional.aspx#fabrica`, `contato.aspx#unidades`, `politica-de-privacidade.aspx`). Publicar junto com os redirecionamentos 301 da Frente 2. Se a Frente 1 for ao ar antes, usar temporariamente as URLs atuais nesses links.
+   - **Ordem de publicação:** o menu e o rodapé novos apontam para a arquitetura nova (ex.: `quem-somos.aspx#fabrica`, `contato.aspx#unidades`, `politica-de-privacidade.aspx`). Publicar junto com os redirecionamentos 301 da Frente 2. Se a Frente 1 for ao ar antes, usar temporariamente as URLs atuais nesses links.
    - Substituir o `<footer class="c-layout-footer">` pelo bloco entre `INÍCIO DO RODAPÉ` e `FIM DO RODAPÉ`. Quando o período de 75 anos terminar, trocar o logo do rodapé pela versão sem selo.
    - Trocar o ano fixo por `<%= DateTime.Now.Year %>`.
    - A faixa "Solicite gratuitamente seu estudo de viabilidade" está comentada no HTML. Exibir só nas páginas internas, porque a home já tem o formulário.

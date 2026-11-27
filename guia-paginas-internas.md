@@ -8,17 +8,43 @@ Os dados seguem a apresentação institucional, que é a fonte de verdade do pro
 
 ## Template das páginas internas
 
-Referência: [prototipo/GruposGeradoresGas.html](prototipo/GruposGeradoresGas.html), a primeira página interna prototipada.
+Referência: [prototipo/grupos-geradores-a-gas.html](prototipo/grupos-geradores-a-gas.html), a primeira página interna prototipada.
 
 - **CSS:** `home-refresh.css` (tokens e componentes compartilhados) + `interna-refresh.css` (componentes das internas), nesta ordem. Header e rodapé chegam pela master page.
 - **Componentes:** hero interno claro com breadcrumb real, H1, números-chave e botões; faixa de foto (`hr-photoband`, só nas páginas de produto, logo abaixo do hero); âncoras (para páginas longas ou que reúnem conteúdos); diferenciais em lista com régua; lista numerada; tabela técnica em HTML com rolagem lateral no celular; downloads; cases; FAQ; "Veja também".
+- **Componentes do Lote 1:** abas (`hr-tabs`, para 60/50 Hz); barra do catálogo com filtros por potência e motor (`hr-catalog`); faixas por fabricante ou linha (`hr-families`); versões do produto com imagem (`hr-versions`); bloco texto + imagem para subprodutos e seções de páginas fundidas (`hr-split`); lista com traço vermelho (`hr-bullets`).
+- **JS:** `interna-refresh.js` (puro, sem dependências) cuida das abas, com teclado (setas, Home e End), e dos filtros do catálogo. Carregar só nas páginas que usam abas ou catálogo. Sem JS, todas as abas aparecem abertas e a tabela inteira fica visível.
 - **Rodapé:** nas internas, a faixa "Solicite gratuitamente seu estudo de viabilidade" fica ativa.
-- **No protótipo:** header e rodapé ficam em `prototipo/_partes/`; depois de editá-los, rodar `python3 sincronizar.py` na pasta `prototipo/` para aplicar em todas as páginas. Cada página nova também entra no mapa `PAGINAS` do `proto.js`, para a navegação local funcionar.
+- **No protótipo:** header e rodapé ficam em `prototipo/_partes/`; depois de editá-los, rodar `python3 sincronizar.py` na pasta `prototipo/` para aplicar em todas as páginas. As 15 páginas da nova arquitetura já estão no mapa `PAGINAS` do `proto.js`, para a navegação local funcionar. O selo tracejado "A validar" (`.proto-validar`, em `proto.css`) marca as seções que dependem de validação; ele existe só no protótipo.
 - **Tabelas técnicas (padrão de alinhamento):** primeira coluna (identificação da linha, ex.: Modelo) à esquerda; **todas as demais colunas, números e textos, centralizadas** (título e valor); títulos de grupo (ex.: Standby, Prime, COP) centralizados sobre o bloco; espaçamento igual dos dois lados (12 px) em todas as células, sem exceções por coluna. Notas como "*" ficam fora do alinhamento (`<span class="hr-spec__ref">*</span>`). Variante zebrada: `hr-spec--zebra`, começando pela linha mais escura.
 - **Faixa de foto (páginas de produto):** composição visual, não ilustração do produto. Ocupa a largura total da tela, com altura controlada (de 280 a 440 px no desktop, 220 px no celular) e a foto em `object-fit: cover`; o enquadramento se ajusta em `object-position`. Overlay preto puro (`#000`, 60% de opacidade). Usar foto real do ambiente de operação, com pelo menos 2.400 px de largura, em WebP. Nada de banco de imagens nem render. Na página de gás, a foto é **provisória** (geradores na fábrica).
 - [ ] Fotos reais em operação para cada página de produto: diesel, Minigen PRO, gás, data centers, BESS STEMAC e painéis (marketing).
 - **Regras:** nada de conteúdo em imagem (tabelas, diferenciais e indicadores sempre em HTML); `<title>` próprio no padrão "STEMAC Sua solução em energia - Nome da página" (lista em "Todas as páginas internas"); texto alternativo descritivo em toda imagem.
 - **Pendências da página de gás:** a tabela técnica usa os dados do site atual (7 modelos, de 80 a 1.400 kVA, 60 Hz), com o motor identificado como Baudouin, marca de motores do grupo Weichai. A faixa de potência é **80 a 1.400 kVA** (dado atualizado depois da apresentação, que cita 75 kVA). Falta o catálogo em PDF; confirmar os recursos de controle do motor para a linha Baudouin; autorização para citar TBG, Centro Empresarial Nações Unidas e ULBRA.
+
+## Protótipo das páginas internas
+
+As páginas seguem a nova arquitetura (15 páginas) e estão sendo prototipadas em 3 lotes. Cada arquivo do protótipo tem o nome da URL nova de produção (`grupos-geradores-a-diesel.html` → `grupos-geradores-a-diesel.aspx`). As URLs seguem as boas práticas (minúsculas, hífen e nome que descreve a página); as que mudam recebem 301 da URL antiga, conforme [arquitetura-do-site.md](arquitetura-do-site.md). As seções que recebem os redirecionamentos 301 têm a âncora indicada em [arquitetura-do-site.md](arquitetura-do-site.md).
+
+| Lote | Página | Arquivo | Situação |
+|---|---|---|---|
+| — | Grupos geradores a gás | `grupos-geradores-a-gas.html` | Pronta (template) |
+| 1 | Grupos geradores a diesel | `grupos-geradores-a-diesel.html` | Pronta |
+| 1 | Minigen PRO | `minigen-pro.html` | Pronta |
+| 1 | Data centers | `geradores-data-centers.html` | Pronta |
+| 1 | BESS STEMAC | `bess-stemac.html` | Pronta |
+| 1 | Painéis e monitoramento | `paineis-e-monitoramento.html` | Pronta |
+| 2 | Serviços e peças, Aplicações e referências, Exportação, Quem somos, Governança e sustentabilidade | | A fazer |
+| 3 | Contato e unidades, Área do cliente, Política de privacidade | | A fazer |
+
+**Lote 1 · o que mudou e o que falta**
+- **Diesel:** o catálogo usa os mesmos 82 modelos do catálogo atual (65 em 60 Hz e 17 em 50 Hz), agora numa tabela HTML com abas de frequência e filtros por potência e motor. As fichas em PDF continuam com os mesmos links; os modelos sem ficha têm o botão "Consultar" no WhatsApp, como hoje. As faixas por fabricante vêm da apresentação (p. 17). A seção `#duogen` está marcada como **a validar**.
+- **Minigen PRO:** a página reúne o Minigen PRO e o PRO Garden. A apresentação (p. 18) mostra a Garden como uma das três versões (aberta, carenada silenciada e Garden), por isso ela não tem selo. A tabela técnica (dimensões das versões aberta e carenada) também vem da apresentação.
+- **Data centers:** os diferenciais de produto são a lista principal, e os de serviço viraram uma frase. A tabela é a do site atual (13 modelos, 2.250 a 6.250 kVA). A seção `#ups` (UPS rotativa) está marcada como **a validar**; a apresentação cita um case com UPS rotativa (Morumbi Shopping).
+- **BESS STEMAC:** diferenciais, "como funciona" e tabela agora em HTML. A tabela está marcada como **a validar com a engenharia**: as potências e tensões vêm da tabela atual, feita para baterias de 11,5 kWh, e a coluna "Marca" (WEG) saiu. O material comercial em PDF aguarda a versão "BESS STEMAC".
+- **Painéis e monitoramento:** reúne Painéis de controle e força e Supervisão remota (`#monitoramento`, **a validar**). A isolação da média tensão segue a apresentação (**até 36 kV**); o site atual diz 24 kV.
+  - [ ] Engenharia: confirmar a classe de isolação da média tensão.
+- **Fotos provisórias nas faixas:** diesel e data centers usam fotos da apresentação; Minigen PRO, BESS e painéis usam imagens da home. Todas estão marcadas no HTML.
 
 **Regra para todas as páginas:** usar a mesma formulação dos números. Rede de atendimento: **"+52 pontos de atendimento e 213 parceiros credenciados"**, não "52 operações em 24 estados", porque a apresentação não cita a quantidade de estados.
 
@@ -79,7 +105,7 @@ Os indicadores estão num **infográfico em imagem**. Recriar em HTML (texto rea
 - Os diferenciais (`images/powerbox-icones.jpg`) e a tabela técnica (`images/powerbox-tabela.png`) são **imagens**. Recriar os dois em HTML: diferenciais com ícones Phosphor e texto, e a tabela como `<table>` (potência, tensão, baterias de 10 kWh e marca).
 - As 3 imagens da página usam `alt="Duogen"` e `title="Duogen"`. Corrigir: texto alternativo descritivo nas imagens que ficarem e `title` removido.
 - O material para download ainda é `SGG_Material comercial_Powerbox_V04.pdf`. Pedir ao marketing a versão "BESS STEMAC" e trocar o botão-imagem por um link de texto.
-- A URL `POWERBOX.aspx` continua. Se mudar, criar redirecionamento 301.
+- A URL passa a ser `bess-stemac.aspx`, com redirecionamento 301 de `POWERBOX.aspx`.
 
 ## Demais produtos
 [minigen.aspx](https://www.stemac.com.br/minigen.aspx) · [minigen-pro.aspx](https://www.stemac.com.br/minigen-pro.aspx) · [minigen-pro-garden.aspx](https://www.stemac.com.br/minigen-pro-garden.aspx) · [duogen.aspx](https://www.stemac.com.br/duogen.aspx) · [GrupoGeradorDuoSoldaEnergia.aspx](https://www.stemac.com.br/GrupoGeradorDuoSoldaEnergia.aspx) · [paineis-de-controle-e-forca.aspx](https://www.stemac.com.br/paineis-de-controle-e-forca.aspx) · [supervisao-remota.aspx](https://www.stemac.com.br/supervisao-remota.aspx) · [ups-rotativa.aspx](https://www.stemac.com.br/ups-rotativa.aspx)
@@ -137,21 +163,21 @@ Os indicadores estão num **infográfico em imagem**. Recriar em HTML (texto rea
 - Breadcrumb "NOVO SITE > HOME > EXPORTAÇÃO": está no HTML de 23 páginas internas (invisível no banner azul). Corrigir no template, com o caminho real de cada página.
 - `<title>` único por página. Hoje 23 das 24 páginas internas usam "STEMAC GRUPOS GERADORES". Padrão: prefixo "STEMAC Sua solução em energia", hífen e o nome da página. A home usa só o prefixo.
 
-  | Página | `<title>` |
-  |---|---|
-  | Home | STEMAC Sua solução em energia |
-  | Grupos geradores a diesel | STEMAC Sua solução em energia - Grupos geradores diesel |
-  | Minigen PRO | STEMAC Sua solução em energia - Minigen PRO |
-  | Grupos geradores a gás | STEMAC Sua solução em energia - Grupos geradores a gás |
-  | Data centers | STEMAC Sua solução em energia - Data centers |
-  | BESS STEMAC | STEMAC Sua solução em energia - BESS STEMAC |
-  | Painéis e monitoramento | STEMAC Sua solução em energia - Painéis e monitoramento |
-  | Serviços e peças | STEMAC Sua solução em energia - Serviços e peças |
-  | Aplicações e referências | STEMAC Sua solução em energia - Aplicações e referências |
-  | Exportação | STEMAC Sua solução em energia - Exportação |
-  | Quem somos | STEMAC Sua solução em energia - Quem somos |
-  | Governança e sustentabilidade | STEMAC Sua solução em energia - Governança e sustentabilidade |
-  | Contato e unidades | STEMAC Sua solução em energia - Contato e unidades |
-  | Área do cliente | STEMAC Sua solução em energia - Área do cliente |
-  | Política de privacidade | STEMAC Sua solução em energia - Política de privacidade |
+  | Página | URL | `<title>` |
+  |---|---|---|
+  | Home | `/` | STEMAC Sua solução em energia |
+  | Grupos geradores a diesel | `grupos-geradores-a-diesel.aspx` | STEMAC Sua solução em energia - Grupos geradores diesel |
+  | Minigen PRO | `minigen-pro.aspx` | STEMAC Sua solução em energia - Minigen PRO |
+  | Grupos geradores a gás | `grupos-geradores-a-gas.aspx` | STEMAC Sua solução em energia - Grupos geradores a gás |
+  | Data centers | `geradores-data-centers.aspx` | STEMAC Sua solução em energia - Data centers |
+  | BESS STEMAC | `bess-stemac.aspx` | STEMAC Sua solução em energia - BESS STEMAC |
+  | Painéis e monitoramento | `paineis-e-monitoramento.aspx` | STEMAC Sua solução em energia - Painéis e monitoramento |
+  | Serviços e peças | `servicos-e-pecas.aspx` | STEMAC Sua solução em energia - Serviços e peças |
+  | Aplicações e referências | `aplicacoes-e-referencias.aspx` | STEMAC Sua solução em energia - Aplicações e referências |
+  | Exportação | `exportacao.aspx` | STEMAC Sua solução em energia - Exportação |
+  | Quem somos | `quem-somos.aspx` | STEMAC Sua solução em energia - Quem somos |
+  | Governança e sustentabilidade | `governanca-e-sustentabilidade.aspx` | STEMAC Sua solução em energia - Governança e sustentabilidade |
+  | Contato e unidades | `contato.aspx` | STEMAC Sua solução em energia - Contato e unidades |
+  | Área do cliente | `area-do-cliente.aspx` | STEMAC Sua solução em energia - Área do cliente |
+  | Política de privacidade | `politica-de-privacidade.aspx` | STEMAC Sua solução em energia - Política de privacidade |
 - Atributos `title` trocados no menu de produtos (Minigen PRO, Powerbox, Data Centers).

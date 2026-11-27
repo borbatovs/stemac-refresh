@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STEMAC Sua solução em energia - Grupos geradores diesel</title>
+  <meta name="description" content="Grupos geradores a diesel STEMAC de 25 a 6.250 kVA, com motores Baudouin, Volvo Penta, Perkins, Scania e FPT, em versões abertas e carenadas. Catálogo com fichas técnicas.">
+
+  <!-- Mesmo ambiente de produção: Bootstrap 3.3.7 + Montserrat.
+       Em produção, acrescentar o peso 500 na URL do Google Fonts que já existe. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800&display=swap">
+
+  <!-- NOVO: componentes compartilhados (tokens, seções, botões, FAQ) + componentes das páginas internas -->
+  <link rel="stylesheet" href="home-refresh.css">
+  <link rel="stylesheet" href="interna-refresh.css">
+  <!-- NOVO: CSS da barra superior do header, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="header-refresh.css">
+  <!-- NOVO: CSS do rodapé, carregado em TODAS as páginas (master page) -->
+  <link rel="stylesheet" href="footer-refresh.css">
+
+  <!-- Apenas para o protótipo: representação do header atual -->
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+
+  <!-- HEADER — representação simplificada do header atual, com as mudanças do refresh
+       (barra superior, header fixo, menu hambúrguer). Ver seção 3 do guia de implementação. -->
+  <header class="proto-header" data-proto-header data-hr-header>
+    <!-- NOVO: barra superior (acessos rápidos). Vai no topo do header da master page,
+         em todas as páginas. Estilos em header-refresh.css. Ícones: Phosphor (SVG inline). -->
+    <div class="hr-topbar">
+      <div class="container">
+        <!-- Aviso em rolagem infinita (CSS). O 2º grupo é cópia para o loop e fica oculto
+             para leitores de tela. Pausa ao passar o mouse, ao focar e no botão (WCAG 2.2.2).
+             Para trocar o aviso, editar os <li> dos DOIS grupos; no grupo-cópia,
+             os links levam tabindex="-1" para não receberem foco. -->
+        <div class="hr-ticker" data-hr-ticker role="region" aria-label="Aviso">
+          <button type="button" class="hr-ticker__toggle" data-hr-ticker-toggle aria-label="Pausar aviso em movimento">
+            <svg class="hr-ticker__icon-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
+            <svg class="hr-ticker__icon-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+          </button>
+          <div class="hr-ticker__viewport">
+            <div class="hr-ticker__track">
+              <ul class="hr-ticker__group">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx">formulário de contato</a>.</li>
+              </ul>
+              <ul class="hr-ticker__group" aria-hidden="true">
+              <li><strong>Aviso:</strong>&nbsp;a instabilidade nos serviços da Microsoft afetou nossos sistemas internos, como o e-mail, e pode atrasar o retorno ao seu contato.</li>
+              <li>Se você não recebeu resposta, ligue para&nbsp;<a href="tel:08007893800" tabindex="-1">0800 789 3800</a>&nbsp;ou use o&nbsp;<a href="contato.aspx" tabindex="-1">formulário de contato</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul class="hr-topbar__links">
+          <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg><span>Loja online</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="area-do-cliente.aspx"><svg class="hr-topbar__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Área do cliente</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container proto-header__row">
+      <a class="proto-header__logo" href="/"><img src="images/home/logo-stemac-azul.svg" width="196" height="41" alt="STEMAC, sua solução em energia, página inicial"></a>
+      <button class="proto-burger" type="button" aria-expanded="false" aria-controls="proto-nav" aria-label="Abrir menu" data-proto-burger>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="proto-nav" id="proto-nav" aria-label="Menu principal">
+        <ul class="proto-nav__list">
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-produtos">Produtos <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--wide" id="proto-sub-produtos">
+              <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx"><strong>Grupos geradores a diesel</strong><span>25 a 6.250 kVA</span></a></li>
+              <li><a href="minigen-pro.aspx"><strong>Minigen PRO</strong><span>25, 32 e 42 kVA, para residências e pequenos negócios</span></a></li>
+              <li><a href="grupos-geradores-a-gas.aspx"><strong>Grupos geradores a gás</strong><span>80 a 1.400 kVA</span></a></li>
+              <li><a href="geradores-data-centers.aspx"><strong>Data centers</strong><span>Linha DCP, 2.250 a 6.250 kVA</span></a></li>
+              <li><a href="bess-stemac.aspx"><strong>BESS STEMAC</strong><span>Armazenamento de energia em baterias</span></a></li>
+              <li><a href="paineis-e-monitoramento.aspx"><strong>Painéis e monitoramento</strong><span>Controle, força e supervisão remota</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="exportacao.aspx">Exportação</a></li>
+          <li class="proto-nav__item proto-nav__item--sub">
+            <button type="button" class="proto-nav__toggle" aria-expanded="false" aria-controls="proto-sub-stemac">A STEMAC <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></button>
+            <div class="proto-sub proto-sub--right" id="proto-sub-stemac">
+              <ul>
+              <li><a href="quem-somos.aspx"><strong>Quem somos</strong></a></li>
+              <li><a href="quem-somos.aspx#fabrica"><strong>Fábrica e estrutura</strong></a></li>
+              <li><a href="quem-somos.aspx#qualidade"><strong>Qualidade e certificações</strong></a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx"><strong>Governança e sustentabilidade</strong></a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener"><strong>Trabalhe conosco <svg class="proto-sub__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></strong><span class="sr-only"> (abre em nova aba)</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="proto-nav__item"><a class="proto-nav__link" href="contato.aspx">Contato</a></li>
+        </ul>
+        <a class="proto-nav__util" href="https://loja.stemac.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></svg>Loja online<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="proto-nav__util" href="area-do-cliente.aspx"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg>Área do cliente</a>
+        <a class="proto-nav__cta" href="/#hr-contato">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <!-- NOVO (master page): header compacto ao rolar + pausa do aviso -->
+  <script src="header-refresh.js"></script>
+  <!-- Apenas para o protótipo: menu hambúrguer e navegação entre as páginas do protótipo -->
+  <script src="proto.js"></script>
+
+  <main id="topo">
+
+<!-- =====================================================================
+     INÍCIO DO CONTEÚDO DA PÁGINA — Grupos geradores a diesel (grupos-geradores-a-diesel.aspx)
+     Recebe o 301 de solucoes-em-geradores.aspx (URL antiga), de duogen.aspx (#duogen)
+     e de GrupoGeradorDuoSoldaEnergia.aspx (topo).
+     Catálogo: mesmos dados do catálogo atual (Angular inline), agora em tabela HTML;
+     abas 60/50 Hz e filtro por motor em interna-refresh.js.
+     ===================================================================== -->
+
+    <!-- HERO INTERNO -->
+    <section class="hr-section hr-page-hero" aria-labelledby="hr-page-title">
+      <div class="container">
+        <div>
+          <nav class="hr-breadcrumb" aria-label="Você está em">
+            <ol>
+              <li><a href="/">Início</a></li>
+              <li>Produtos</li>
+              <li><span aria-current="page">Grupos geradores a diesel</span></li>
+            </ol>
+          </nav>
+          <h1 class="hr-display" id="hr-page-title">Grupos geradores a diesel</h1>
+          <p class="hr-lead">Alta disponibilidade de energia em aplicações críticas, industriais, comerciais e de infraestrutura, em emergência, no horário de ponta ou em operação contínua.</p>
+          <dl class="hr-keyfacts">
+            <div><dt>Potência</dt><dd>25 a 6.250 kVA</dd></div>
+            <div><dt>Motores</dt><dd>5 fabricantes</dd></div>
+            <div><dt>Versões</dt><dd>Abertas e carenadas</dd></div>
+          </dl>
+          <div class="hr-page-hero__actions">
+            <a class="hr-btn hr-btn--primary" href="contato.aspx">Solicitar orçamento <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+            <a class="hr-btn hr-btn--outline" href="#catalogo">Ver catálogo</a>
+          </div>
+        </div>
+        <div class="hr-page-hero__media">
+          <img src="images/home/gerador-diesel.webp" width="700" height="453" alt="Grupo gerador a diesel STEMAC em versão aberta, com motor Baudouin">
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA DE FOTO — FOTO PROVISÓRIA (apresentação institucional): trocar por uma foto real
+         de um gerador diesel em operação, com pelo menos 2.400 px de largura, e atualizar o alt. -->
+    <div class="hr-section hr-photoband">
+      <img src="images/internas/faixa-diesel.webp" width="1920" height="1080" alt="Dois profissionais conferem dados num tablet dentro de um galpão industrial" loading="lazy">
+    </div>
+
+    <nav class="hr-anchors" aria-label="Nesta página" data-hr-anchors>
+      <div class="container">
+        <ol>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#motores">Motores</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#duogen">Duogen</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- DIFERENCIAIS (apresentação institucional, p. 16) -->
+    <section class="hr-section" id="diferenciais" aria-labelledby="hr-dif-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-dif-title">Energia para emergência, ponta ou operação contínua.</h2></div>
+          <div class="hr-head__aside"><p>Do comércio à indústria pesada, cada grupo gerador é configurado para o regime de operação e para o nível de ruído que o local exige.</p></div>
+        </div>
+        <ul class="hr-features">
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,104H227.31L192,68.69A15.86,15.86,0,0,0,180.69,64H140V40h24a8,8,0,0,0,0-16H100a8,8,0,0,0,0,16h24V64H64A16,16,0,0,0,48,80v52H24V108a8,8,0,0,0-16,0v64a8,8,0,0,0,16,0V148H48v20.69A15.86,15.86,0,0,0,52.69,180L92,219.31A15.86,15.86,0,0,0,103.31,224h77.38A15.86,15.86,0,0,0,192,219.31L227.31,184H240a16,16,0,0,0,16-16V120A16,16,0,0,0,240,104Zm0,64H224a8,8,0,0,0-5.66,2.34L180.69,208H103.31L64,168.69V80H180.69l37.65,37.66A8,8,0,0,0,224,120h16Z"/></svg><h3>Motores de alta performance</h3><p>Baudouin, Volvo Penta, Perkins, Scania e FPT, escolhidos conforme a potência e a aplicação.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg><h3>Operação singela ou em paralelo</h3><p>Uma unidade só ou várias em paralelo, para somar potência ou manter reserva.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M152,96H104a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V104A8,8,0,0,0,152,96Zm-8,48H112V112h32Zm88,0H216V112h16a8,8,0,0,0,0-16H216V56a16,16,0,0,0-16-16H160V24a8,8,0,0,0-16,0V40H112V24a8,8,0,0,0-16,0V40H56A16,16,0,0,0,40,56V96H24a8,8,0,0,0,0,16H40v32H24a8,8,0,0,0,0,16H40v40a16,16,0,0,0,16,16H96v16a8,8,0,0,0,16,0V216h32v16a8,8,0,0,0,16,0V216h40a16,16,0,0,0,16-16V160h16a8,8,0,0,0,0-16Zm-32,56H56V56H200v95.87s0,.09,0,.13,0,.09,0,.13V200Z"/></svg><h3>Controle microprocessado</h3><p>Comando, supervisão e proteção do grupo gerador num só controlador.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M136,120v96a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm64,72a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V200A8,8,0,0,0,200,192Zm24-32H208V40a8,8,0,0,0-16,0V160H176a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16ZM56,160a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V168A8,8,0,0,0,56,160Zm24-32H64V40a8,8,0,0,0-16,0v88H32a8,8,0,0,0,0,16H80a8,8,0,0,0,0-16Zm72-48H136V40a8,8,0,0,0-16,0V80H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z"/></svg><h3>Operação automática ou manual</h3><p>Partida automática na falta de energia ou acionamento pelo operador.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L73.55,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V175.09l42.08,46.29a8,8,0,1,0,11.84-10.76ZM32,96H72v64H32ZM144,207.64,88,164.09V95.89l56,61.6Zm42-63.77a24,24,0,0,0,0-31.72,8,8,0,1,1,12-10.57,40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.59Zm-80.16-76a8,8,0,0,1,1.4-11.23l39.85-31A8,8,0,0,1,160,32v74.83a8,8,0,0,1-16,0V48.36l-26.94,21A8,8,0,0,1,105.84,67.91ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></svg><h3>Versões abertas e carenadas</h3><p>Abertas para casas de máquinas; carenadas silenciadas ou super silenciadas para áreas externas.</p></li>
+          <li class="hr-feature"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><h3>Três regimes de operação</h3><p>Emergência (standby), horário de ponta e operação contínua (prime).</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MOTORES: faixas por fabricante (apresentação institucional, p. 17) -->
+    <section class="hr-section hr-section--soft" id="motores" aria-labelledby="hr-mot-title">
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-mot-title">Cinco fabricantes de motores.</h2></div>
+          <div class="hr-head__aside"><p>As faixas de potência se complementam. Nossa engenharia indica o motor ideal para o seu projeto.</p></div>
+        </div>
+        <dl class="hr-families">
+          <div><dt>Baudouin</dt><dd>25 a 6.250 <small>kVA</small></dd></div>
+          <div><dt>Volvo Penta</dt><dd>500 a 800 <small>kVA</small></dd></div>
+          <div><dt>Perkins</dt><dd>40 a 750 <small>kVA</small></dd></div>
+          <div><dt>Scania</dt><dd>330 a 800 <small>kVA</small></dd></div>
+          <div><dt>FPT</dt><dd>111 a 300 <small>kVA</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO: tabela HTML com abas de frequência e filtro por motor -->
+    <section class="hr-section hr-catalog" id="catalogo" aria-labelledby="hr-cat-title" data-hr-catalog>
+      <div class="container">
+        <div class="hr-head">
+          <div><h2 class="hr-title" id="hr-cat-title">Catálogo de modelos.</h2></div>
+          <div class="hr-head__aside"><p>Escolha a frequência e filtre por potência ou motor. As fichas técnicas trazem dimensões, massa e consumo das versões aberta e carenada.</p></div>
+        </div>
+        <div class="hr-tabs">
+          <div class="hr-catalog__bar">
+            <div class="hr-tabs__list" role="tablist" aria-label="Frequência">
+              <button type="button" class="hr-tabs__tab" role="tab" id="tab-60" aria-controls="cat-60" aria-selected="true">60 Hz</button>
+              <button type="button" class="hr-tabs__tab" role="tab" id="tab-50" aria-controls="cat-50" aria-selected="false">50 Hz</button>
+            </div>
+            <div class="hr-catalog__filters">
+            <label class="hr-filter">Potência
+              <select data-hr-catalog-filter="kva">
+                <option value="">Todas</option>
+                <option value="0-100">Até 100 kVA</option>
+                <option value="101-500">De 101 a 500 kVA</option>
+                <option value="501-1000">De 501 a 1.000 kVA</option>
+                <option value="1001-99999">Acima de 1.000 kVA</option>
+              </select>
+            </label>
+            <label class="hr-filter">Motor
+              <select data-hr-catalog-filter="marca">
+                <option value="">Todos</option>
+                <option value="baudouin">Baudouin</option>
+                <option value="fpt">FPT</option>
+                <option value="perkins">Perkins</option>
+                <option value="scania">Scania</option>
+                <option value="volvo">Volvo Penta</option>
+              </select>
+            </label>
+            </div>
+          </div>
+          <p class="hr-catalog__count" data-hr-catalog-count aria-live="polite"></p>
+          <div id="cat-60" role="tabpanel" aria-labelledby="tab-60" tabindex="0">
+            <div class="hr-spec hr-spec--zebra" role="region" aria-label="Catálogo 60 Hz" tabindex="0">
+              <table>
+                <caption>60 Hz. Potências em kVA. Standby: uso em emergência; Prime: operação contínua com carga variável. Fichas técnicas em PDF, com as versões aberta e carenada.</caption>
+                <thead>
+                  <tr><th scope="col">Standby (kVA)</th><th scope="col">Prime (kVA)</th><th scope="col">Motor</th><th scope="col">Modelo do motor</th><th scope="col">Ficha técnica</th></tr>
+                </thead>
+                <tbody>
+                <tr data-marca="baudouin" data-kva="25"><th scope="row">25</th><td>22</td><td>Baudouin</td><td>4M06G25/6 <small>Minigen PRO</small></td><td><a href="https://www.stemac.com.br/uploads/20250813161119_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813161119_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="32"><th scope="row">32</th><td>29</td><td>Baudouin</td><td>4M06G25/6 <small>Minigen PRO</small></td><td><a href="https://www.stemac.com.br/uploads/20250813161157_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813161157_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="42"><th scope="row">42</th><td>37</td><td>Baudouin</td><td>4M06G33/6 <small>Minigen PRO</small></td><td><a href="https://www.stemac.com.br/uploads/20250813161340_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813161340_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="55"><th scope="row">55</th><td>50</td><td>Baudouin</td><td>4M06G50/6</td><td><a href="https://www.stemac.com.br/uploads/20250813161934_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813161934_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="63"><th scope="row">63</th><td>57</td><td>Baudouin</td><td>4M06G50/6</td><td><a href="https://www.stemac.com.br/uploads/20250813162652_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813162652_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="perkins" data-kva="75"><th scope="row">75</th><td>68</td><td>Perkins</td><td>1103A-33TG2</td><td><a href="https://www.stemac.com.br/uploads/20250813162929_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813162929_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="perkins" data-kva="83"><th scope="row">83</th><td>75</td><td>Perkins</td><td>1104A-44TG1</td><td><a href="https://www.stemac.com.br/uploads/20250709160118_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250709160118_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="85"><th scope="row">85</th><td>78</td><td>Baudouin</td><td>4M10G83/6</td><td><a href="https://www.stemac.com.br/uploads/20260723142100_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260327145344_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="perkins" data-kva="100"><th scope="row">100</th><td>90</td><td>Perkins</td><td>1104A-44TG2</td><td><a href="https://www.stemac.com.br/uploads/20250813164717_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813164718_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="104"><th scope="row">104</th><td>93</td><td>Baudouin</td><td>4M10G83/6</td><td><a href="https://www.stemac.com.br/uploads/20250813165155_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813165155_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="111"><th scope="row">111</th><td>101</td><td>FPT</td><td>NEF45-SM6</td><td><a href="https://www.stemac.com.br/uploads/20250813165514_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813165514_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="125"><th scope="row">125</th><td>112</td><td>Baudouin</td><td>4M10G100/6</td><td><a href="https://www.stemac.com.br/uploads/20250718162103_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260724111325_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="125"><th scope="row">125</th><td>114</td><td>FPT</td><td>NEF45-TM6</td><td><a href="https://www.stemac.com.br/uploads/20250716153234_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250716153234_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="140"><th scope="row">140</th><td>125</td><td>FPT</td><td>NEF45-TM6</td><td><a href="https://www.stemac.com.br/uploads/20250717163634_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717163634_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="150"><th scope="row">150</th><td>141</td><td>Baudouin</td><td>6M11G135/6</td><td><a href="https://www.stemac.com.br/uploads/20261117152156_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20261117152157_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="150"><th scope="row">150</th><td>141</td><td>FPT</td><td>NEF67-TM6</td><td><a href="https://www.stemac.com.br/uploads/20250717165136_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717165136_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="170"><th scope="row">170</th><td>150</td><td>Baudouin</td><td>6M11G135/6</td><td><a href="https://www.stemac.com.br/uploads/20250709164059_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250709164059_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="180"><th scope="row">180</th><td>164</td><td>FPT</td><td>NEF67-TM6</td><td><a href="https://www.stemac.com.br/uploads/20250717165634_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717165634_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="180"><th scope="row">180</th><td>164</td><td>Baudouin</td><td>6M11G160/6</td><td><a href="https://www.stemac.com.br/uploads/20250709164630_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260716112613_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="200"><th scope="row">200</th><td>181</td><td>Baudouin</td><td>6M11G160/6</td><td><a href="https://www.stemac.com.br/uploads/20250709164744_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260526174350_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="220"><th scope="row">220</th><td>200</td><td>FPT</td><td>NEF67-TM6</td><td><a href="https://www.stemac.com.br/uploads/20250717170135_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717170135_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="250"><th scope="row">250</th><td>228</td><td>FPT</td><td>NEF67-TE5</td><td><a href="https://www.stemac.com.br/uploads/20250717170544_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717170544_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="260"><th scope="row">260</th><td>235</td><td>Baudouin</td><td>6M16G200/6</td><td><a href="https://www.stemac.com.br/uploads/20250721154634_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250709165340_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="300"><th scope="row">300</th><td>272</td><td>FPT</td><td>NEF67-TE8W</td><td><a href="https://www.stemac.com.br/uploads/20250717170953_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260727145913_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="315"><th scope="row">315</th><td>284</td><td>Baudouin</td><td>6M16G250/6</td><td><a href="https://www.stemac.com.br/uploads/20250710092149_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250710092149_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="330"><th scope="row">330</th><td>300</td><td>Baudouin</td><td>6M16G308/6</td><td><a href="https://www.stemac.com.br/uploads/20250709173006_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250709173006_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="330"><th scope="row">330</th><td>300</td><td>Scania</td><td>DC9 072A 02-13</td><td><a href="https://www.stemac.com.br/uploads/20250722171605_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250722171605_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="375"><th scope="row">375</th><td>340</td><td>Baudouin</td><td>6M16G308/6</td><td><a href="https://www.stemac.com.br/uploads/20250709173215_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250709173215_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="375"><th scope="row">375</th><td>340</td><td>Scania</td><td>DC9 072A 02-13</td><td><a href="https://www.stemac.com.br/uploads/20250717171537_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717171537_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="400"><th scope="row">400</th><td>364</td><td>Scania</td><td>DC9 072A 02-14</td><td><a href="https://www.stemac.com.br/uploads/20250717172111_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717172111_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="400"><th scope="row">400</th><td>370</td><td>Baudouin</td><td>6M21G330/6</td><td><a href="https://www.stemac.com.br/uploads/20241111084202_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250813170258_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="460"><th scope="row">460</th><td>424</td><td>Scania</td><td>DC13 072A 02-12</td><td><a href="https://www.stemac.com.br/uploads/20250709173702_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250709173703_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="460"><th scope="row">460</th><td>424</td><td>Baudouin</td><td>6M21G400/6</td><td><a href="https://www.stemac.com.br/uploads/20250717172531_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717172531_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="500"><th scope="row">500</th><td>455</td><td>Baudouin</td><td>6M21G400/6</td><td><a href="https://www.stemac.com.br/uploads/20260128153223_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260703164853_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="500"><th scope="row">500</th><td>455</td><td>Scania</td><td>DC13 072A 02-12</td><td><a href="https://www.stemac.com.br/uploads/20250717173416_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250717173416_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="550"><th scope="row">550</th><td>500</td><td>Baudouin</td><td>6M21G460/6</td><td><a href="https://www.stemac.com.br/uploads/20250718083913_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260609102745_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="575"><th scope="row">575</th><td>506</td><td>Baudouin</td><td>6M21G460/6</td><td><a href="https://www.stemac.com.br/uploads/20250718085043_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718085043_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="625"><th scope="row">625</th><td>566</td><td>Scania</td><td>DC13 093A 02-74</td><td><a href="https://www.stemac.com.br/uploads/20250718090255_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718090255_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="650"><th scope="row">650</th><td>594</td><td>Scania</td><td>DC13 093A 02-75</td><td><a href="https://www.stemac.com.br/uploads/20250718091253_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718091253_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="650"><th scope="row">650</th><td>600</td><td>Baudouin</td><td>8M21G525/6</td><td><a href="https://www.stemac.com.br/uploads/20250616110836_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250616110836_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="volvo" data-kva="700"><th scope="row">700</th><td>635</td><td>Volvo Penta</td><td>TAD1642GE-B</td><td><a href="https://www.stemac.com.br/uploads/20230221184419_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20230221184419_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="700"><th scope="row">700</th><td>635</td><td>Baudouin</td><td>6M33G600/6</td><td><a href="https://www.stemac.com.br/uploads/20250718100030_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718100030_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="720"><th scope="row">720</th><td>652</td><td>Scania</td><td>DC16 093A 02-54</td><td><a href="https://www.stemac.com.br/uploads/20250718100228_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718100228_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="750"><th scope="row">750</th><td>688</td><td>Baudouin</td><td>6M33G600/6</td><td><a href="https://www.stemac.com.br/uploads/20250718102203_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718102203_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="volvo" data-kva="757"><th scope="row">757</th><td>687</td><td>Volvo Penta</td><td>TWD1644GE</td><td><a href="https://www.stemac.com.br/uploads/20250718105751_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718105751_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="770"><th scope="row">770</th><td>691</td><td>Scania</td><td>DC16 078A 02-43</td><td><a href="https://www.stemac.com.br/uploads/20230221185126_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250722160828_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="800"><th scope="row">800</th><td>719</td><td>Baudouin</td><td>6M33G633/6</td><td><a href="https://www.stemac.com.br/uploads/20250718112048_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718112048_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="800"><th scope="row">800</th><td>728</td><td>Scania</td><td>DC16 072A 02-13</td><td><a href="https://www.stemac.com.br/uploads/20250718113816_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718113816_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="volvo" data-kva="800"><th scope="row">800</th><td>730</td><td>Volvo Penta</td><td>TWD1645GE</td><td><a href="https://www.stemac.com.br/uploads/20230221185401_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20230221185402_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="840"><th scope="row">840</th><td>750</td><td>Baudouin</td><td>6M33G660/6</td><td><a href="https://www.stemac.com.br/uploads/20250718133644_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718133644_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="1000"><th scope="row">1.000</th><td>900</td><td>Baudouin</td><td>8M33G800/6</td><td><a href="https://www.stemac.com.br/uploads/20250718140448_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718140448_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="1150"><th scope="row">1.150</th><td>1.000</td><td>Baudouin</td><td>8M33G900/6</td><td><a href="https://www.stemac.com.br/uploads/20250718141048_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718141048_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="1250"><th scope="row">1.250</th><td>1.000</td><td>Baudouin</td><td>12M26G1000/6</td><td><a href="https://www.stemac.com.br/uploads/20260209165353_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260209165353_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="1375"><th scope="row">1.375</th><td>1.250</td><td>Baudouin</td><td>12M33G1100/6</td><td><a href="https://www.stemac.com.br/uploads/20260209170129_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20260209170129_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="1500"><th scope="row">1.500</th><td>1.300</td><td>Baudouin</td><td>12M33G1200/6</td><td><a href="https://www.stemac.com.br/uploads/20250718141958_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718141958_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="2063"><th scope="row">2.063</th><td>1.875</td><td>Baudouin</td><td>16M33G1650/6</td><td><a href="https://www.stemac.com.br/uploads/20250718144015_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718144015_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="2500"><th scope="row">2.500</th><td>2.250</td><td>Baudouin</td><td>20M33G2000/6</td><td><a href="https://www.stemac.com.br/uploads/20250718144536_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718144537_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="2750"><th scope="row">2.750</th><td>2.500</td><td>Baudouin</td><td>20M33G2200/6</td><td><a href="https://www.stemac.com.br/uploads/20250718145754_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20250718145754_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="3500"><th scope="row">3.500</th><td>3.200</td><td>Baudouin</td><td>16M55G2800/6</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%203500%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="4125"><th scope="row">4.125</th><td>3.759</td><td>Baudouin</td><td>16M55G3300/6</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%204125%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="4500"><th scope="row">4.500</th><td>4.125</td><td>Baudouin</td><td>20M55G3600/3</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%204500%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="5000"><th scope="row">5.000</th><td>4.500</td><td>Baudouin</td><td>20M55G4000/6</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%205000%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="5250"><th scope="row">5.250</th><td>4.825</td><td>Baudouin</td><td>20M55G4250/6</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%205250%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="5500"><th scope="row">5.500</th><td>5.000</td><td>Baudouin</td><td>20M61G4450/6</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%205500%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="baudouin" data-kva="6250"><th scope="row">6.250</th><td>5.681</td><td>Baudouin</td><td>20M61G5000/6</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%206250%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hr-catalog__empty" data-hr-catalog-empty hidden>Nenhum modelo com esses filtros em 60 Hz. Mude os filtros ou fale com o nosso time.</p>
+          </div>
+          <div id="cat-50" role="tabpanel" aria-labelledby="tab-50" tabindex="0">
+            <div class="hr-spec hr-spec--zebra" role="region" aria-label="Catálogo 50 Hz" tabindex="0">
+              <table>
+                <caption>50 Hz. Potências em kVA. Standby: uso em emergência; Prime: operação contínua com carga variável. Fichas técnicas em PDF, com as versões aberta e carenada.</caption>
+                <thead>
+                  <tr><th scope="col">Standby (kVA)</th><th scope="col">Prime (kVA)</th><th scope="col">Motor</th><th scope="col">Modelo do motor</th><th scope="col">Ficha técnica</th></tr>
+                </thead>
+                <tbody>
+                <tr data-marca="perkins" data-kva="33"><th scope="row">33</th><td>30</td><td>Perkins</td><td>1103A-33G</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%2033%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="perkins" data-kva="48"><th scope="row">48</th><td>44</td><td>Perkins</td><td>1104A-44G</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%2048%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="perkins" data-kva="66"><th scope="row">66</th><td>60</td><td>Perkins</td><td>1104A-44TG1</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%2066%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="94"><th scope="row">94</th><td>85</td><td>FPT</td><td>NEF45-SM6</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%2094%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="perkins" data-kva="110"><th scope="row">110</th><td>100</td><td>Perkins</td><td>1104C-44TAG2</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20110%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="230"><th scope="row">230</th><td>210</td><td>FPT</td><td>NEF67-TE5</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20230%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="fpt" data-kva="270"><th scope="row">270</th><td>246</td><td>FPT</td><td>NEF67-TE8W</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20270%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="300"><th scope="row">300</th><td>275</td><td>Scania</td><td>DC9 072A 02-12</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20300%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="350"><th scope="row">350</th><td>325</td><td>Scania</td><td>DC9 072A 02-14</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20350%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="volvo" data-kva="452"><th scope="row">452</th><td>411</td><td>Volvo Penta</td><td>TAD1344GE</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20452%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="530"><th scope="row">530</th><td>500</td><td>Scania</td><td>DC13 072A 02-14</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20530%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="volvo" data-kva="556"><th scope="row">556</th><td>505</td><td>Volvo Penta</td><td>TAD1641GE</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20556%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="volvo" data-kva="640"><th scope="row">640</th><td>582</td><td>Volvo Penta</td><td>TAD1642GE</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20640%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="perkins" data-kva="650"><th scope="row">650</th><td>600</td><td>Perkins</td><td>2806A-E18TAG3</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20650%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="volvo" data-kva="700"><th scope="row">700</th><td>630</td><td>Volvo Penta</td><td>TWD1643GE</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20700%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="700"><th scope="row">700</th><td>636</td><td>Scania</td><td>DC16 093A 02-54</td><td><a href="https://wa.me/5551992909598?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20STEMAC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20grupo%20gerador%20a%20diesel%20de%20700%20kVA" target="_blank" rel="noopener">Consultar<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a></td></tr>
+                <tr data-marca="scania" data-kva="770"><th scope="row">770</th><td>700</td><td>Scania</td><td>DC16 078A 02-43</td><td><a href="https://www.stemac.com.br/uploads/20230420130011_carenagem-aberta.pdf" target="_blank" rel="noopener">Aberto<span class="sr-only"> (PDF, abre em nova aba)</span></a><a href="https://www.stemac.com.br/uploads/20230420130011_carenagem-fechada.pdf" target="_blank" rel="noopener">Carenado<span class="sr-only"> (PDF, abre em nova aba)</span></a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hr-catalog__empty" data-hr-catalog-empty hidden>Nenhum modelo com esses filtros em 50 Hz. Mude os filtros ou fale com o nosso time.</p>
+          </div>
+        </div>
+        <p class="hr-spec__hint">Deslize a tabela para o lado para ver todas as colunas.</p>
+      </div>
+    </section>
+
+    <!-- DUOGEN (destino do 301 de duogen.aspx)
+         A VALIDAR (comercial): o Duogen não aparece na apresentação institucional. Se sair do portfólio,
+         apagar esta seção e o item "Duogen" das âncoras; o 301 passa a apontar para o topo da página. -->
+    <section class="hr-section hr-section--soft" id="duogen" aria-labelledby="hr-duo-title">
+      <div class="container">
+        <span class="proto-validar">A validar com o comercial</span>
+        <div class="hr-split">
+          <div>
+            <h2 class="hr-title" id="hr-duo-title">Duogen: dois geradores, uma usina de 1.000 a 1.400 kVA.</h2>
+            <p class="hr-lead">Dois grupos geradores a diesel de 500 a 700 kVA cada, que operam em paralelo ou um como reserva do outro. Com cargas reduzidas, basta um motor.</p>
+            <ul class="hr-bullets">
+              <li>Menor investimento inicial</li>
+              <li>Mais leve e compacto que uma unidade única de mesma potência</li>
+              <li>Pronto para operar, nas dimensões de um contêiner de 20 pés</li>
+              <li>Silenciado: 85 dB(A) a 1,5 m</li>
+              <li>Menor consumo de combustível e lubrificante</li>
+              <li>Menor custo de manutenção e de operação</li>
+            </ul>
+            <ul class="hr-downloads">
+              <li><a href="https://www.stemac.com.br/uploads/Lamina%20Comercial%20-%20DUOGEN.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>Lâmina comercial do Duogen<small>PDF<span class="sr-only">, abre em nova aba</span></small></a></li>
+            </ul>
+          </div>
+          <div class="hr-split__media">
+            <img src="images/internas/duogen.webp" width="680" height="621" alt="Duogen: dois grupos geradores a diesel montados lado a lado na mesma base" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="hr-section" id="faq" aria-labelledby="hr-faq-title">
+      <div class="container">
+        <div class="hr-faq-grid">
+          <div class="hr-faq-aside">
+            <h2 class="hr-title" id="hr-faq-title">Perguntas frequentes.</h2>
+            <p class="hr-faq-aside__text">Não encontrou sua resposta?</p>
+            <a class="hr-link" href="contato.aspx">Fale com o nosso time <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+          </div>
+          <div class="hr-faq">
+            <details name="hr-faq">
+              <summary>Qual é a diferença entre standby e prime?</summary>
+              <p>Standby é a potência para uso em emergência, durante a falta de energia. Prime é a potência para operação contínua, com carga variável. Por isso o mesmo modelo tem dois valores no catálogo.</p>
+            </details>
+            <details name="hr-faq">
+              <summary>Qual é a faixa de potência dos geradores a diesel?</summary>
+              <p>De 25 a 6.250 kVA em 60 Hz. Para residências e pequenos negócios, o Minigen PRO tem 25, 32 e 42 kVA. Para demandas maiores, várias unidades operam em paralelo.</p>
+            </details>
+            <details name="hr-faq">
+              <summary>Gerador aberto ou carenado?</summary>
+              <p>O aberto é indicado para casas de máquinas e ambientes protegidos. O carenado fica ao tempo e pode ser silenciado ou super silenciado, conforme o nível de ruído permitido no local.</p>
+            </details>
+            <details name="hr-faq">
+              <summary>Quem faz a manutenção?</summary>
+              <p>A própria STEMAC, com +52 pontos de atendimento, 213 parceiros credenciados e atendimento técnico 24 horas, 365 dias por ano, pelo 0800 789 3800.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VEJA TAMBÉM -->
+    <section class="hr-section hr-section--soft" aria-labelledby="hr-rel-title">
+      <div class="container">
+        <h2 class="hr-title" id="hr-rel-title">Veja também.</h2>
+        <ul class="hr-related">
+          <li><a href="minigen-pro.aspx"><strong>Minigen PRO <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>25, 32 e 42 kVA, para residências e pequenos negócios.</span></a></li>
+          <li><a href="grupos-geradores-a-gas.aspx"><strong>Grupos geradores a gás <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>De 80 a 1.400 kVA, para geração elétrica, térmica e cogeração.</span></a></li>
+          <li><a href="servicos-e-pecas.aspx"><strong>Serviços e peças <svg class="hr-arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></strong><span>Manutenção, revisão programada e peças originais.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+<!-- ===================== FIM DO CONTEÚDO DA PÁGINA ===================== -->
+
+    <!-- FAQ: uma pergunta aberta por vez (reserva para navegadores antigos) -->
+    <script>
+    (function () {
+      var items = document.querySelectorAll('.hr-faq details');
+      Array.prototype.forEach.call(items, function (d) {
+        d.addEventListener('toggle', function () {
+          if (!d.open) return;
+          Array.prototype.forEach.call(items, function (o) { if (o !== d && o.open) o.open = false; });
+        });
+      });
+    })();
+    </script>
+    <!-- Âncoras: destaca a seção visível -->
+    <script>
+    (function () {
+      var nav = document.querySelector('[data-hr-anchors]');
+      if (!nav || !('IntersectionObserver' in window)) return;
+      var links = nav.querySelectorAll('a[href^="#"]');
+      var map = {};
+      Array.prototype.forEach.call(links, function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Array.prototype.forEach.call(links, function (a) { a.removeAttribute('aria-current'); });
+          var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+    </script>
+    <!-- NOVO: abas e filtro das páginas internas (JS puro) -->
+    <script src="interna-refresh.js"></script>
+  </main>
+
+  <!-- =====================================================================
+       INÍCIO DO RODAPÉ (global)
+       Substitui o <footer class="c-layout-footer ..."> da master page.
+       CSS: footer-refresh.css, carregado em todas as páginas.
+       ===================================================================== -->
+  <footer class="hr-footer" id="rodape">
+
+    <!-- FAIXA-CTA:INÍCIO — faixa de chamada das páginas internas (na home fica de fora, porque o formulário está logo acima) -->
+    <div class="hr-footer__cta">
+      <div class="container">
+        <h2>Solicite gratuitamente seu estudo de viabilidade.</h2>
+        <a class="hr-footer__btn" href="/#hr-contato">Falar com um especialista <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+    <!-- FAIXA-CTA:FIM -->
+
+    <div class="container hr-footer__body">
+      <div class="hr-footer__top">
+        <div>
+          <a class="hr-footer__logo" href="/"><img src="images/home/logo-stemac-75-branco.svg" width="240" height="48" alt="STEMAC 75 anos, página inicial"></a>
+          <p class="hr-footer__tagline">Energia ininterrupta para operações que não podem parar, desde 1951.</p>
+          <ul class="hr-footer__social" aria-label="STEMAC nas redes sociais">
+            <li><a href="https://www.facebook.com/stemacgruposgeradores/" target="_blank" rel="noopener" aria-label="STEMAC no Facebook (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128a104.16,104.16,0,0,1-91.55,103.26,4,4,0,0,1-4.45-4V152h24a8,8,0,0,0,8-8.53,8.17,8.17,0,0,0-8.25-7.47H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,167.73,80H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0-8,8.53A8.17,8.17,0,0,0,96.27,152H120v75.28a4,4,0,0,1-4.44,4A104.15,104.15,0,0,1,24.07,124.09c2-54,45.74-97.9,99.78-100A104.12,104.12,0,0,1,232,128Z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/stemacoficial/" target="_blank" rel="noopener" aria-label="STEMAC no Instagram (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24ZM128,176a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm60-96a12,12,0,1,1,12-12A12,12,0,0,1,188,80Zm-28,48a32,32,0,1,1-32-32A32,32,0,0,1,160,128Z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/stemac/" target="_blank" rel="noopener" aria-label="STEMAC no LinkedIn (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/user/STEMACGeradores" target="_blank" rel="noopener" aria-label="STEMAC no YouTube (abre em nova aba)"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-73.74,65-40,28A8,8,0,0,1,108,156V100a8,8,0,0,1,12.59-6.55l40,28a8,8,0,0,1,0,13.1Z"/></svg></a></li>
+          </ul>
+        </div>
+        <ul class="hr-footer__phones" aria-label="Telefones de atendimento">
+          <li><span>Vendas</span><a href="tel:08007233800">0800 723 3800</a></li>
+          <li><span>Assistência técnica 24h</span><a href="tel:08007893800">0800 789 3800</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/5551992909598" target="_blank" rel="noopener">(51) 99290-9598<span class="sr-only"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="hr-footer__nav" aria-label="Mapa do site">
+        <div class="hr-footer__col">
+          <h2>Produtos</h2>
+          <ul>
+              <li><a href="grupos-geradores-a-diesel.aspx">Grupos geradores a diesel</a></li>
+              <li><a href="minigen-pro.aspx">Minigen PRO</a></li>
+              <li><a href="grupos-geradores-a-gas.aspx">Grupos geradores a gás</a></li>
+              <li><a href="geradores-data-centers.aspx">Data centers</a></li>
+              <li><a href="bess-stemac.aspx">BESS STEMAC</a></li>
+              <li><a href="paineis-e-monitoramento.aspx">Painéis e monitoramento</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>Serviços</h2>
+          <ul>
+              <li><a href="servicos-e-pecas.aspx">Serviços e peças</a></li>
+              <li><a href="https://loja.stemac.com.br" target="_blank" rel="noopener">Loja de peças <span class="hr-footer__nowrap">online<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="area-do-cliente.aspx">Área do cliente</a></li>
+              <li><a href="exportacao.aspx">Exportação</a></li>
+              <li><a href="aplicacoes-e-referencias.aspx">Aplicações e referências</a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col">
+          <h2>A STEMAC</h2>
+          <ul>
+              <li><a href="quem-somos.aspx">Quem somos</a></li>
+              <li><a href="quem-somos.aspx#fabrica">Fábrica e estrutura</a></li>
+              <li><a href="quem-somos.aspx#qualidade">Qualidade e certificações</a></li>
+              <li><a href="governanca-e-sustentabilidade.aspx">Governança e sustentabilidade</a></li>
+              <li><a href="https://stemac.gupy.io/" target="_blank" rel="noopener">Trabalhe <span class="hr-footer__nowrap">conosco<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+              <li><a href="http://www.blogstemac.com.br/" target="_blank" rel="noopener"><span class="hr-footer__nowrap">Blog<svg class="hr-footer__ext" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg></span> <span class="sr-only">(abre em nova aba)</span></a></li>
+          </ul>
+        </div>
+        <div class="hr-footer__col hr-footer__col--contact">
+          <h2>Contato</h2>
+          <ul class="hr-footer__contact">
+            <li><small>Administração, financeiro, RH e compras</small><a href="tel:+555121313800">(51) 2131-3800</a></li>
+            <li><small>E-mail</small><a href="mailto:stemac@stemac.com.br">stemac@stemac.com.br</a></li>
+            <li><small>Sede administrativa</small><span>Av. Severo Dullius, 1395 - Anchieta, Porto Alegre - RS</span></li>
+            <li><small>Unidade fabril</small><span>KM 692, BR-153, 7015 - Distrito Agroindustrial II, Itumbiara - GO</span></li>
+            <li><a class="hr-footer__more" href="contato.aspx#unidades">Localize a unidade mais próxima <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="hr-footer__legal">
+        <!-- Em produção, ano automático: © <%= DateTime.Now.Year %> -->
+        <p>© 2026 STEMAC. Todos os direitos reservados.</p>
+        <ul>
+          <li><a href="politica-de-privacidade.aspx">Política de privacidade</a></li>
+          <li><a href="politica-de-privacidade.aspx#cookies">Preferências de cookies</a></li>
+          <li><a href="contato.aspx">Aviso sobre fraudes em boletos</a></li>
+        </ul>
+        <a class="hr-footer__totop" href="#topo">Voltar ao topo <svg class="hr-footer__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp: o único widget flutuante do site, em todas as páginas (o chat Octadesk sai).
+       Em produção fica na master page, junto do rodapé.
+       Ícone: logo oficial do WhatsApp (Simple Icons, CC0), para reconhecimento imediato.
+       Mesmo link do site atual (tintim.link, que rastreia a origem do contato e leva ao (51) 99290-9598). -->
+  <a class="hr-whats" href="https://tintim.link/whatsapp/61a454f5-4449-4f22-b34d-04253f152001/d9f6d502-128d-4c81-81e1-aeeabecc6e83" target="_blank" rel="noopener" aria-label="Falar com a STEMAC pelo WhatsApp (abre em nova aba)">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <!-- ===================== FIM DO RODAPÉ ===================== -->
+
+</body>
+</html>

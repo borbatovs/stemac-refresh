@@ -8,8 +8,8 @@ O refresh cobre o site inteiro, em duas frentes:
 | Frente | Áreas | Problemas | ✅ | ⏳ | Guia |
 |---|---|---|---|---|---|
 | **1 · Home e master page** | Home, header, rodapé e base técnica | 33 | 23 | 10 | [guia-implementacao-home.md](guia-implementacao-home.md) |
-| **2 · Páginas internas** | Dados desatualizados e páginas internas | 34 | 0 | 34 | [guia-paginas-internas.md](guia-paginas-internas.md) |
-| **Total** | | **67** | **23** | **44** | |
+| **2 · Páginas internas** | Dados desatualizados e páginas internas | 34 | 10 | 24 | [guia-paginas-internas.md](guia-paginas-internas.md) |
+| **Total** | | **67** | **33** | **34** | |
 
 ---
 
@@ -76,24 +76,24 @@ Tudo aqui fica na master page e vale para o site inteiro.
 
 ## Dados desatualizados
 
-A home nova já usa os dados da apresentação institucional. As páginas internas ainda trazem os antigos. Status: ⏳.
+A home e as páginas internas já prototipadas usam os dados da apresentação institucional. As demais ainda trazem os antigos.
 
-| Dado | Site atual | Correto |
-|---|---|---|
-| Geradores comercializados | +120 mil | +150 mil |
-| Tempo de empresa | 70 anos | 75 anos |
-| Rede de atendimento | 50 operações em 24 estados (Estrutura, Serviços) | +52 pontos + 213 parceiros credenciados |
-| Engenheiros e projetistas | +80 (Estrutura) | +30 |
-| Contratos de manutenção | +3.800 grupos geradores (Estrutura) | +4 mil equipamentos sob contrato |
-| Solução remota | 51% | +60% dos incidentes, sem custo |
-| Peças | +8 mil itens | 25 mil SKUs, +130 mil itens, envio a capitais em 24h |
-| Fábrica | 62.000 m²; 1.500/mês (Estrutura) | 65 mil m²; +1 mil/mês |
-| Data centers (DCP) | 2.250 a 6.250 kVA | O site está certo: manter 2.250 a 6.250 kVA (dado confirmado depois da apresentação, que cita 1.250 a 5.625 kVA) |
-| Gás | Motores identificados como Weichai | Marca Baudouin (do grupo Weichai), como na apresentação. A potência segue 80 a 1.400 kVA (dado confirmado depois da apresentação, que cita 75 kVA) |
-| BESS | 2 a 8 baterias | 1 a 8 baterias de 10 kWh |
-| Nome do produto | "Powerbox, o BESS da STEMAC by WEG" | BESS STEMAC (página, menu e title; a URL `POWERBOX.aspx` fica) |
-| Visão institucional | "…até o ano de 2025" | Prazo vencido: reescrever |
-| Posicionamento | "Líder na fabricação e comercialização de grupos geradores no mercado brasileiro" (Exportação) | "Uma das maiores empresas de engenharia do segmento" e "a maior fábrica de grupos geradores da América Latina" |
+| Dado | Site atual | Correto | Status |
+|---|---|---|---|
+| Geradores comercializados | +120 mil | +150 mil | ⏳ |
+| Tempo de empresa | 70 anos | 75 anos | ⏳ |
+| Rede de atendimento | 50 operações em 24 estados (Estrutura, Serviços) | +52 pontos + 213 parceiros credenciados | ⏳ |
+| Engenheiros e projetistas | +80 (Estrutura) | +30 | ⏳ |
+| Contratos de manutenção | +3.800 grupos geradores (Estrutura) | +4 mil equipamentos sob contrato | ⏳ |
+| Solução remota | 51% | +60% dos incidentes, sem custo | ⏳ |
+| Peças | +8 mil itens | 25 mil SKUs, +130 mil itens, envio a capitais em 24h | ⏳ |
+| Fábrica | 62.000 m²; 1.500/mês (Estrutura) | 65 mil m²; +1 mil/mês | ⏳ |
+| Data centers (DCP) | 2.250 a 6.250 kVA | O site está certo: manter 2.250 a 6.250 kVA (dado confirmado depois da apresentação, que cita 1.250 a 5.625 kVA) | ✅ Data centers |
+| Gás | Motores identificados como Weichai | Marca Baudouin (do grupo Weichai), como na apresentação. A potência segue 80 a 1.400 kVA (dado confirmado depois da apresentação, que cita 75 kVA) | ✅ Página de gás |
+| BESS | 2 a 8 baterias | 1 a 8 baterias de 10 kWh | ✅ BESS STEMAC |
+| Nome do produto | "Powerbox, o BESS da STEMAC by WEG" | BESS STEMAC (página, menu e title; URL nova `bess-stemac.aspx`, com 301 de `POWERBOX.aspx`) | ✅ BESS STEMAC |
+| Visão institucional | "…até o ano de 2025" | Prazo vencido: reescrever | ⏳ |
+| Posicionamento | "Líder na fabricação e comercialização de grupos geradores no mercado brasileiro" (Exportação) | "Uma das maiores empresas de engenharia do segmento" e "a maior fábrica de grupos geradores da América Latina" | ⏳ |
 
 ## Páginas internas
 
@@ -104,18 +104,18 @@ A home nova já usa os dados da apresentação institucional. As páginas intern
 | 🟡 | 23 das 24 páginas internas usam o mesmo `<title>` ("STEMAC GRUPOS GERADORES"); só a de geradores a diesel tem título próprio | ⏳ Título único por página |
 | 🟡 | Breadcrumb "NOVO SITE > HOME > EXPORTAÇÃO" em 23 páginas internas (invisível no banner azul, mas lido por buscadores e leitores de tela) | ⏳ |
 | 🟡 | Estrutura: indicadores num infográfico em imagem, desatualizados e com "Parceria com fornecedores mundialmente reconhecidos" | ⏳ Recriar em HTML, com "Atuação nacional e internacional" |
-| 🟡 | BESS: diferenciais e tabela técnica publicados como imagens, com `alt="Duogen"` (nome de outro produto) nas 3 imagens da página | ⏳ Recriar em HTML, com os diferenciais da apresentação |
+| 🟡 | BESS: diferenciais e tabela técnica publicados como imagens, com `alt="Duogen"` (nome de outro produto) nas 3 imagens da página | ✅ Diferenciais e tabela em HTML, com os dados da apresentação |
 | 🟡 | Serviços e peças: pacotes "Revisão Elétrica e Mecânica Básica/Avançada" | ⏳ Trocar por "Revisão Programada" |
-| 🟡 | Gás: diferenciais falam só do motor; faltam as aplicações (geração elétrica, térmica e cogeração) | ⏳ |
-| 🟡 | Data Centers: diferenciais falam só de serviço; faltam os de produto (Baudouin, carenagem acústica, silenciosos hospitalares) | ⏳ |
+| 🟡 | Gás: diferenciais falam só do motor; faltam as aplicações (geração elétrica, térmica e cogeração) | ✅ Aplicações em destaque e recursos do motor como detalhe |
+| 🟡 | Data Centers: diferenciais falam só de serviço; faltam os de produto (Baudouin, carenagem acústica, silenciosos hospitalares) | ✅ Diferenciais de produto, com o serviço numa frase |
 | 🟡 | Aplicações e referências: PDFs dos segmentos desatualizados | ⏳ Aguardar PDFs novos do marketing |
 | 🟡 | Responsabilidade socioambiental: conteúdo parado (último balanço social de 2016) | ⏳ Validar com o institucional |
-| 🟢 | Atributos `title` trocados no menu de produtos (Minigen PRO, Powerbox, Data Centers) | ⏳ |
+| 🟢 | Atributos `title` trocados no menu de produtos (Minigen PRO, Powerbox, Data Centers) | ✅ Menu novo sem `title` |
 | 🟡 | Páginas órfãs ainda no ar: Minigen 25/32 kVA, Duo Solda/Energia e UPS rotativa saíram do menu e do rodapé (links comentados no HTML), mas continuam acessíveis. Minigen e UPS ainda estão no sitemap, e a Duo Solda exibe uma cópia da home antiga | ⏳ Redirecionar (301) para a página da família mais próxima e tirar do sitemap |
 | 🟡 | Duogen e Supervisão remota estão no menu Produtos, mas não constam do portfólio da apresentação | ⏳ Comercial valida se continuam |
-| 🟡 | Minigen PRO e Minigen PRO Garden: mesmo título, mesmo texto e alt trocado (a Garden diz "MINIGEN PRO disponível para operar") | ⏳ Diferenciar ou unificar |
+| 🟡 | Minigen PRO e Minigen PRO Garden: mesmo título, mesmo texto e alt trocado (a Garden diz "MINIGEN PRO disponível para operar") | ✅ Uma página, com a Garden como versão (`#garden`), como na apresentação |
 | 🟡 | Operações: só 7 palavras de texto; mapa, unidades e contatos são imagens | ⏳ Lista de unidades em HTML, coerente com os +52 pontos |
 | 🟡 | UPS rotativa (página órfã, ainda no sitemap): catálogo técnico do Rotabloc (IEM) de julho de 2015 | ⏳ Se o produto continuar, atualizar o catálogo e voltar ao menu |
 | 🟢 | Textos alternativos copiados: "Mapa unidades" nos ícones da Área do cliente, "Icone tensão" 8 vezes na UPS, "Painel baixa pressãoc" nos Painéis, "Icone premiação" no motor do Duogen | ⏳ |
 | 🟢 | Gestão de qualidade: prêmios e reconhecimentos numa imagem única | ⏳ Lista em HTML (os certificados ISO estão válidos até 09/2027) |
-| 🟢 | Erros de digitação: "smarphone" (Supervisão remota) | ⏳ |
+| 🟢 | Erros de digitação: "smarphone" (Supervisão remota) | ✅ Texto novo em Painéis e monitoramento |

@@ -83,7 +83,7 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
       com sublinhado recuado para separar um grupo do outro.
    4. Espaçamento horizontal igual dos dois lados (12px) em todas as células,
       para o centro ser sempre exato. Sem exceções por coluna. */
-.hr-spec { margin-top: 56px; overflow-x: auto; border-top: 1px solid var(--hr-ink); -webkit-overflow-scrolling: touch; }
+.hr-spec { position: relative; margin-top: 56px; overflow-x: auto; border-top: 1px solid var(--hr-ink); -webkit-overflow-scrolling: touch; }   /* relative: prende o .sr-only dos links na rolagem da tabela (senão ele alarga a página no celular) */
 .hr-spec table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 .hr-spec--wide table { min-width: 1080px; }
 .hr-spec caption { caption-side: bottom; padding-top: 16px; font-size: 14px; color: var(--hr-muted); text-align: left; }
@@ -145,8 +145,87 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-related span { display: block; margin-top: 6px; font-size: 15px; color: var(--hr-muted); }
 .hr-related a:hover strong .hr-arrow { transform: translateX(4px); }
 
+/* ---------- Abas (catálogo 60/50 Hz e conteúdos alternativos) ----------
+   Marcação: .hr-tabs > [role=tablist] > button[role=tab] + [role=tabpanel].
+   Comportamento em interna-refresh.js (setas do teclado, Home/End). Sem JS, todos os painéis ficam visíveis. */
+.hr-tabs__list { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--hr-soft); }
+.hr-section--soft .hr-tabs__list { background: var(--hr-white); }
+.hr-tabs__tab {
+  min-height: 40px; padding: 8px 20px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font-family: inherit; font-size: 15px; font-weight: 600; color: var(--hr-muted);
+  transition: background-color .2s var(--hr-ease), color .2s var(--hr-ease);
+}
+.hr-tabs__tab:hover { color: var(--hr-navy); }
+.hr-tabs__tab[aria-selected="true"] { background: var(--hr-navy); color: var(--hr-white); }
+.hr-tabs__tab:focus-visible { outline: 2px solid #5b9bff; outline-offset: 2px; }
+.hr-tabs [role="tabpanel"][hidden] { display: none; }
+
+/* Barra do catálogo: abas à esquerda, filtro por motor e contagem à direita */
+.hr-catalog__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.hr-catalog__filters { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.hr-filter { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--hr-muted); }
+.hr-filter select {
+  min-height: 44px; padding: 8px 40px 8px 16px; border: 1px solid #c9ced8; border-radius: 999px; cursor: pointer;
+  font-family: inherit; font-size: 15px; font-weight: 600; color: var(--hr-ink);
+  background: var(--hr-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23021d49'%3E%3Cpath d='M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") no-repeat right 16px center / 12px;
+  -webkit-appearance: none; appearance: none;
+}
+.hr-filter select:focus-visible { outline: 2px solid #5b9bff; outline-offset: 2px; }
+.hr-catalog__count { margin-top: 24px !important; font-size: 14px; color: var(--hr-muted); }
+.hr-catalog .hr-spec { margin-top: 16px; }
+.hr-spec tr[hidden], .hr-spec[hidden] { display: none; }
+.hr-spec td a { font-weight: 600; color: var(--hr-navy); text-decoration: underline; text-underline-offset: 3px; }
+.hr-spec td a:hover { color: var(--hr-red); }
+.hr-spec td a + a { margin-left: 16px; }
+.hr-spec td small { display: block; margin-top: 2px; font-size: 13px; color: var(--hr-muted); }
+.hr-catalog__empty { margin-top: 24px !important; font-size: 16px; color: var(--hr-muted); }
+
+/* ---------- Famílias / linhas: nome em cima, faixa de potência embaixo, com régua ---------- */
+.hr-families { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 64px !important; border-top: 1px solid var(--hr-rule); }
+.hr-families > div { padding: 28px 24px 0 0; }
+.hr-families > div + div { padding-left: 24px; border-left: 1px solid var(--hr-rule); }
+.hr-families--2 { grid-template-columns: repeat(2, minmax(0, 360px)); }
+.hr-families dt { font-size: 15px; font-weight: 600; color: var(--hr-navy); }
+.hr-families dd { margin-top: 8px !important; font-size: 28px; line-height: 1.15; font-weight: 300; letter-spacing: -.03em; color: var(--hr-ink); font-variant-numeric: tabular-nums; }
+.hr-families dd small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--hr-muted); }
+
+/* ---------- Versões do produto (imagem + nome + uso indicado), sem cards ---------- */
+.hr-versions { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; margin-top: 64px !important; border-top: 1px solid var(--hr-rule); }
+.hr-version { padding: 32px 0; border-bottom: 1px solid var(--hr-rule); scroll-margin-top: 160px; }
+.hr-version img { height: 180px; width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.hr-section .hr-version h3 { margin-top: 24px; font-size: 20px; line-height: 1.3; font-weight: 600; }
+.hr-version p { margin-top: 8px !important; font-size: 16px; line-height: 1.6; }
+
+/* ---------- Bloco texto + imagem (subprodutos e seções de páginas fundidas) ---------- */
+.hr-split { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+.hr-split--first { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--hr-rule); }
+.hr-split + .hr-split { margin-top: 96px; padding-top: 96px; border-top: 1px solid var(--hr-rule); }
+.hr-split--reverse .hr-split__media { order: -1; }
+.hr-split__media img { margin: 0 auto; max-height: 360px; width: auto; mix-blend-mode: multiply; }
+.hr-section .hr-split h3 { font-size: 30px; line-height: 1.18; font-weight: 500; letter-spacing: -.025em; }
+.hr-split h3 + p, .hr-split p + p { margin-top: 16px !important; }
+.hr-split .hr-title + .hr-lead { margin-top: 24px; }
+.hr-split .hr-lead + .hr-bullets { margin-top: 40px !important; }
+.hr-split .hr-bullets, .hr-split .hr-downloads { margin-top: 32px !important; }
+
+/* Lista simples com traço vermelho (características, aplicações) */
+.hr-bullets { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; border-top: 1px solid var(--hr-rule); }
+.hr-bullets--1 { grid-template-columns: 1fr; }
+.hr-bullets--4 { grid-template-columns: repeat(4, 1fr); }
+.hr-section .hr-subtitle { margin: 64px 0 20px; font-size: 20px; line-height: 1.3; font-weight: 600; }
+.hr-bullets li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid var(--hr-rule); font-size: 16px; line-height: 1.5; color: var(--hr-ink); }
+.hr-bullets li::before { content: ""; position: absolute; left: 0; top: 25px; width: 14px; height: 2px; background: var(--hr-red); }
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 991px) {
+  .hr-families { grid-template-columns: repeat(3, 1fr); }
+  .hr-families > div:nth-child(4) { padding-left: 0; border-left: 0; }
+  .hr-families > div:nth-child(n+4) { margin-top: 28px; border-top: 1px solid var(--hr-rule); }
+  .hr-versions { grid-template-columns: 1fr 1fr; }
+  .hr-split { grid-template-columns: 1fr; gap: 40px; }
+  .hr-split--reverse .hr-split__media { order: 0; }
+  .hr-split__media img { max-height: 280px; }
+  .hr-bullets--4 { grid-template-columns: 1fr 1fr; }
   .hr-section.hr-page-hero { padding: 168px 0 64px; }
   .hr-page-hero .container { grid-template-columns: 1fr; gap: 40px; }
   .hr-page-hero__media img { max-height: 300px; }
@@ -163,5 +242,12 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
   .hr-keyfacts div:last-child { grid-column: 1 / -1; }
   .hr-features, .hr-features--2, .hr-related { grid-template-columns: 1fr; }
   .hr-spec__hint { display: block; }
+  .hr-families { grid-template-columns: 1fr 1fr; }
+  .hr-families > div, .hr-families > div + div { padding: 24px 16px 0 0; border-left: 0; }
+  .hr-families > div:nth-child(n+3) { margin-top: 24px; border-top: 1px solid var(--hr-rule); }
+  .hr-families > div:nth-child(4) { margin-top: 24px; }
+  .hr-versions, .hr-bullets { grid-template-columns: 1fr; }
+  .hr-catalog__bar { align-items: flex-start; flex-direction: column; }
+  .hr-split + .hr-split { margin-top: 64px; padding-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .hr-anchors a { transition: none; } }

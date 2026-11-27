@@ -1,0 +1,69 @@
+/* ==========================================================================
+   STEMAC — Páginas internas: abas e filtro do catálogo (JS puro, sem dependências).
+   Carregar só nas páginas que usam .hr-tabs ou [data-hr-catalog].
+   ========================================================================== */
+(function () {
+  /* Abas acessíveis: clique, setas esquerda/direita, Home e End.
+     Sem JS, todos os painéis ficam visíveis (o atributo hidden só é aplicado aqui). */
+  Array.prototype.forEach.call(document.querySelectorAll('.hr-tabs'), function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      });
+      if (focus) tab.focus();
+      box.dispatchEvent(new CustomEvent('hr-tab', { bubbles: true }));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') n = tabs[0];
+        if (e.key === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+    select(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]);
+  });
+
+  /* Catálogo: filtra as linhas por potência (data-kva) e marca do motor (data-marca)
+     e atualiza a contagem da aba visível. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hr-catalog]'), function (cat) {
+    var filtros = Array.prototype.slice.call(cat.querySelectorAll('[data-hr-catalog-filter]'));
+    var count = cat.querySelector('[data-hr-catalog-count]');
+    function passa(tr) {
+      return filtros.every(function (f) {
+        var v = f.value; if (!v) return true;
+        if (f.getAttribute('data-hr-catalog-filter') === 'kva') {
+          var faixa = v.split('-'), kva = +tr.getAttribute('data-kva');
+          return kva >= +faixa[0] && kva <= +faixa[1];
+        }
+        return tr.getAttribute('data-' + f.getAttribute('data-hr-catalog-filter')) === v;
+      });
+    }
+    function apply() {
+      var visiveis = 0;
+      Array.prototype.forEach.call(cat.querySelectorAll('[role="tabpanel"]'), function (p) {
+        var n = 0;
+        Array.prototype.forEach.call(p.querySelectorAll('tbody tr'), function (tr) {
+          var ok = passa(tr); tr.hidden = !ok; if (ok) n++;
+        });
+        if (!p.hidden) visiveis = n;
+        var vazio = p.querySelector('[data-hr-catalog-empty]');
+        if (vazio) vazio.hidden = n > 0;
+        var tabela = p.querySelector('.hr-spec');
+        if (tabela) tabela.hidden = n === 0;
+      });
+      if (count) count.textContent = visiveis + (visiveis === 1 ? ' modelo' : ' modelos');
+    }
+    filtros.forEach(function (f) { f.addEventListener('change', apply); });
+    cat.addEventListener('hr-tab', apply);
+    apply();
+  });
+})();
