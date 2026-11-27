@@ -52,7 +52,7 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
      - **A STEMAC** (submenu): Quem somos · Fábrica e estrutura (`institucional.aspx#fabrica`) · Qualidade e certificações (`institucional.aspx#qualidade`) · Governança e sustentabilidade · Trabalhe conosco (nova aba).
      - **Contato** (link direto).
      - Submenus abrem com clique ou toque e com hover no desktop; Esc e clique fora fecham. No celular, viram grupos expansíveis dentro do menu.
-   - Remover os itens "Blog" e "Loja" (`javascript:;`) do menu principal e os links "Peças compre online" e "Área do cliente" da barra superior atual.
+   - Remover do menu principal o item "Blog" e o item "Loja" oculto (`display: none`, com `javascript:;`) e os links "Peças compre online" e "Área do cliente" da barra superior atual.
    - Trocar `images/logo-stemac.png` por `images/home/logo-stemac-azul.svg` (196 px de largura; 168 px com o header compacto; 152 px no celular). O selo de 75 anos fica só no rodapé (`logo-stemac-75-branco.svg`).
    - Correções: `tel:+08007893800` → `tel:08007893800`; `height"30"` → `height="30"`; link da loja em `https://`.
 3. **Rodapé**

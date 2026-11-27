@@ -40,8 +40,8 @@ O refresh cobre o site inteiro, em duas frentes:
 |---|---|---|
 | 🟡 | Logo em PNG de 260×55 px, borrado em telas retina | ✅ Logo em SVG |
 | 🟡 | Item "Blog" aponta para um domínio sem HTTPS válido | ✅ Removido do menu |
-| 🟡 | Item "Loja" do menu é um `javascript:;` sem destino | ✅ Loja vai para a barra superior |
-| 🟢 | `tel:+08007893800` (o "+" quebra a ligação), `height"30"` sem "=", link da loja em `http://` | ✅ Corrigido no guia |
+| 🟢 | Item "Loja" oculto no menu (`display: none`), com `javascript:;`: código que sobrou e não aparece para o visitante. Os links visíveis da loja funcionam | ✅ Removido no guia |
+| 🟢 | `tel:+08007893800` (o "+" quebra a ligação), `height"30"` sem "=", link da loja em `http://` (abre, via redirecionamento para `https`) | ✅ Corrigido no guia |
 | 🟢 | "Econtre" no `title`; `<a>` envolvendo `<li>` (HTML inválido) | ⏳ |
 
 ## Rodapé
