@@ -104,6 +104,9 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-section--navy .hr-channel__links a:hover { color: var(--hr-red-light); }
 .hr-section--navy .hr-channel__links small { color: var(--hr-on-dark); }
 .hr-section--navy a:focus-visible { outline-color: #8fb8ff; }
+.hr-section--navy .hr-cases, .hr-section--navy .hr-case { border-color: var(--hr-rule-dark); }
+.hr-section--navy .hr-case .hr-case__equip { color: var(--hr-white); }
+.hr-section--navy .hr-case .hr-case__equip small, .hr-section--navy .hr-case p { color: var(--hr-on-dark); }
 
 /* ---------- Tabela técnica ----------
    Padrão de alinhamento (vale para TODAS as tabelas das páginas internas):
