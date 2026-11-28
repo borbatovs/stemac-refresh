@@ -1,6 +1,6 @@
 /* ==========================================================================
-   STEMAC — Páginas internas: abas e filtro do catálogo (JS puro, sem dependências).
-   Carregar só nas páginas que usam .hr-tabs ou [data-hr-catalog].
+   STEMAC — Páginas internas: abas, filtro do catálogo e linha do tempo (JS puro, sem dependências).
+   Carregar só nas páginas que usam .hr-tabs, [data-hr-catalog] ou [data-hr-timeline].
    ========================================================================== */
 (function () {
   /* Abas acessíveis: clique, setas esquerda/direita, Home e End.
@@ -73,5 +73,31 @@
     filtros.forEach(function (f) { f.addEventListener('change', apply); });
     cat.addEventListener('hr-tab', apply);
     apply();
+  });
+
+  /* Linha do tempo: preenche a linha conforme a rolagem e mostra os marcos ao entrarem na tela.
+     Com "reduzir movimento", a linha aparece cheia e os marcos sem animação. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hr-timeline]'), function (tl) {
+    var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduz) { tl.style.setProperty('--hr-tl-p', '1'); return; }
+    var itens = tl.querySelectorAll('.hr-tl__item');
+    if ('IntersectionObserver' in window) {
+      tl.classList.add('hr-tl--anim');
+      var io = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visivel'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -15% 0px' });
+      Array.prototype.forEach.call(itens, function (i) { io.observe(i); });
+    }
+    var pendente = false;
+    function atualizar() {
+      pendente = false;
+      var r = tl.getBoundingClientRect();
+      var p = (window.innerHeight * 0.5 - r.top) / r.height;   /* o ponto acompanha o meio da tela */
+      tl.style.setProperty('--hr-tl-p', Math.max(0, Math.min(1, p)).toFixed(4));
+    }
+    function agendar() { if (!pendente) { pendente = true; window.requestAnimationFrame(atualizar); } }
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar);
+    atualizar();
   });
 })();
