@@ -107,6 +107,15 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-section--navy .hr-cases, .hr-section--navy .hr-case { border-color: var(--hr-rule-dark); }
 .hr-section--navy .hr-case .hr-case__equip { color: var(--hr-white); }
 .hr-section--navy .hr-case .hr-case__equip small, .hr-section--navy .hr-case p { color: var(--hr-on-dark); }
+/* Formulário sobre fundo azul-marinho: rótulos claros e botão de envio em branco */
+.hr-section--navy .hr-field label { color: var(--hr-white); }
+.hr-section--navy .hr-optional, .hr-section--navy .hr-check, .hr-section--navy .hr-form__submit p { color: var(--hr-on-dark); }
+.hr-section--navy .hr-check input { accent-color: var(--hr-white); }
+.hr-section--navy .hr-form__submit { border-top-color: var(--hr-rule-dark); }
+.hr-section--navy .hr-form__submit p a { color: var(--hr-white); }
+.hr-section--navy .hr-form .hr-btn--primary { background: var(--hr-white); color: var(--hr-navy) !important; }
+.hr-section--navy .hr-form .hr-btn--primary:hover { background: #e9edf3; }
+.hr-section--navy .hr-form .hr-btn:focus-visible { outline-color: #8fb8ff; }
 
 /* ---------- Tabela técnica ----------
    Padrão de alinhamento (vale para TODAS as tabelas das páginas internas):

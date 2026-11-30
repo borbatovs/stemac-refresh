@@ -1,0 +1,39 @@
+# STEMAC
+
+> STEMAC S/A Grupos Geradores é uma das maiores empresas de engenharia do segmento de energia no Brasil. Fundada em 1951, projeta, fabrica, integra e mantém grupos geradores a diesel (25 a 6.250 kVA) e a gás (80 a 1.400 kVA), soluções para data centers (linha DCP, 2.250 a 6.250 kVA), painéis de controle e força e o BESS STEMAC, de armazenamento de energia em baterias. Tem a maior fábrica de grupos geradores da América Latina, em Itumbiara (GO), e sede em Porto Alegre (RS).
+
+Dados principais:
+- +150 mil grupos geradores comercializados.
+- +52 pontos de atendimento e 213 parceiros credenciados em todo o Brasil; +150 técnicos próprios.
+- Atendimento técnico 24 horas, 365 dias por ano: 0800 789 3800. Vendas: 0800 723 3800. WhatsApp: (51) 99290-9598.
+- Fábrica com 65 mil m² construídos e capacidade para mais de mil grupos geradores por mês.
+- Parceria estratégica com o Grupo Weichai (motores Baudouin).
+- Certificação ISO 9001; primeira empresa brasileira do setor a obtê-la, em 1998.
+
+Site oficial: https://www.stemac.com.br/
+
+## Produtos
+
+- [Grupos geradores diesel](https://www.stemac.com.br/grupos-geradores-a-diesel.aspx): Grupos geradores a diesel STEMAC de 25 a 6.250 kVA, com motores Baudouin, Volvo Penta, Perkins, Scania e FPT. Catálogo com fichas técnicas.
+- [Minigen PRO](https://www.stemac.com.br/minigen-pro.aspx): Minigen PRO: grupos geradores a diesel de 25, 32 e 42 kVA para residências e pequenos negócios, nas versões aberta, carenada e Garden.
+- [Grupos geradores a gás](https://www.stemac.com.br/grupos-geradores-a-gas.aspx): Grupos geradores a gás STEMAC de 80 a 1.400 kVA, com motores Baudouin, para geração elétrica, geração térmica e cogeração.
+- [Data centers](https://www.stemac.com.br/geradores-data-centers.aspx): Grupos geradores STEMAC para data centers: linha DCP de 2.250 a 6.250 kVA, com motores Baudouin, carenagem acústica e silenciosos hospitalares.
+- [BESS STEMAC](https://www.stemac.com.br/bess-stemac.aspx): BESS STEMAC: armazenamento de energia em baterias de 10 a 80 kWh, com inversor de 15 a 30 kW, para residências, clínicas e pequenos negócios.
+- [Painéis e monitoramento](https://www.stemac.com.br/paineis-e-monitoramento.aspx): Painéis de controle e força STEMAC em baixa e média tensão, transferência em rampa, paralelismo com a rede e monitoramento remoto.
+
+## Serviços e aplicações
+
+- [Serviços e peças](https://www.stemac.com.br/servicos-e-pecas.aspx): Serviços e peças STEMAC: +52 pontos de atendimento, 213 parceiros, suporte técnico 24 horas, revisão programada e peças originais.
+- [Aplicações e referências](https://www.stemac.com.br/aplicacoes-e-referencias.aspx): Aplicações dos grupos geradores STEMAC: emergência, horário de ponta, cogeração e operação contínua, por segmento, e projetos especiais.
+- [Exportação](https://www.stemac.com.br/exportacao.aspx): Grupos geradores STEMAC para exportação, em 50 e 60 Hz, de 25 a 1.000 kVA, com motores Baudouin e peças de reposição disponíveis nos países em que atuamos.
+
+## A empresa
+
+- [Quem somos](https://www.stemac.com.br/quem-somos.aspx): Fundada em 1951, a STEMAC é uma das maiores empresas de engenharia em energia, com a maior fábrica de grupos geradores da América Latina.
+- [Governança e sustentabilidade](https://www.stemac.com.br/governanca-e-sustentabilidade.aspx): Governança corporativa da STEMAC, documentos de transparência e os projetos ambientais e sociais da empresa.
+
+## Atendimento
+
+- [Contato e unidades](https://www.stemac.com.br/contato.aspx): Canais de atendimento da STEMAC: vendas, atendimento técnico 24 horas, peças, SAC e ouvidoria. Formulário de contato e unidades em todo o Brasil.
+- [Área do cliente](https://www.stemac.com.br/area-do-cliente.aspx): Área do cliente STEMAC: segunda via de boleto, notas fiscais de peças, relatórios de atendimento técnico e manuais técnicos dos equipamentos.
+- [Política de privacidade](https://www.stemac.com.br/politica-de-privacidade.aspx): Política de privacidade da STEMAC: como tratamos os dados pessoais, direitos do titular, cookies e contato do encarregado, conforme a LGPD.

@@ -31,9 +31,11 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
 | `header-refresh.js` | `/js/header-refresh.js` | Master page, logo depois do `<header>` |
 | `footer-refresh.css` | `/css/footer-refresh.css` | Master page, depois do `custom.css` (inclui o banner de cookies e o botão do WhatsApp) |
 | `consentimento-refresh.js` | `/js/consentimento-refresh.js` | Master page, no fim do `<body>`, depois do banner de cookies |
+| `robots.txt`, `sitemap.xml`, `llms.txt` | Raiz do site (`/`) | — (ver [seo-e-llms.md](seo-e-llms.md)) |
+| `images/og/stemac-compartilhamento.jpg` | `/images/og/` | Imagem de compartilhamento (Open Graph) de todas as páginas |
 | `images/home/` (inclui `clientes/`) | `/images/home/` | — |
 
-- **Não subir** as versões antigas do hero, sem uso: `hero-terra-*.webp` e `hero-equipe-*.webp`. Também não subir os arquivos só do protótipo: `proto.css`, `proto.js`, `sincronizar.py` e a pasta `_partes/` (header e rodapé compartilhados entre as páginas do protótipo).
+- **Não subir** as versões antigas do hero, sem uso: `hero-terra-*.webp` e `hero-equipe-*.webp`. Também não subir os arquivos só do protótipo: `proto.css`, `proto.js`, `sincronizar.py`, `seo.py` e a pasta `_partes/` (header e rodapé compartilhados entre as páginas do protótipo).
 - **Google Fonts:** acrescentar o peso 500 da Montserrat na URL que o site já carrega (`300,400,500,600,700,800`).
 
 ---

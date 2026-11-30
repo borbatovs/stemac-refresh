@@ -23,7 +23,7 @@ Referência: [prototipo/grupos-geradores-a-gas.html](prototipo/grupos-geradores-
 - **Tabelas técnicas (padrão de alinhamento):** primeira coluna (identificação da linha, ex.: Modelo) à esquerda; **todas as demais colunas, números e textos, centralizadas** (título e valor); títulos de grupo (ex.: Standby, Prime, COP) centralizados sobre o bloco; espaçamento igual dos dois lados (12 px) em todas as células, sem exceções por coluna. Notas como "*" ficam fora do alinhamento (`<span class="hr-spec__ref">*</span>`). Variante zebrada: `hr-spec--zebra`, começando pela linha mais escura.
 - **Faixa de foto (páginas de produto):** composição visual, não ilustração do produto. Ocupa a largura total da tela, com altura controlada (de 280 a 440 px no desktop, 220 px no celular) e a foto em `object-fit: cover`; o enquadramento se ajusta em `object-position`. Overlay preto puro (`#000`, 60% de opacidade). Usar foto real do ambiente de operação, com pelo menos 2.400 px de largura, em WebP. Nada de banco de imagens nem render. Na página de gás, a foto é **provisória** (geradores na fábrica).
 - [ ] Fotos reais em operação para cada página de produto: diesel, Minigen PRO, gás, data centers, BESS STEMAC e painéis (marketing).
-- **Seção azul-marinho (regra):** toda página interna tem pelo menos uma seção com fundo azul-marinho (`hr-section--navy`), normalmente a das informações principais da página (diferenciais, números, canais). Não usar o fundo escuro em seções com tabela técnica ou com foto de produto de fundo branco, nem na seção logo abaixo da barra de âncoras (que é branca), para não criar contraste com ela. As variantes escuras de diferenciais, números, faixas, listas, canais e links já estão em `interna-refresh.css`.
+- **Seção azul-marinho (regra):** toda página interna tem pelo menos uma seção com fundo azul-marinho (`hr-section--navy`), normalmente a das informações principais da página (diferenciais, números, canais). Não usar o fundo escuro em seções com tabela técnica ou com foto de produto de fundo branco, nem na seção logo abaixo da barra de âncoras (que é branca), para não criar contraste com ela; isso vale para todas as páginas com âncoras. Também não deixar duas seções escuras seguidas, nem a seção escura colada na faixa azul-marinho do rodapé. As variantes escuras de diferenciais, números, faixas, listas, canais e links já estão em `interna-refresh.css`.
 
   | Página | Seção azul-marinho |
   |---|---|
@@ -33,12 +33,12 @@ Referência: [prototipo/grupos-geradores-a-gas.html](prototipo/grupos-geradores-
   | Data centers | Projetos |
   | BESS STEMAC | Diferenciais e "indicado para" |
   | Painéis e monitoramento | Transferência e paralelismo |
-  | Serviços e peças | Atendimento 24 h |
-  | Aplicações e referências | Modos de operação |
-  | Exportação | Por que a STEMAC |
+  | Serviços e peças | Centro de distribuição de peças |
+  | Aplicações e referências | Projetos especiais |
+  | Exportação | Projetos internacionais |
   | Quem somos | Fábrica e estrutura |
-  | Governança e sustentabilidade | Governança corporativa |
-  | Contato e unidades | Canais de atendimento |
+  | Governança e sustentabilidade | Sustentabilidade |
+  | Contato e unidades | Formulário |
   | Área do cliente | Serviços online |
   | Política de privacidade | Seus dados, seus direitos (resumo com o contato do encarregado) |
 - **Botões e links com seta:** o texto escondido para leitores de tela (ex.: `<span class="sr-only"> (abre em nova aba)</span>`) vai **depois** da seta, nunca entre o texto e a seta. No meio, ele conta como mais um item do espaçamento e dobra a distância até a seta (24 px no lugar de 12 px nos botões; 10 px é o padrão dos links).

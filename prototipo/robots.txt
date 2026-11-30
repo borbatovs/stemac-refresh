@@ -1,0 +1,24 @@
+# robots.txt — STEMAC
+# Conteúdo público liberado para buscadores e assistentes de IA (presença nas buscas e nas respostas das LLMs).
+# O Portal de Documentos (/portal/) é área de clientes e fica fora da indexação.
+
+User-agent: *
+Allow: /
+Disallow: /portal/
+
+# Assistentes e buscadores de IA (liberados de forma explícita)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /portal/
+
+Sitemap: https://www.stemac.com.br/sitemap.xml
