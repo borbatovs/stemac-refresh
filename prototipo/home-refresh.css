@@ -144,7 +144,7 @@
   position: relative;
   display: flex;
   align-items: flex-start;             /* texto no alto, sobre o céu do banner; produtos livres na base */
-  min-height: clamp(600px, 56.25vw, 1080px);   /* mesma proporção do banner (16:9): aparece inteiro, sem cortar o céu */
+  min-height: clamp(820px, 40vw + 300px, 1080px);   /* a partir de ~1600px segue o banner (16:9); abaixo disso fica mais alto que 16:9 (corta só as laterais) para o topo dos produtos (52% da altura) ficar abaixo dos botões */
   padding: clamp(144px, 12vw - 16px, 200px) 0 64px;   /* reserva o header fixo (~129px) e desce o texto conforme a largura, sem encostar nos produtos */
   overflow: hidden;
   background: #040c1c;
@@ -432,8 +432,8 @@
 .hr-section--navy .hr-badge::before { background: var(--hr-red-light); box-shadow: 0 0 0 3px rgba(255, 107, 116, .2); }
 .hr-bess { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
 .hr-section .hr-bess__text .hr-lead { margin: 24px 0 32px !important; max-width: 460px; }
-/* Três imagens sem fundo, uma de cada vez, em rolagem infinita da direita para a esquerda (CSS puro, sem JS).
-   O trilho tem 4 posições: as 3 imagens + uma cópia da 1ª. Ao chegar na cópia, a animação
+/* Quatro imagens sem fundo, uma de cada vez, em rolagem infinita da direita para a esquerda (CSS puro, sem JS).
+   O trilho tem 5 posições: as 4 imagens + uma cópia da 1ª. Ao chegar na cópia, a animação
    reinicia na original (idêntica), então o movimento é sempre para a esquerda, sem emenda. */
 .hr-bess__visual {
   position: relative;
@@ -445,13 +445,13 @@
 }
 .hr-bess__track {
   display: flex;
-  width: 400%;
+  width: 500%;
   height: 100%;
-  animation: hr-bess-swap 15s infinite;
+  animation: hr-bess-swap 20s infinite;
   animation-timing-function: cubic-bezier(.65, 0, .35, 1);   /* ease-in-out em cada troca */
 }
 .hr-bess__visual:hover .hr-bess__track { animation-play-state: paused; }
-.hr-bess__slide { flex: 0 0 25%; display: flex; align-items: center; justify-content: center; padding: 24px 48px; }
+.hr-bess__slide { flex: 0 0 20%; display: flex; align-items: center; justify-content: center; padding: 24px 48px; }
 .hr-section .hr-bess__slide img {
   width: auto;
   height: auto;
@@ -459,12 +459,13 @@
   max-height: 100%;
   object-fit: contain;   /* sem sombra: transparência total sobre o fundo */
 }
-/* 15 s por ciclo: 4 s parada em cada imagem + 1 s de deslize (ease-in-out) para a próxima */
+/* 20 s por ciclo: 4 s parada em cada imagem + 1 s de deslize (ease-in-out) para a próxima */
 @keyframes hr-bess-swap {
-  0%, 26.667%      { transform: translateX(0); }
-  33.333%, 60%     { transform: translateX(-25%); }
-  66.667%, 93.333% { transform: translateX(-50%); }
-  100%             { transform: translateX(-75%); }   /* cópia da 1ª: o próximo ciclo começa idêntico */
+  0%, 20%   { transform: translateX(0); }
+  25%, 45%  { transform: translateX(-20%); }
+  50%, 70%  { transform: translateX(-40%); }
+  75%, 95%  { transform: translateX(-60%); }
+  100%      { transform: translateX(-80%); }   /* cópia da 1ª: o próximo ciclo começa idêntico */
 }
 
 /* ==========================================================================
