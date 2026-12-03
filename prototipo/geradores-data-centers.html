@@ -436,39 +436,38 @@
     <section class="hr-section hr-section--soft" id="tabela" aria-labelledby="hr-tab-title">
       <div class="container">
         <div class="hr-head">
-          <div><h2 class="hr-title" id="hr-tab-title">Tabela técnica da linha DCP.</h2></div>
-          <div class="hr-head__aside"><p>Treze modelos, todos com motor Baudouin, nas versões com e sem certificação de emissões.</p></div>
+          <div><h2 class="hr-title" id="hr-tab-title">Tabela técnica.</h2></div>
+          <div class="hr-head__aside"><p>Treze modelos da linha DCP, todos com motor Baudouin, nas versões com e sem certificação de emissões.</p></div>
         </div>
         <div class="hr-spec hr-spec--zebra" role="region" aria-labelledby="hr-tab-title" tabindex="0">
           <table>
-            <caption>60 Hz, 1.800 rpm, motor Baudouin. ESP: potência de emergência (standby); PRP: potência prime. — : não disponível.</caption>
+            <caption>60 Hz, 1.800 rpm, motores Baudouin. DCP / PRP: potência Prime; DCR / ESP: potência de emergência (Standby). Emissionado: motor com certificação de emissões. — : não disponível.</caption>
             <thead>
               <tr>
-                <th scope="col" rowspan="2">Nº</th>
+                <th scope="colgroup" colspan="2" class="hr-spec__group hr-spec__lead">DCP / PRP</th>
                 <th scope="colgroup" colspan="2" class="hr-spec__group">DCR / ESP</th>
-                <th scope="colgroup" colspan="2" class="hr-spec__group">DCP / PRP</th>
-                <th scope="colgroup" colspan="2" class="hr-spec__group">Modelo do motor</th>
+                <th scope="colgroup" colspan="2" class="hr-spec__group">Motor</th>
               </tr>
               <tr>
-                <th scope="col">kVA</th><th scope="col">kWe</th>
+                <th scope="col" class="hr-spec__lead">kVA</th><th scope="col">kWe</th>
                 <th scope="col">kVA</th><th scope="col">kWe</th>
                 <th scope="col">Não emissionado</th><th scope="col">Emissionado</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">1</th><td>2.500</td><td>2.000</td><td>2.250</td><td>1.800</td><td>20M33G2000/6</td><td>20M33G4D2/6</td></tr>
-              <tr><th scope="row">2</th><td>2.813</td><td>2.250</td><td>2.500</td><td>2.000</td><td>20M33G2250/6</td><td>20M33G6D2/6</td></tr>
-              <tr><th scope="row">3</th><td>3.125</td><td>2.500</td><td>2.813</td><td>2.250</td><td>12M55G2500/6</td><td>12M55G5D2/6</td></tr>
-              <tr><th scope="row">4</th><td>3.300</td><td>2.640</td><td>3.000</td><td>2.400</td><td>16M55G2640/6</td><td>16M55G2D2/6</td></tr>
-              <tr><th scope="row">5</th><td>3.500</td><td>2.800</td><td>3.200</td><td>2.560</td><td>16M55G2800/6</td><td>16M55G4D2/6</td></tr>
-              <tr><th scope="row">6</th><td>3.750</td><td>3.000</td><td>3.300</td><td>2.640</td><td>16M55G3000/6</td><td>16M55G6D2/6</td></tr>
-              <tr><th scope="row">7</th><td>4.125</td><td>3.300</td><td>3.750</td><td>3.000</td><td>16M55G3300/6</td><td>16M55G8D2/6</td></tr>
-              <tr><th scope="row">8</th><td>—</td><td>—</td><td>4.125</td><td>3.300</td><td>20M55G3600/6</td><td>20M55G2D2/6</td></tr>
-              <tr><th scope="row">9</th><td>5.000</td><td>4.000</td><td>4.500</td><td>3.600</td><td>20M55G4000/6</td><td>20M55G4D2/6</td></tr>
-              <tr><th scope="row">10</th><td>—</td><td>—</td><td>4.750</td><td>3.800</td><td>20M55G4250/6</td><td>20M55G6D2/6</td></tr>
-              <tr><th scope="row">11</th><td>—</td><td>—</td><td>5.000</td><td>4.000</td><td>20M61G4500/6</td><td>20M61G3D2/6</td></tr>
-              <tr><th scope="row">12</th><td>—</td><td>—</td><td>5.250</td><td>4.200</td><td>20M61G4750/6</td><td>20M61G4D2/6</td></tr>
-              <tr><th scope="row">13</th><td>6.250</td><td>5.000</td><td>5.625</td><td>4.500</td><td>20M61G5000/6</td><td>20M61G6D2/6</td></tr>
+              <tr><th scope="row">2.250</th><td>1.800</td><td>2.500</td><td>2.000</td><td>20M33G2000/6</td><td>20M33G4D2/6</td></tr>
+              <tr><th scope="row">2.500</th><td>2.000</td><td>2.813</td><td>2.250</td><td>20M33G2250/6</td><td>20M33G6D2/6</td></tr>
+              <tr><th scope="row">2.813</th><td>2.250</td><td>3.125</td><td>2.500</td><td>12M55G2500/6</td><td>12M55G5D2/6</td></tr>
+              <tr><th scope="row">3.000</th><td>2.400</td><td>3.300</td><td>2.640</td><td>16M55G2640/6</td><td>16M55G2D2/6</td></tr>
+              <tr><th scope="row">3.200</th><td>2.560</td><td>3.500</td><td>2.800</td><td>16M55G2800/6</td><td>16M55G4D2/6</td></tr>
+              <tr><th scope="row">3.300</th><td>2.640</td><td>3.750</td><td>3.000</td><td>16M55G3000/6</td><td>16M55G6D2/6</td></tr>
+              <tr><th scope="row">3.750</th><td>3.000</td><td>4.125</td><td>3.300</td><td>16M55G3300/6</td><td>16M55G8D2/6</td></tr>
+              <tr><th scope="row">4.125</th><td>3.300</td><td>—</td><td>—</td><td>20M55G3600/6</td><td>20M55G2D2/6</td></tr>
+              <tr><th scope="row">4.500</th><td>3.600</td><td>5.000</td><td>4.000</td><td>20M55G4000/6</td><td>20M55G4D2/6</td></tr>
+              <tr><th scope="row">4.750</th><td>3.800</td><td>—</td><td>—</td><td>20M55G4250/6</td><td>20M55G6D2/6</td></tr>
+              <tr><th scope="row">5.000</th><td>4.000</td><td>—</td><td>—</td><td>20M61G4500/6</td><td>20M61G3D2/6</td></tr>
+              <tr><th scope="row">5.250</th><td>4.200</td><td>—</td><td>—</td><td>20M61G4750/6</td><td>20M61G4D2/6</td></tr>
+              <tr><th scope="row">5.625</th><td>4.500</td><td>6.250</td><td>5.000</td><td>20M61G5000/6</td><td>20M61G6D2/6</td></tr>
             </tbody>
           </table>
         </div>

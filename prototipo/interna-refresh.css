@@ -124,7 +124,12 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
    3. Títulos de grupo (ex.: Standby, Prime, COP): centralizados sobre o bloco,
       com sublinhado recuado para separar um grupo do outro.
    4. Espaçamento horizontal igual dos dois lados (12px) em todas as células,
-      para o centro ser sempre exato. Sem exceções por coluna. */
+      para o centro ser sempre exato. Sem exceções por coluna.
+   Padrão de conteúdo (ver guia-paginas-internas.md, "Tabelas técnicas"):
+   - ordem das colunas: Modelo › Standby › Prime › COP › Motor › Consumo › dimensões › Ficha técnica;
+   - unidade sempre no cabeçalho: subtítulo do grupo (kVA, kWe) ou entre parênteses;
+   - legenda (caption) abaixo: frequência e motor › definições › notas › "— : não disponível";
+   - sempre zebrada (.hr-spec--zebra) e seguida do aviso .hr-spec__hint (só aparece no celular). */
 .hr-spec { position: relative; margin-top: 56px; overflow-x: auto; border-top: 1px solid var(--hr-ink); -webkit-overflow-scrolling: touch; }   /* relative: prende o .sr-only dos links na rolagem da tabela (senão ele alarga a página no celular) */
 .hr-spec table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 .hr-spec--wide table { min-width: 1080px; }
@@ -152,7 +157,14 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-spec.hr-spec--zebra tbody tr:nth-child(odd) > * { background: var(--hr-soft); }
 .hr-spec.hr-spec--zebra thead tr:first-child th:first-child, .hr-spec.hr-spec--zebra tbody th { padding-left: 16px; }
 .hr-spec--zebra table { border-bottom: 1px solid var(--hr-rule); }
-.hr-spec tbody tr:hover > * { background: #edf0f4; }
+/* em seção de fundo cinza, a faixa da zebra é branca (senão some no fundo) */
+.hr-section--soft .hr-spec.hr-spec--zebra tbody tr:nth-child(odd) > * { background: var(--hr-white); }
+.hr-spec tbody tr:hover > *, .hr-section .hr-spec.hr-spec--zebra tbody tr:hover > * { background: #edf0f4; }
+/* coluna-guia em grupo (ex.: DCP / PRP > kVA em data centers): título e subtítulo à esquerda,
+   sublinhado alinhado ao texto */
+.hr-spec thead th.hr-spec__lead { padding-left: 0; text-align: left; }
+.hr-spec.hr-spec--zebra thead th.hr-spec__lead { padding-left: 16px; }
+.hr-spec th.hr-spec__group.hr-spec__lead { background-position: left 16px bottom; background-size: calc(100% - 28px) 1px; }
 .hr-spec__hint { display: none; margin-top: 12px !important; font-size: 14px; color: var(--hr-muted); }
 
 /* ---------- Downloads ---------- */
