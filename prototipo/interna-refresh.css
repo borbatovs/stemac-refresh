@@ -38,6 +38,7 @@ html:has(.hr-anchors) { scroll-padding-top: 140px; }
 .hr-keyfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 40px !important; border-top: 1px solid var(--hr-rule); }
 .hr-keyfacts div { padding: 20px 24px 0 0; }
 .hr-keyfacts div + div { padding-left: 24px; border-left: 1px solid var(--hr-rule); }
+.hr-keyfacts div:last-child { padding-right: 0; }   /* sem divisória depois: o espaço vai para o texto (cabe "e carenadas" junto) */
 .hr-keyfacts dt { font-size: 14px; font-weight: 400; color: var(--hr-muted); }
 .hr-keyfacts dd { margin-top: 4px !important; font-size: 22px; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; color: var(--hr-navy); }
 

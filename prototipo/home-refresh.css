@@ -622,7 +622,7 @@
    6. Contato (formulário)
    ========================================================================== */
 .hr-contact-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 96px; align-items: start; }
-.hr-contact-aside .hr-title { max-width: 9ch; }
+.hr-contact-aside .hr-title { max-width: 13ch; }   /* duas linhas, com as duas últimas palavras juntas (tipografia-refresh.js) */
 .hr-contact-aside .hr-lead { margin-top: 24px !important; max-width: 420px; }
 
 .hr-form { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }

@@ -16,7 +16,7 @@ Refresh de www.stemac.com.br em duas frentes: **home e master page** (Frente 1) 
 
 Pasta [prototipo/](prototipo/). Abra `prototipo/index.html` no navegador; as 15 páginas se ligam pelos menus.
 
-- **Vão para produção:** `home-refresh.css`, `interna-refresh.css`, `interna-refresh.js`, `header-refresh.css`, `header-refresh.js`, `footer-refresh.css`, `consentimento-refresh.js`, as pastas `images/home/`, `images/internas/` e `images/og/`, e os arquivos da raiz `robots.txt`, `sitemap.xml` e `llms.txt`.
+- **Vão para produção:** `home-refresh.css`, `interna-refresh.css`, `interna-refresh.js`, `header-refresh.css`, `header-refresh.js`, `footer-refresh.css`, `consentimento-refresh.js`, `tipografia-refresh.js`, as pastas `images/home/`, `images/internas/` e `images/og/`, e os arquivos da raiz `robots.txt`, `sitemap.xml` e `llms.txt`.
 - **Só do protótipo:** `proto.css`, `proto.js`, `sincronizar.py`, `seo.py`, `figma.py`, `figma-fluxo.js`, `figma-telas.json` e `_partes/` (header e rodapé compartilhados).
 - Depois de mudar título, descrição ou perguntas frequentes de uma página, rode `python3 seo.py` dentro de `prototipo/` para atualizar os metadados, o sitemap e o `llms.txt`.
 - Depois de editar `_partes/header.html` ou `_partes/rodape.html`, rode `python3 sincronizar.py` dentro de `prototipo/`.

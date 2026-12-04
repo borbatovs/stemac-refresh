@@ -31,6 +31,7 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
 | `header-refresh.js` | `/js/header-refresh.js` | Master page, logo depois do `<header>` |
 | `footer-refresh.css` | `/css/footer-refresh.css` | Master page, depois do `custom.css` (inclui o banner de cookies e o botão do WhatsApp) |
 | `consentimento-refresh.js` | `/js/consentimento-refresh.js` | Master page, no fim do `<body>`, depois do banner de cookies |
+| `tipografia-refresh.js` | `/js/tipografia-refresh.js` | Master page, no fim do `<body>`, depois de `consentimento-refresh.js` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Raiz do site (`/`) | — (ver [seo-e-llms.md](seo-e-llms.md)) |
 | `images/og/stemac-compartilhamento.jpg` | `/images/og/` | Imagem de compartilhamento (Open Graph) de todas as páginas |
 | `images/home/` (inclui `clientes/`) | `/images/home/` | — |
@@ -64,6 +65,7 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
    - Substituir o `<footer class="c-layout-footer">` pelo bloco entre `INÍCIO DO RODAPÉ` e `FIM DO RODAPÉ`. Quando o período de 75 anos terminar, trocar o logo do rodapé pela versão sem selo.
    - Trocar o ano fixo por `<%= DateTime.Now.Year %>`.
    - A faixa "Solicite gratuitamente seu estudo de viabilidade" está comentada no HTML. Exibir só nas páginas internas, porque a home já tem o formulário.
+   - **Sem palavra sozinha na última linha:** incluir `tipografia-refresh.js` no fim do `<body>`, depois de `consentimento-refresh.js`. Em todo bloco de texto com 3 palavras ou mais (títulos, parágrafos, itens de lista, células, botões), o script liga as duas últimas palavras com um espaço não separável (U+00A0), então elas quebram juntas. Textos de 2 palavras, como "Ver soluções", quebram livremente. Ele ignora texto `.sr-only`, `aria-hidden`, campos de formulário e SVG, e não mexe onde o HTML já tem `&nbsp;` entre as duas últimas palavras.
 4. **Base técnica** (vale para todas as páginas: testar o site inteiro depois de cada item)
    - Remover o jQuery 1.11 + migrate, que sobrescrevem o 3.6.0. Testar o Slick e os componentes do tema.
    - Remover os scripts sem uso: Revolution Slider, CubePortfolio, Fancybox e CounterUp.
@@ -144,6 +146,7 @@ Estrutura da home: **Hero** → faixa de clientes → 1. Quem somos → 2. Solu�
 - **CSS:** classes com prefixo `hr-`, medidas em **px** (o Bootstrap 3 usa `html { font-size: 10px }`), `.container` do Bootstrap. Nada do tema é sobrescrito fora dos blocos novos.
 - **JS:** só scripts inline curtos, sem biblioteca e sem depender do jQuery.
 - **Ícones:** [Phosphor](https://phosphoricons.com) (MIT), com o SVG colado no HTML (`viewBox="0 0 256 256"`, `fill="currentColor"`, `aria-hidden="true"`), sem web font. Pesos: **bold** para setas e chevrons, **regular** para navegação e **fill** para controles e redes sociais.
+- **Quebra de linha:** nenhuma linha final fica com uma palavra sozinha, exceto em textos de 2 palavras (`tipografia-refresh.js`, seção 3). Ao limitar a largura de um título em `ch`, deixar espaço para as duas últimas palavras juntas na mesma linha, senão o bloco transborda. Exemplo: "Envie uma mensagem." pede `max-width: 13ch`, não 9ch.
 - **Cores:** azul `#021d49` em títulos e botão primário; vermelho `#e30614` só como acento. Títulos ficam brancos sobre fundo escuro.
 - **Acessibilidade:** todo conteúdo em movimento tem pausa e respeita `prefers-reduced-motion`; foco visível; áreas de toque com no mínimo 24 px.
 
