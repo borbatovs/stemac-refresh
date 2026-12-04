@@ -5,3 +5,6 @@ Thumbs.db
 # Python (script de sincronização do protótipo)
 __pycache__/
 *.pyc
+
+# Telas geradas para o Figma (prototipo/figma.py)
+prototipo/_figma/

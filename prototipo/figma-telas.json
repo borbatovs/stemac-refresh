@@ -1,0 +1,86 @@
+{
+ "arquivo": "pk49TYpLIJ0NbXrw2q4U1A",
+ "pagina_figma": "0:1",
+ "secoes": {
+  "desktop": "110:2",
+  "celular": "110:3"
+ },
+ "commit": "db9cab3b89919d5ed7742e0b6ec33ef03acd83a0",
+ "telas": {
+  "index": {
+   "nome": "Home",
+   "desktop": "163:2",
+   "celular": "170:2"
+  },
+  "grupos-geradores-a-diesel": {
+   "nome": "Grupos geradores a diesel",
+   "desktop": "164:2",
+   "celular": "171:2"
+  },
+  "minigen-pro": {
+   "nome": "Minigen PRO",
+   "desktop": "165:2",
+   "celular": "172:2"
+  },
+  "grupos-geradores-a-gas": {
+   "nome": "Grupos geradores a gás",
+   "desktop": "159:2",
+   "celular": "160:2"
+  },
+  "geradores-data-centers": {
+   "nome": "Data centers",
+   "desktop": "166:2",
+   "celular": "173:2"
+  },
+  "bess-stemac": {
+   "nome": "BESS STEMAC",
+   "desktop": "167:2",
+   "celular": "174:2"
+  },
+  "paineis-e-monitoramento": {
+   "nome": "Painéis e monitoramento",
+   "desktop": "168:2",
+   "celular": "175:2"
+  },
+  "servicos-e-pecas": {
+   "nome": "Serviços e peças",
+   "desktop": "122:2",
+   "celular": "136:2"
+  },
+  "aplicacoes-e-referencias": {
+   "nome": "Aplicações e referências",
+   "desktop": "123:2",
+   "celular": "137:2"
+  },
+  "exportacao": {
+   "nome": "Exportação",
+   "desktop": "169:2",
+   "celular": "176:2"
+  },
+  "quem-somos": {
+   "nome": "Quem somos",
+   "desktop": "125:2",
+   "celular": "139:2"
+  },
+  "governanca-e-sustentabilidade": {
+   "nome": "Governança e sustentabilidade",
+   "desktop": "126:2",
+   "celular": "140:2"
+  },
+  "contato": {
+   "nome": "Contato",
+   "desktop": "127:2",
+   "celular": "141:2"
+  },
+  "area-do-cliente": {
+   "nome": "Área do cliente",
+   "desktop": "154:2",
+   "celular": "155:2"
+  },
+  "politica-de-privacidade": {
+   "nome": "Política de privacidade",
+   "desktop": "129:2",
+   "celular": "143:2"
+  }
+ }
+}
