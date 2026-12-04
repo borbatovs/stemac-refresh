@@ -5,82 +5,82 @@
   "desktop": "110:2",
   "celular": "110:3"
  },
- "commit": "db9cab3b89919d5ed7742e0b6ec33ef03acd83a0",
+ "commit": "44188f6af3752b606983aa7201892aa37cd6246d",
  "telas": {
   "index": {
    "nome": "Home",
-   "desktop": "163:2",
-   "celular": "170:2"
+   "desktop": "183:2",
+   "celular": "189:2"
   },
   "grupos-geradores-a-diesel": {
    "nome": "Grupos geradores a diesel",
-   "desktop": "164:2",
-   "celular": "171:2"
+   "desktop": "184:2",
+   "celular": "192:2"
   },
   "minigen-pro": {
    "nome": "Minigen PRO",
-   "desktop": "165:2",
-   "celular": "172:2"
+   "desktop": "186:2",
+   "celular": "196:2"
   },
   "grupos-geradores-a-gas": {
    "nome": "Grupos geradores a gás",
-   "desktop": "159:2",
-   "celular": "160:2"
+   "desktop": "188:2",
+   "celular": "199:2"
   },
   "geradores-data-centers": {
    "nome": "Data centers",
-   "desktop": "166:2",
-   "celular": "173:2"
+   "desktop": "191:2",
+   "celular": "201:2"
   },
   "bess-stemac": {
    "nome": "BESS STEMAC",
-   "desktop": "167:2",
-   "celular": "174:2"
+   "desktop": "195:2",
+   "celular": "202:2"
   },
   "paineis-e-monitoramento": {
    "nome": "Painéis e monitoramento",
-   "desktop": "168:2",
-   "celular": "175:2"
+   "desktop": "198:2",
+   "celular": "203:2"
   },
   "servicos-e-pecas": {
    "nome": "Serviços e peças",
-   "desktop": "122:2",
-   "celular": "136:2"
+   "desktop": "205:2",
+   "celular": "204:2"
   },
   "aplicacoes-e-referencias": {
    "nome": "Aplicações e referências",
-   "desktop": "123:2",
-   "celular": "137:2"
+   "desktop": "185:2",
+   "celular": "193:2"
   },
   "exportacao": {
    "nome": "Exportação",
-   "desktop": "169:2",
-   "celular": "176:2"
+   "desktop": "187:2",
+   "celular": "197:2"
   },
   "quem-somos": {
    "nome": "Quem somos",
-   "desktop": "125:2",
-   "celular": "139:2"
+   "desktop": "190:2",
+   "celular": "209:2"
   },
   "governanca-e-sustentabilidade": {
    "nome": "Governança e sustentabilidade",
-   "desktop": "126:2",
-   "celular": "140:2"
+   "desktop": "194:2",
+   "celular": "210:2"
   },
   "contato": {
    "nome": "Contato",
-   "desktop": "127:2",
-   "celular": "141:2"
+   "desktop": "206:2",
+   "celular": "211:2"
   },
   "area-do-cliente": {
    "nome": "Área do cliente",
-   "desktop": "154:2",
-   "celular": "155:2"
+   "desktop": "207:2",
+   "celular": "212:2"
   },
   "politica-de-privacidade": {
    "nome": "Política de privacidade",
-   "desktop": "129:2",
-   "celular": "143:2"
+   "desktop": "208:2",
+   "celular": "200:2"
   }
  }
 }
